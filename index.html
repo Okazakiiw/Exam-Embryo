@@ -43,7 +43,7 @@
     <h1>📝 แบบฝึกหัดทบทวนก่อนสอบ</h1>
     <h2>วิชาพยาธิวิทยา (Pathology)</h2>
     <div class="menu-box">
-        <button class="btn-chapter" onclick="loadChapter(1)">บทที่ 1: Environmental and Occupational Pathology</button>
+        <button class="btn-chapter" onclick="loadChapter(1)">บทที่ 1: Principles-of-Pathological-Diagnosis</button>
         <button class="btn-chapter" onclick="loadChapter(2)">บทที่ 2: Neoplasia</button>
     </div>
 </div>
@@ -63,305 +63,305 @@
     // ฐานข้อมูลข้อสอบ บทที่ 1
     // ==========================================
     const chapter1Data = [
-        {
-            question: "1. A 5-year-old child from a low-income housing complex presents with developmental delays, irritability, and abdominal pain. Peripheral blood smear reveals erythrocytes with coarse basophilic stippling. The patient's condition is most likely caused by the inhibition of which enzyme?",
-            options: ["A. Aminolevulinate synthase", "B. Ferrochelatase", "C. Porphobilinogen deaminase", "D. Heme oxygenase", "E. Aminolevulinate dehydratase"],
-            correctAnswer: 4,
-            explanation: "เฉลย: E. Aminolevulinate dehydratase\nคำอธิบาย: อาการของเด็กคือภาวะพิษจากตะกั่ว (Lead poisoning) ซึ่งตะกั่วจะไปยับยั้งเอนไซม์หลัก 2 ตัวในการสร้างฮีม คือ ALA dehydratase และ Ferrochelatase ส่งผลให้เกิด Basophilic stippling ในเม็ดเลือดแดง และอาการทางระบบประสาท"
+       {
+        question: "1. A 55-year-old female undergoes a mastectomy. The surgical team wants to ensure that the tissue is perfectly preserved for potential Next-Generation Sequencing (NGS) and RNAbased assays. What is the critical time window (Cold Ischemic Time) within which the tissue must be placed in 10% Neutral Buffered Formalin to prevent RNA and protein degradation?",
+        options: ["A) Less than 1 hour", "B) Between 2 to 4 hours", "C) Exactly 6 hours", "D) Up to 24 hours if refrigerated", "E) No time limit as long as it is kept moist with saline"],
+        correctAnswer: 0,
+        explanation: "เฉลย: A) Less than 1 hour\nคำอธิบาย: Cold Ischemic Time (เวลาตั้งแต่ตัดชิ้นเนื้อออกจากร่างกายจนถึงแช่ฟอร์มาลิน) ควรน้อยกว่า 1 ชั่วโมง เพื่อป้องกันการเสื่อมสลายของ RNA และโปรตีน ซึ่งสำคัญมากสำหรับการทดสอบระดับโมเลกุล (เช่น NGS) ในอนาคต"
         },
         {
-            question: "2. A 30-year-old male marathon runner collapses at the finish line in a tropical climate. Core body temperature is 41.8 C. He is comatose, tachypneic, and exhibits dry skin (anhidrosis). What is the primary pathophysiological trigger for this life-threatening state?",
-            options: ["A. Failure of the hypothalamic thermoregulatory center", "B. Massive loss of electrolytes through sweat", "C. Neurogenic shock due to sympathetic failure", "D. Acute myocardial infarction due to exertional stress", "E. Hypoglycemia-induced coma"],
+            question: "2. A large 12 cm ovarian mass is removed and immediately placed in a small jar containing 30 mL of 10% NBF. The specimen is not sliced before transport. Three days later, the pathologist notes that the outer 1 mm of the tissue is well-preserved, but the entire center is liquified and necrotic. What is the precise mechanism behind this failure?",
+            options: ["A) Formalin penetrated too quickly, destroying the inner cells.", "B) The formalin-to-tissue volume ratio was drastically below the required 10:1, and lack of sectioning prevented the slow-penetrating formalin from reaching the core.", "C) The tissue was subjected to air-drying artifact before placing it in the jar.", "D) The concentration of formalin should have been 100% instead of 10%.", "E) Formalin requires heat activation to penetrate solid organs."],
+            correctAnswer: 1,
+            explanation: "เฉลย: B) The formalin-to-tissue volume ratio was drastically below the required 10:1, and lack of sectioning prevented the slow-penetrating formalin from reaching the core.\nคำอธิบาย: การใช้ฟอร์มาลินน้อยเกินไป (อัตราส่วนที่เหมาะสมคือ 10:1) และไม่ได้ฝานก้อนเนื้อขนาดใหญ่ ทำให้ฟอร์มาลินซึ่งซึมผ่านเนื้อเยื่อได้ช้า ไม่สามารถเข้าไปถึงแกนกลางได้ เซลล์ตรงกลางจึงเน่าเปื่อย (Autolysis)"
+        },
+        {
+            question: "3. A surgeon submits a skin biopsy to the lab with a request form that simply reads: 'Skin.' The pathologist is unsure whether to look for a subtle inflammatory rash, a deep fungal infection, or a melanoma. How does this inadequate clinical history physically impact the pathology workflow?",
+            options: ["A) It forces the lab to use frozen sections instead of permanent sections.", "B) It triggers an automatic rejection of the specimen.", "C) It leads to generic, untargeted processing, resulting in delayed turnaround times and a higher risk of misdiagnosis or the need for re-cuts.", "D) It requires the pathologist to perform DNA sequencing on every sample.", "E) It allows the tissue to bypass the grossing stage."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) It leads to generic, untargeted processing, resulting in delayed turnaround times and a higher risk of misdiagnosis or the need for re-cuts.\nคำอธิบาย: ประวัติทางคลินิกที่ไม่เพียงพอทำให้พยาธิแพทย์ไม่ทราบเป้าหมายที่ต้องตรวจหา ทำให้ต้องสุ่มตรวจแบบกว้างๆ ซึ่งอาจทำให้พลาดรอยโรคที่สำคัญ ต้องตัดชิ้นเนื้อมาตรวจใหม่ เสียเวลา และเพิ่มความเสี่ยงในการวินิจฉัยผิดพลาด"
+        },
+        {
+            question: "4. During a lumpectomy for breast cancer, the surgeon places a short stitch superiorly and a long stitch laterally on the specimen. In the pathology lab, the pathologist applies ink to the margin. What is the ultimate clinical purpose of these actions?",
+            options: ["A) To make the specimen easier to embed in paraffin wax.", "B) To accurately determine Pathologic Staging and Margin Clearance.", "C) To prevent the tissue from undergoing autolysis.", "D) To chemically decalcify the breast tissue.", "E) To highlight the tumor cells during H&E staining."],
+            correctAnswer: 1,
+            explanation: "เฉลย: B) To accurately determine Pathologic Staging and Margin Clearance.\nคำอธิบาย: การทำเครื่องหมายด้วยไหม (Stitches) และหมึก (Ink) ช่วยให้พยาธิแพทย์ระบุทิศทาง (Orientation) ของก้อนเนื้อได้ถูกต้อง เพื่อประเมินว่าขอบเขตการผ่าตัด (Margin) ปลอดจากเซลล์มะเร็งหรือไม่ ซึ่งสำคัญต่อการวางแผนการรักษาขั้นต่อไป"
+        },
+        {
+            question: "5. A patient presents with a suspicious 1 cm pigmented lesion on the back. The dermatologist surgically removes the entire lesion along with a 2 mm rim of normal-appearing surrounding skin. This procedure is known as an:",
+            options: ["A) Incisional Biopsy", "B) Fine Needle Aspiration", "C) Exfoliative Cytology", "D) Excisional Biopsy", "E) Core Needle Biopsy"],
+            correctAnswer: 3,
+            explanation: "เฉลย: D) Excisional Biopsy\nคำอธิบาย: Excisional Biopsy คือการตัดเอารอยโรคออกทั้งหมด (พร้อมเนื้อเยื่อปกติรอบๆ เล็กน้อย) ซึ่งนอกจากจะได้ชิ้นเนื้อไปตรวจวินิจฉัยแล้ว ยังถือเป็นการรักษา (Therapeutic) ไปในตัว"
+        },
+        {
+            question: "6. A patient has a blistering skin disease suspected to be an autoimmune bullous dermatosis. The dermatologist needs to evaluate the full thickness of the skin, from the superficial epidermis down into the subcutaneous fat. Which biopsy technique is most appropriate?",
+            options: ["A) Shave biopsy", "B) Exfoliative brush cytology", "C) Punch biopsy", "D) Endoscopic forceps biopsy", "E) Incisional wedge biopsy"],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Punch biopsy\nคำอธิบาย: Punch biopsy เป็นการใช้เครื่องมือเจาะผิวหนังเป็นรูปทรงกระบอก ทำให้ได้เนื้อเยื่อครบทุกชั้นตั้งแต่ชั้นหนังกำพร้า หนังแท้ ไปจนถึงชั้นไขมันใต้ผิวหนัง (Full thickness) เหมาะสำหรับการวินิจฉัยโรคผิวหนังที่มีความลึก"
+        },
+        {
+            question: "7. A radiologist performed a biopsy from suspicious liver nodule. The goal is to preserve the architecture of the tissue to evaluate the histologic grade and perform IHC biomarker testing. Which tool was used?",
+            options: ["A) Core Needle Biopsy", "B) Fine Needle Aspiration", "C) Endoscopic Forceps", "D) Scalpel", "E) Cytology Brush"],
             correctAnswer: 0,
-            explanation: "เฉลย: A. Failure of the hypothalamic thermoregulatory center\nคำอธิบาย: ภาวะ Heat stroke (อุณหภูมิกาย > 40 C ร่วมกับอาการทางสมองและไม่มีเหงื่อ) เกิดจากความล้มเหลวของศูนย์ควบคุมอุณหภูมิในไฮโปทาลามัส ทำให้ร่างกายไม่สามารถระบายความร้อนได้"
+            explanation: "เฉลย: A) Core Needle Biopsy\nคำอธิบาย: Core Needle Biopsy (CNB) เป็นการใช้เข็มขนาดใหญ่เจาะเอาชิ้นเนื้อออกเป็นแท่ง (Core) ทำให้คงสถาปัตยกรรมของเนื้อเยื่อ (Tissue architecture) ไว้ได้ ซึ่งจำเป็นสำหรับการประเมินระดับความรุนแรง (Histologic grade) และการตรวจ IHC"
         },
         {
-            question: "3. A 40-year-old worker sustains a high-voltage electrical injury. He reports that his hand was 'locked' to the live wire for several seconds before he was thrown away. Which cardiac rhythm disturbance is most characteristic of this specific injury?",
-            options: ["A. Ventricular asystole", "B. Ventricular fibrillation", "C. Supraventricular tachycardia", "D. Third-degree heart block", "E. Pulseless electrical activity"],
+            question: "8. An aspirate from a suspected lymphoma in a lymph node is obtained. The pathologist wants to evaluate the cytoplasmic granules and extracellular matrix components. They intentionally allow the cellular fluid to evaporate rapidly at room temperature before staining. Which stain is the standard preparation for this specific fixation method?",
+            options: ["A) Papanicolaou (Pap) Stain", "B) Hematoxylin & Eosin (H&E)", "C) Romanowsky-type stain (e.g., Diff-Quik or Giemsa)", "D) Gomori Methenamine Silver (GMS)", "E) Prussian Blue"],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Romanowsky-type stain (e.g., Diff-Quik or Giemsa)\nคำอธิบาย: การปล่อยให้เซลล์แห้งในอากาศ (Air-dried fixation) มักใช้ร่วมกับการย้อมสีตระกูล Romanowsky (เช่น Diff-Quik, Giemsa) ซึ่งเหมาะสำหรับการดูลักษณะของแกรนูลในไซโตพลาสซึม และสารเคลือบเซลล์ (Extracellular matrix)"
+        },
+        {
+            question: "9. During routine automated tissue processing, the fixed tissue passes through ascending grades of alcohol (70% to 100%). What is the specific biochemical purpose of this step?",
+            options: ["A) To cross-link cellular proteins.", "B) To extract all unbound intracellular water.", "C) To render the tissue optically transparent.", "D) To provide a rigid structural matrix for cutting.", "E) To stain the nuclei blue."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Ventricular fibrillation\nคำอธิบาย: การถูกไฟฟ้าดูดกระแสสลับ (AC) มักทำให้กล้ามเนื้อหดเกร็งจน 'ติด' กับสายไฟ (Tetany) และกระแสไฟที่ไหลผ่านหัวใจมักเหนี่ยวนำให้เกิดหัวใจห้องล่างเต้นพลิ้ว (Ventricular fibrillation) ซึ่งเป็นสาเหตุการเสียชีวิตฉับพลันที่พบบ่อยที่สุด"
+            explanation: "เฉลย: B) To extract all unbound intracellular water.\nคำอธิบาย: กระบวนการ Dehydration ใช้แอลกอฮอล์ความเข้มข้นเพิ่มขึ้นตามลำดับ เพื่อดึงน้ำที่ไม่ได้จับยึด (Unbound water) ออกจากเซลล์อย่างค่อยเป็นค่อยไป เตรียมความพร้อมสำหรับการแทรกซึมของพาราฟิน (ซึ่งไม่เข้ากับน้ำ)"
         },
         {
-            question: "4. A 25-year-old diver ascends from 30 meters within 15 seconds. Shortly after reaching the surface, he develops severe, deep joint pain ('the bends'). This clinical presentation is best explained by which physical law?",
-            options: ["A. Dalton's Law", "B. Henry's Law", "C. Boyle's Law", "D. Poiseuille's Law", "E. Starling's Law"],
+            question: "10. A technician is embedding a skin biopsy into a paraffin wax block. Instead of embedding the skin 'on edge' (vertically), the technician accidentally embeds it flat (horizontally) against the mold. When the pathologist views the slide, what is the critical diagnostic consequence?",
+            options: ["A) The tissue will shatter due to over-dehydration.", "B) The epithelial cells will lose their DNA.", "C) The pathologist cannot evaluate all layers of the skin simultaneously or accurately measure the depth of tumor invasion.", "D) The wax will not solidify properly.", "E) The tissue will stain entirely pink, losing basophilia."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) The pathologist cannot evaluate all layers of the skin simultaneously or accurately measure the depth of tumor invasion.\nคำอธิบาย: การฝังชิ้นเนื้อผิดทิศทาง (เช่น ฝังผิวหนังในแนวนอนแทนที่จะเป็นแนวตั้ง 'on edge') จะทำให้เมื่อตัดสไลด์ออกมา จะไม่เห็นโครงสร้างผิวหนังครบทุกชั้น (Epidermis, Dermis, Subcutis) ทำให้ไม่สามารถประเมินความลึกของการลุกลามของเนื้องอกได้"
+        },
+        {
+            question: "11. A microtome is used to slice a paraffin-embedded tissue block into ultra-thin sections. For a routine H&E stain, what is the standard thickness to ensure a proper cellular monolayer?",
+            options: ["A) 1-2 microns", "B) 3-5 microns", "C) 8-10 microns", "D) 15-20 microns", "E) 50 microns"],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Henry's Law\nคำอธิบาย: โรคน้ำหนีบ (Decompression sickness) เกิดตามกฎของเฮนรี (Henry's Law) ที่อธิบายว่าความสามารถในการละลายของก๊าซในของเหลวแปรผันตามความดัน เมื่อความดันลดลงอย่างรวดเร็ว ก๊าซไนโตรเจนที่ละลายในเลือดจึงกลายสภาพเป็นฟองก๊าซอุดตันตามข้อต่อและหลอดเลือด"
+            explanation: "เฉลย: B) 3-5 microns\nคำอธิบาย: สำหรับการย้อมสี H&E ทั่วไป (Routine H&E stain) ความหนามาตรฐานของการตัดชิ้นเนื้อ (Microtomy) คือ 3-5 ไมครอน ซึ่งเป็นความหนาที่เหมาะสมเพื่อให้เซลล์เรียงตัวเป็นชั้นเดียว (Monolayer) แสงผ่านได้ และสังเกตรายละเอียดได้ชัดเจน"
         },
         {
-            question: "5. A 35-year-old agricultural worker is found in an altered state of consciousness after accidental ingestion of an herbicide. He later develops progressive, fatal pulmonary fibrosis. The toxin likely acts via which mechanism?",
-            options: ["A. Inhibition of mitochondrial complex IV", "B. Generation of free radicals via redox cycling", "C. Competitive antagonism of acetylcholine", "D. Uncoupling of oxidative phosphorylation", "E. Binding to hemoglobin with high affinity"],
+            question: "12. A pathologist examines a liver biopsy stained with H&E. The cytoplasm of the hepatocytes appears bright pink. Based on the biochemical principles of the stain, what causes the cytoplasm to take on this color?",
+            options: ["A) Hematoxylin, a positively charged dye, binds to the basic cytoplasm.", "B) Eosin, a negatively charged (acidic) dye, binds to basic intracellular proteins in the cytoplasm.", "C) The cells were subjected to prolonged cold ischemia.", "D) The tissue was embedded on end.", "E) Eosin acts as an enzyme that degrades RNA, leaving a pink residue."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Generation of free radicals via redox cycling\nคำอธิบาย: ยากำจัดวัชพืชพาราควอต (Paraquat) มีความจำเพาะต่อการสะสมในปอด โดยมันจะสร้างอนุมูลอิสระ (ROS) ผ่านกระบวนการ Redox cycling อย่างต่อเนื่อง ทำลายเนื้อเยื่อปอดจนเกิดพังผืด (Pulmonary fibrosis) รุนแรง"
+            explanation: "เฉลย: B) Eosin, a negatively charged (acidic) dye, binds to basic intracellular proteins in the cytoplasm.\nคำอธิบาย: สี Eosin เป็นสีที่มีประจุลบ (Acidic dye) จึงเข้าไปจับกับโปรตีนในไซโตพลาสซึมที่มีประจุบวก (Basic proteins) ทำให้ไซโตพลาสซึมติดสีชมพู (Acidophilic/Eosinophilic)"
         },
         {
-            question: "6. A house fire victim is brought to the ER with a 'cherry-red' appearance of the skin and oral mucosa. What is the molecular basis of the hypoxia experienced by this patient?",
-            options: ["A. Competitive binding to Cytochrome c oxidase", "B. Oxidation of ferrous iron in hemoglobin", "C. Inhibition of methemoglobin reductase", "D. High affinity binding to hemoglobin preventing oxygen dissociation", "E. Formation of sulfhemoglobin"],
+            question: "13. A patient with a suspected fungal infection undergoes a lung biopsy. Routine H&E staining shows inflammation but no clear organisms. Which special stain should the pathologist order to specifically highlight the fungal cell walls?",
+            options: ["A) Periodic acid–Schiff (PAS)", "B) Trichrome Stain", "C) Gomori Methenamine Silver (GMS)", "D) Prussian Blue", "E) Congo Red"],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Gomori Methenamine Silver (GMS)\nคำอธิบาย: สี GMS นิยมใช้ย้อมเพื่อย้อมผนังเซลล์ของเชื้อรา (Fungal cell walls) ให้ติดสีดำเด่นชัด ตัดกับพื้นหลังสีเขียว ทำให้มองหาเชื้อราได้ง่ายกว่าสี H&E"
+        },
+        {
+            question: "14. A lung biopsy from a 60-year-old smoker reveals a solid, undifferentiated tumor. The pathologist orders an IHC panel. The tumor is strongly positive for TTF-1 and Pan-CK, but negative for CD45 and S100. What is the most accurate diagnostic interpretation?",
+            options: ["A) Primary Melanoma", "B) Primary T-Cell Lymphoma", "C) Metastatic Sarcoma", "D) Primary Lung Adenocarcinoma", "E) Benign Granuloma"],
             correctAnswer: 3,
-            explanation: "เฉลย: D. High affinity binding to hemoglobin preventing oxygen dissociation\nคำอธิบาย: พิษคาร์บอนมอนอกไซด์ (CO) ทำให้ผิวสีแดงเชอร์รี่ CO จับกับฮีโมโกลบินได้ดีกว่าออกซิเจน 200 เท่า เกิดเป็น Carboxyhemoglobin ซึ่งไม่เพียงแต่แย่งที่จับ แต่ยังดึงรั้งออกซิเจนที่เหลือไม่ให้ปล่อยให้เนื้อเยื่อ (Shift left) เกิดภาวะ Hypoxia รุนแรง"
+            explanation: "เฉลย: D) Primary Lung Adenocarcinoma\nคำอธิบาย: ผล IHC: Pan-CK(+) บ่งชี้ว่าเป็นมะเร็งเยื่อบุ (Carcinoma), TTF-1(+) บ่งชี้ว่ามีต้นกำเนิดจากปอด (หรือไทรอยด์), CD45(-) ตัดมะเร็งต่อมน้ำเหลือง (Lymphoma) ออก, S100(-) ตัด Melanoma ออก ดังนั้น วินิจฉัยได้ว่าเป็นมะเร็งปอด (Primary Lung Adenocarcinoma)"
         },
         {
-            question: "7. A worker is exposed to a chemical agent that causes palmar hyperkeratosis and 'raindrop' pattern skin hypopigmentation. Long-term, this patient is at significantly increased risk for which cancer?",
-            options: ["A. Basal cell carcinoma", "B. Malignant melanoma", "C. Squamous cell carcinoma", "D. Hepatic angiosarcoma", "E. Renal cell carcinoma"],
+            question: "15. In an Immunohistochemistry procedure, heat is applied to the tissue slides before the primary antibody is introduced. What is the specific purpose of this heating step?",
+            options: ["A) To melt away the remaining paraffin wax.", "B) To dehydrate the tissue further.", "C) To perform Antigen Retrieval by breaking formalin cross-links and unmasking protein targets.", "D) To activate the DAB chromogen into a brown precipitate.", "E) To destroy any background bacteria on the slide."],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Squamous cell carcinoma\nคำอธิบาย: อาการรอยโรคที่ผิวหนังแบบ Hyperkeratosis และ 'Raindrop' pigmentation เป็นลักษณะเฉพาะของพิษสารหนู (Arsenic) เรื้อรัง ซึ่งจะเพิ่มความเสี่ยงต่อการเกิดมะเร็งผิวหนังชนิด Squamous cell carcinoma"
+            explanation: "เฉลย: C) To perform Antigen Retrieval by breaking formalin cross-links and unmasking protein targets.\nคำอธิบาย: การให้ความร้อน (Heat-Induced Epitope Retrieval - HIER) ในกระบวนการ IHC มีจุดประสงค์เพื่อทำลายพันธะเชื่อมขวาง (Cross-links) ที่เกิดจากฟอร์มาลิน เพื่อเปิดเผยตำแหน่งแอนติเจน (Antigen retrieval) ให้แอนติบอดีเข้าไปจับได้"
         },
         {
-            question: "8. A pathologist examines a fatal wound on a patient’s arm. The wound shows irregular, bruised edges and, upon careful inspection, intact blood vessels and nerve fibers are observed bridging the gap. How should this wound be classified?",
-            options: ["A. Incised wound", "B. Puncture wound", "C. Laceration", "D. Abrasion", "E. Avulsion"],
+            question: "16. A patient with Non-Small Cell Lung Cancer (NSCLC) has a biopsy sent for molecular testing. The oncologist wants to know if the patient is a candidate for Pembrolizumab, an immunotherapy drug. Which biomarker must the pathologist evaluate via IHC to predict the response to this specific drug?",
+            options: ["A) Estrogen Receptor (ER)", "B) HER2", "C) PD-L1", "D) BRAF V600E", "E) ALK"],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Laceration\nคำอธิบาย: บาดแผลฉีกขาด (Laceration) เกิดจากแรงกระแทกทื่อๆ (Blunt force) ทำให้เนื้อเยื่อปริแตก ขอบแผลจะไม่เรียบ ช้ำ และลักษณะเด่นคือจะมี 'Tissue bridging' (เส้นเลือดและเส้นประสาทที่ยืดหยุ่นกว่ายังคงหลงเหลือพาดผ่านแผล) ต่างจากแผลถูกของมีคม (Incised wound) ที่จะตัดขาดเรียบทั้งหมด"
+            explanation: "เฉลย: C) PD-L1\nคำอธิบาย: Pembrolizumab เป็นยาในกลุ่ม Immune checkpoint inhibitor ที่ออกฤทธิ์ยับยั้ง PD-1/PD-L1 pathway การตรวจระดับ PD-L1 ด้วย IHC บนเซลล์มะเร็ง จึงจำเป็นเพื่อประเมินว่าผู้ป่วยจะตอบสนองต่อยานี้หรือไม่"
         },
         {
-            question: "9. A soldier is exposed to a 15 Gy whole-body dose of ionizing radiation. One week later, he presents with intractable diarrhea and septic shock. Which acute radiation syndrome is he experiencing?",
-            options: ["A. Hematopoietic Syndrome", "B. Gastrointestinal Syndrome", "C. Cardiovascular Syndrome", "D. Cerebral Syndrome", "E. Pulmonary Syndrome"],
+            question: "17. During a complex parotid gland surgery, the surgeon is unsure if a small nerve adjacent to the tumor is infiltrated by cancer cells. The surgeon needs an answer within 15-20 minutes to decide whether to sacrifice the nerve. Which pathological consultation must be requested?",
+            options: ["A) Permanent H&E Section", "B) Cell Block Preparation", "C) Rapid On-Site Evaluation (ROSE)", "D) Intraoperative Frozen Section", "E) Next-Generation Sequencing (NGS)"],
+            correctAnswer: 3,
+            explanation: "เฉลย: D) Intraoperative Frozen Section\nคำอธิบาย: Intraoperative Frozen Section (การตรวจชิ้นเนื้อแช่แข็งขณะผ่าตัด) ใช้เมื่อศัลยแพทย์ต้องการคำตอบแบบเร่งด่วน (15-20 นาที) ระหว่างการผ่าตัด เพื่อตัดสินใจขอบเขตการผ่าตัด หรือยืนยันรอยโรค"
+        },
+        {
+            question: "18. A 25-year-old patient presents with a swollen, necrotic cervical lymph node. The clinical suspicion is highly suggestive of active Tuberculosis (a highly infectious disease). The surgeon considers sending the node for an intraoperative frozen section to confirm granulomas. Why should the pathologist refuse this request?",
+            options: ["A) The tissue is too calcified to freeze.", "B) Frozen sections pose severe biohazard risks to lab staff when highly infectious diseases like TB are suspected.", "C) TB bacteria are destroyed by cold temperatures.", "D) A lymph node is too small to be frozen.", "E) Granulomas cannot be seen under a microscope without IHC."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Gastrointestinal Syndrome\nคำอธิบาย: การได้รับรังสีปริมาณ 10-20 Gy จะทำให้เกิด Gastrointestinal Syndrome โดยรังสีจะทำลาย Stem cells ใน Crypts ของลำไส้ ทำให้เยื่อบุลำไส้ลอกหลุด เกิดอาการท้องเสียรุนแรงและติดเชื้อในกระแสเลือดตายใน 1-2 สัปดาห์"
+            explanation: "เฉลย: B) Frozen sections pose severe biohazard risks to lab staff when highly infectious diseases like TB are suspected.\nคำอธิบาย: การทำ Frozen section ไม่มีการใช้ฟอร์มาลินฆ่าเชื้อ (No fixation) จึงมีความเสี่ยงสูงที่เชื้อโรคติดต่อร้ายแรง (เช่น TB, HIV) จะแพร่กระจายในห้องปฏิบัติการ (Biohazard risk) จึงไม่ควรทำในกรณีที่สงสัยโรคติดเชื้อเหล่านี้"
         },
         {
-            question: "10. A victim is recovered from a fire with third-degree burns covering 40% of his body surface. He is hypotensive and generalized edema develops. What is the fundamental mechanism of 'Burn Shock' in this patient?",
-            options: ["A. Primary myocardial failure", "B. Generalized capillary leak syndrome", "C. Neurogenic vasodilation", "D. Acute adrenal insufficiency", "E. Obstructive pulmonary embolism"],
+            question: "19. A cytopathologist is called to the endoscopy suite to perform Rapid On-Site Evaluation (ROSE) during an FNA of a pancreatic mass. What is the primary function of the pathologist in this specific setting?",
+            options: ["A) To administer chemotherapy immediately if cancer is found.", "B) To provide real-time feedback on specimen adequacy before the patient leaves the suite.", "C) To perform a complete staging of the cancer.", "D) To process the tissue into a paraffin block on the spot.", "E) To legally sign out the final pathology report."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Generalized capillary leak syndrome\nคำอธิบาย: Burn shock เป็นภาวะช็อกจากการเสียสารน้ำรุนแรง (Hypovolemic) ซึ่งเกิดจากการหลั่งสารตัวกลางอักเสบจำนวนมาก ทำให้เส้นเลือดฝอยทั่วร่างกายรั่วซึม (Generalized capillary leak) พลาสมาจึงไหลออกนอกหลอดเลือดเกิดอาการบวมทั่วร่างกาย"
+            explanation: "เฉลย: B) To provide real-time feedback on specimen adequacy before the patient leaves the suite.\nคำอธิบาย: Rapid On-Site Evaluation (ROSE) มีเป้าหมายหลักเพื่อตรวจสอบว่าเซลล์ที่เจาะมาได้ (Aspirate) มีปริมาณและความสมบูรณ์เพียงพอ (Adequacy) ต่อการวินิจฉัยหรือไม่ เพื่อหลีกเลี่ยงการเจาะซ้ำในภายหลัง"
         },
         {
-            question: "11. A 30-year-old climber rapidly ascends to 5,000 meters. He develops a severe headache, ataxia, and altered mental status. What is the initiating pathophysiological event?",
-            options: ["A. Increase in CSF production", "B. Vasogenic cerebral edema", "C. Cytotoxic cerebral edema", "D. Sudden hypertensive crisis", "E. Thrombosis of the sagittal sinus"],
+            question: "20. A clinician performs a Fine Needle Aspiration using a suction technique on a highly fibrotic breast mass. After preparing the slide, the pathologist notes that the cells are sheared apart, with ruptured membranes and scattered nuclear contents, making diagnosis impossible. What is the root cause of this artifact?",
+            options: ["A) Cold ischemia time exceeded 1 hour.", "B) Excessive negative pressure (vacuum) caused suction lysis.", "C) The slide was wet-fixed in alcohol instead of air-dried.", "D) The needle gauge used was too large (14G).", "E) Formalin concentration was too high."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Vasogenic cerebral edema\nคำอธิบาย: ผู้ป่วยมีอาการสมองบวมจากที่สูง (High Altitude Cerebral Edema - HACE) ซึ่งเริ่มต้นจากการที่สมองขาดออกซิเจน ทำให้หลอดเลือดขยายตัวอย่างมากจนแรงดันดันให้น้ำรั่วซึมผ่าน Blood-Brain Barrier ออกมานอกเซลล์ (Vasogenic edema)"
+            explanation: "เฉลย: B) Excessive negative pressure (vacuum) caused suction lysis.\nคำอธิบาย: การใช้แรงดูด (Suction) มากเกินไปในการทำ FNA สามารถทำให้เซลล์แตก (Suction lysis) หรือฉีกขาด (Shearing) ทำให้ไม่สามารถประเมินลักษณะเซลล์เพื่อการวินิจฉัยได้"
         },
         {
-            question: "12. A patient with a chronic, non-healing ulcer on a stable burn scar from 30 years ago is biopsied. Histology confirms squamous cell carcinoma. What is the correct term for this entity?",
-            options: ["A. Bowen's disease", "B. Marjolin's ulcer", "C. Actinic keratosis", "D. Basal cell carcinoma", "E. Erythroplasia of Queyrat"],
+            question: "21. A patient with chronic myelogenous leukemia (CML) requires molecular testing to identify the BCR-ABL1 gene fusion (a fusion transcript). Because this target is an RNA molecule, which specific molecular technique must be used to convert the highly unstable RNA into DNA before amplification?",
+            options: ["A) Standard PCR", "B) Fluorescence In Situ Hybridization (FISH)", "C) Reverse Transcriptase PCR (RT-PCR)", "D) Next-Generation Sequencing (NGS)", "E) Chromogenic In Situ Hybridization (CISH)"],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Reverse Transcriptase PCR (RT-PCR)\nคำอธิบาย: RT-PCR (Reverse Transcriptase PCR) เป็นเทคนิคที่ใช้เอนไซม์ Reverse Transcriptase เพื่อแปลง RNA ที่ไม่เสถียร ให้เป็น DNA ที่เสถียรกว่า (cDNA) ก่อนนำไปเพิ่มปริมาณ (Amplification) ด้วย PCR ต่อไป"
+        },
+        {
+            question: "22. A Molecular Tumor Board (MTB) is reviewing a case of advanced colon cancer. They need to simultaneously evaluate hundreds of genes to detect single nucleotide variants, indels, and determine Tumor Mutational Burden (TMB) from a single small biopsy. Which diagnostic technology is strictly required?",
+            options: ["A) Routine H&E Staining", "B) Next-Generation Sequencing (NGS)", "C) Polymerase Chain Reaction (PCR)", "D) Immunohistochemistry (IHC)", "E) Exfoliative Cytology"],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Marjolin's ulcer\nคำอธิบาย: Marjolin's ulcer คือมะเร็งผิวหนังชนิด Squamous cell carcinoma ที่เกิดขึ้นบนรอยแผลเป็นเรื้อรัง เช่น แผลไฟไหม้น้ำร้อนลวกเก่าๆ หรือแผลเรื้อรังที่ไม่ยอมหาย"
+            explanation: "เฉลย: B) Next-Generation Sequencing (NGS)\nคำอธิบาย: Next-Generation Sequencing (NGS) เป็นเทคโนโลยีขั้นสูงที่สามารถอ่านลำดับยีนได้หลายร้อยถึงหลายพันยีนพร้อมกัน (Massively parallel sequencing) ทำให้สามารถหาการกลายพันธุ์และประเมิน TMB ได้จากชิ้นเนื้อขนาดเล็ก"
         },
         {
-            question: "13. A patient bitten by a snake presents with systemic bleeding and a Venous Clotting Time (VCT) of > 20 minutes. His urine is dark brown. The dark urine is most likely due to:",
-            options: ["A. Myoglobinuria from rhabdomyolysis", "B. Hemoglobinuria from intravascular hemolysis", "C. Direct renal tubular necrosis", "D. Acute tubular necrosis from hypotension", "E. Urinary tract infection"],
+            question: "23. A patient undergoes a cervical Pap smear. The molecular test returns positive for High-Risk HPV-16. According to the molecular pathogenesis of HPV, what is the direct consequence of the E6 and E7 viral oncoproteins integrating into the host cells?",
+            options: ["A) They induce an immediate autoimmune attack against the cervix.", "B) They aggressively inhibit human tumor suppressor genes (p53 and Rb), leading to uncontrolled proliferation.", "C) They cause the cells to differentiate into bone tissue.", "D) They stop the cells from shedding into the cervical fluid.", "E) They cause immediate autolysis of the cervical mucosa."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Hemoglobinuria from intravascular hemolysis\nคำอธิบาย: อาการเลือดออก เลือดแข็งตัวช้า (VCT > 20 นาที) และปัสสาวะสีโคคาโคล่า เป็นลักษณะเด่นของพิษงูแมวเซา (Russell's viper) ซึ่งทำให้เกิด DIC (เลือดไม่แข็งตัว) และมีการแตกของเม็ดเลือดแดงในหลอดเลือด (Intravascular hemolysis) ทำให้มีฮีโมโกลบินหลุดปนออกมาในปัสสาวะ"
+            explanation: "เฉลย: B) They aggressively inhibit human tumor suppressor genes (p53 and Rb), leading to uncontrolled proliferation.\nคำอธิบาย: โปรตีนก่อมะเร็ง E6 และ E7 ของ High-Risk HPV ทำงานโดยยับยั้งยีนต้านมะเร็ง (Tumor suppressor genes) ที่สำคัญ คือ p53 และ Rb ตามลำดับ ทำให้เซลล์สูญเสียการควบคุมและแบ่งตัวอย่างผิดปกติ"
         },
         {
-            question: "14. A patient accidentally ingests an organophosphate pesticide. He presents with SLUDGE syndrome. Which mechanism differentiates organophosphate toxicity from carbamate toxicity?",
-            options: ["A. Reversibility of binding", "B. Aging of the enzyme-toxin complex", "C. Involvement of nicotinic receptors only", "D. CNS penetration depth", "E. The need for metabolic activation"],
+            question: "24. A Pathology report for a breast cancer excision includes the 'Histologic Grade' (e.g., Grade 3). Which specific microscopic features does the pathologist evaluate to determine this grade, which indicates the tumor's biological aggressiveness?",
+            options: ["A) The physical dimensions of the tumor in centimeters.", "B) The distance of the tumor cells from the surgical ink.", "C) Tissue architecture (differentiation), nuclear pleomorphism, and mitotic rate.", "D) The presence or absence of the HER2 protein.", "E) The exact anatomical quadrant of the breast involved."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Tissue architecture (differentiation), nuclear pleomorphism, and mitotic rate.\nคำอธิบาย: Histologic Grade ของมะเร็งเต้านม (Nottingham Grading System) ประเมินจาก 3 ปัจจัย คือ 1. การสร้างท่อ/ต่อม (Tubule formation/Differentiation) 2. ความผิดปกติของนิวเคลียส (Nuclear pleomorphism) และ 3. อัตราการแบ่งตัว (Mitotic count)"
+        },
+        {
+            question: "25. The Multidisciplinary Tumor Board (MDT) notices a 'Discordance' in a patient's case: the radiologist strongly suspects a highly aggressive malignancy based on MRI, but the pathologist's report states 'Benign inflammatory tissue.' What is the mandatory next step in the clinical pathway?",
+            options: ["A) Proceed with aggressive chemotherapy based on the MRI.", "B) Ignore the MRI and discharge the patient.", "C) The pathologist issues a comment recommending clinical correlation and likely a repeat biopsy (Re-biopsy).", "D) Perform an immediate frozen section on the already fixed tissue.", "E) Change the pathology report to match the radiology report to avoid confusion."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) The pathologist issues a comment recommending clinical correlation and likely a repeat biopsy (Re-biopsy).\nคำอธิบาย: เมื่อเกิดความขัดแย้ง (Discordance) ระหว่างผลทางคลินิก/รังสีวิทยา กับผลพยาธิวิทยา (เช่น รังสีสงสัยมะเร็ง แต่ชิ้นเนื้อปกติ) พยาธิแพทย์จะแนะนำให้พิจารณาข้อมูลทางคลินิกร่วมด้วย (Clinical correlation) และมักจะแนะนำให้เจาะชิ้นเนื้อซ้ำ (Re-biopsy) เพราะอาจเกิดจาก Sampling error"
+        },
+        {
+            question: "26. A technician is preparing a tissue fixative for the operating room. According to standard pre-analytical protocols, what is the primary biochemical mechanism by which 10% Neutral Buffered Formalin (NBF) preserves tissue architecture and prevents autolysis?",
+            options: ["A) It extracts intracellular water through osmosis.", "B) It rapidly freezes the cytoplasm, halting enzymatic activity.", "C) It creates covalent methylene cross-bridges between protein molecules.", "D) It dissolves the lipid bilayer, allowing wax to enter the cells.", "E) It lowers the tissue pH to a level where bacteria cannot survive."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) It creates covalent methylene cross-bridges between protein molecules.\nคำอธิบาย: ฟอร์มาลินคงสภาพเนื้อเยื่อ (Fixation) โดยการสร้างพันธะโควาเลนต์ (Methylene cross-bridges) ระหว่างโปรตีนในเซลล์ ทำให้โปรตีนไม่สูญเสียรูปร่างและหยุดการทำงานของเอนไซม์ ป้องกันการเน่าสลาย (Autolysis)"
+        },
+        {
+            question: "27. Following a breast lumpectomy, the pathologist uses surgical inks to orient the specimen: red for the anterior margin, and blue for the deep (fascial) margin. The final microscopic report states: 'Invasive ductal carcinoma present; tumor cells extensively infiltrate the blue-inked margin.' What is the immediate clinical interpretation of this specific finding?",
+            options: ["A) The tumor is a deeply invasive melanoma.", "B) The patient has a positive deep margin, indicating residual tumor in the patient's chest wall/fascia, requiring re-excision.", "C) The tumor was completely excised because the red margin was clear.", "D) The blue ink caused a false-positive reaction under the microscope.", "E) The tumor has metastasized to the axillary lymph nodes."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Aging of the enzyme-toxin complex\nคำอธิบาย: สารกลุ่ม Organophosphates และ Carbamates ยับยั้งเอนไซม์ Acetylcholinesterase ทั้งคู่ แต่ Organophosphate หากปล่อยไว้จะเกิดกระบวนการ 'Aging' ทำให้พันธะจับแน่นอย่างถาวรและแก้ไม่หลุด ขณะที่ Carbamate จะจับแบบชั่วคราวและหลุดเองได้"
+            explanation: "เฉลย: B) The patient has a positive deep margin, indicating residual tumor in the patient's chest wall/fascia, requiring re-excision.\nคำอธิบาย: การพบเซลล์มะเร็งที่ขอบรอยตัดที่มีหมึกสีน้ำเงิน (Positive margin) แสดงว่าตัดมะเร็งออกไม่หมด และยังมีเซลล์มะเร็งหลงเหลืออยู่ในตัวผู้ป่วย (ในกรณีนี้คือส่วนลึกที่ติดกับผังผืด/ผนังหน้าอก) จึงจำเป็นต้องผ่าตัดซ้ำ (Re-excision)"
         },
         {
-            question: "15. Applying Joule's Law (Q = I^2 Rt), which tissue typically sustains the most severe thermal injury from an electrical current due to its high resistance?",
-            options: ["A. Nerve", "B. Blood vessel", "C. Muscle", "D. Skin", "E. Bone"],
-            correctAnswer: 4,
-            explanation: "เฉลย: E. Bone\nคำอธิบาย: ตามกฎของจูล (Q = I^2 Rt) ความร้อนที่เกิดจากกระแสไฟฟ้าแปรผันตามความต้านทาน (R) ของเนื้อเยื่อ กระดูก (Bone) มีความต้านทานไฟฟ้าสูงที่สุดในร่างกาย จึงเก็บกักและสร้างความร้อนรุนแรงที่สุด ทำให้เนื้อเยื่อรอบกระดูกสุกหรือไหม้รุนแรง"
-        },
-        {
-            question: "16. A bruise on a patient's leg transitions from purple to yellow-green. This color change is mediated by the metabolism of heme into:",
-            options: ["A. Hemosiderin", "B. Biliverdin", "C. Melanin", "D. Lipofuscin", "E. Protoporphyrin"],
+            question: "28. A 40-year-old male presents with a highly suspicious 6 mm asymmetrical, multi-colored mole on his forearm. To achieve both the definitive diagnosis and complete therapeutic removal in a single procedure while allowing the pathologist to evaluate the margins, which biopsy technique is the standard of care?",
+            options: ["A) Incisional wedge biopsy", "B) Excisional biopsy", "C) Shave biopsy", "D) Core needle biopsy (CNB)", "E) Fine needle aspiration (FNA)"],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Biliverdin\nคำอธิบาย: สีของรอยฟกช้ำ (Bruise) ที่เปลี่ยนจากแดงม่วง (Heme) เป็นสีเขียวเหลือง เกิดจากการที่เอนไซม์ Heme oxygenase ย่อยสลาย Heme ให้กลายเป็น Biliverdin (สีเขียว)"
+            explanation: "เฉลย: B) Excisional biopsy\nคำอธิบาย: สำหรับรอยโรคที่สงสัยว่าเป็น Melanoma และมีขนาดไม่ใหญ่มาก วิธีมาตรฐานคือ Excisional biopsy เพื่อตัดเอารอยโรคออกทั้งหมด (เพื่อการวินิจฉัยและรักษา) และช่วยให้พยาธิแพทย์สามารถประเมินขอบเขตและการลุกลามได้อย่างแม่นยำ"
         },
         {
-            question: "17. A worker in a semiconductor factory is exposed to chronic low-level mercury. What is the classic neurological triad associated with mercury toxicity?",
-            options: ["A. Tremor, gingivitis, and bizarre behavior", "B. Ataxia, peripheral neuropathy, and seizures", "C. Memory loss, weakness, and paralysis", "D. Blurring vision, deafness, and spasticity", "E. Stupor, hypotension, and bradycardia"],
+            question: "29. A patient has a massive 20 cm unresectable sarcoma deep in the thigh muscles. The oncologist requires a tissue diagnosis and molecular subtyping to initiate neoadjuvant chemotherapy to shrink the tumor before attempting surgery. The surgeon performs an image-guided core needle biopsy. What is the primary intent and major clinical limitation of this specific procedure?",
+            options: ["A) Intent: Therapeutic; Limitation: Causes severe hemodilution.", "B) Intent: Diagnostic; Limitation: Cannot evaluate surgical margin clearance.", "C) Intent: Curative; Limitation: Removes too much normal tissue.", "D) Intent: Diagnostic; Limitation: Destroys the cellular architecture completely.", "E) Intent: Therapeutic; Limitation: Requires rapid on-site evaluation (ROSE)."],
+            correctAnswer: 1,
+            explanation: "เฉลย: B) Intent: Diagnostic; Limitation: Cannot evaluate surgical margin clearance.\nคำอธิบาย: Core needle biopsy มีจุดประสงค์เพื่อการวินิจฉัย (Diagnostic) โดยนำชิ้นเนื้อขนาดเล็กมาตรวจ ข้อจำกัดคือไม่สามารถประเมินความสมบูรณ์ของการตัดเนื้องอก (Surgical margin) ได้ เพราะไม่ได้ตัดก้อนออกทั้งหมด"
+        },
+        {
+            question: "30. An endocrinologist is performing an FNA on a heavily vascularized thyroid nodule. To prevent red blood cells from obscuring the diagnostic epithelial cells (hemodilution), the clinician uses a 25G needle, gently inserting it into the nodule with rapid pecking motions without pulling back on the syringe plunger. What is this specific sampling technique?",
+            options: ["A) Abrasive exfoliative cytology", "B) Suction aspiration technique", "C) Core needle biopsy", "D) Capillary (French) technique", "E) Punch biopsy"],
+            correctAnswer: 3,
+            explanation: "เฉลย: D) Capillary (French) technique\nคำอธิบาย: Capillary technique (หรือ Non-aspiration FNA) คือการเจาะชิ้นเนื้อโดยใช้เข็มขนาดเล็กเจาะเข้าออกอย่างรวดเร็ว (Pecking motion) โดยไม่ใช้แรงดูด (No suction) เพื่ออาศัยแรงดึงดูดของหลอดเลือดฝอย (Capillary action) ดูดเซลล์เข้ามา ช่วยลดปัญหาเลือดปน (Hemodilution) โดยเฉพาะในอวัยวะที่มีเลือดมาก"
+        },
+        {
+            question: "31. A gynecologist performs a cervical Pap smear to screen for pre-cancerous dysplasia. The cells are smeared onto a glass slide. To evaluate the subtle, crisp nuclear chromatin patterns required to diagnose HPV-related changes using the Papanicolaou stain, what is the mandatory immediate next step?",
+            options: ["A) Allow the slide to air-dry completely to expand the cells.", "B) Submerge the slide instantly in 95% Ethyl alcohol (Wet Fixation).", "C) Apply a Romanowsky (Diff-Quik) stain directly to the wet slide.", "D) Fix the slide using a gentle flame.", "E) Place the slide in 10% Neutral Buffered Formalin for 24 hours."],
+            correctAnswer: 1,
+            explanation: "เฉลย: B) Submerge the slide instantly in 95% Ethyl alcohol (Wet Fixation).\nคำอธิบาย: การย้อมแบบ Papanicolaou (Pap stain) ต้องการรายละเอียดของนิวเคลียสที่คมชัด (Crisp nuclear detail) จึงจำเป็นต้องแช่สไลด์ในแอลกอฮอล์ทันที (Wet Fixation) ห้ามปล่อยให้เซลล์แห้ง"
+        },
+        {
+            question: "32. A pathologist examines a cytology smear from a lymph node FNA. The cells appear artificially flattened and expanded, allowing excellent visualization of the cytoplasmic granules and extracellular matrix, but the nuclear details are slightly smudged. Which fixation and staining combination produced this specific appearance?",
+            options: ["A) Wet Fixation with Papanicolaou (Pap) Stain", "B) Formalin Fixation with Hematoxylin & Eosin (H&E) Stain", "C) Air-Dried Fixation with Romanowsky (Diff-Quik/Giemsa) Stain", "D) Alcohol Fixation with Gomori Methenamine Silver (GMS) Stain", "E) Acid Decalcification with Masson's Trichrome Stain"],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Air-Dried Fixation with Romanowsky (Diff-Quik/Giemsa) Stain\nคำอธิบาย: การปล่อยให้เซลล์แห้ง (Air-dried fixation) แล้วย้อมด้วยสี Romanowsky (เช่น Diff-Quik, Giemsa) จะทำให้เซลล์แบนและขยายขนาดขึ้น (Flattened and expanded) ช่วยให้เห็นแกรนูลและสารเคลือบเซลล์ชัดเจน แต่รายละเอียดนิวเคลียสอาจเบลอเล็กน้อย"
+        },
+        {
+            question: "33. A pulmonologist drains 500 mL of fluid from a patient's pleural cavity. The fluid contains suspicious cells. The pathologist wants to perform a comprehensive 10-marker Immunohistochemistry (IHC) panel and extract DNA for Next-Generation Sequencing (NGS). Which cytology preparation technique bridges this fluid sample into a solid format suitable for these advanced tests?",
+            options: ["A) Direct wet smear", "B) Liquid Biopsy", "C) Abrasive exfoliative brush", "D) Cell Block", "E) Touch imprint cytology"],
+            correctAnswer: 3,
+            explanation: "เฉลย: D) Cell Block\nคำอธิบาย: Cell Block เป็นเทคนิคที่เปลี่ยนเซลล์จากของเหลว (Fluid) ให้กลายเป็นก้อนแข็ง (Solid format) โดยใช้สารคงสภาพและปั่นเหวี่ยง แล้วนำไปผ่านกระบวนการเหมือนเนื้อเยื่อปกติ ทำให้สามารถตัดได้หลายสไลด์เพื่อทำ IHC และสกัด DNA สำหรับ NGS"
+        },
+        {
+            question: "34. During routine tissue processing, after the tissue has been dehydrated by ascending grades of alcohol, it is submerged in Xylene. What is the specific role of Xylene in this automated process?",
+            options: ["A) It acts as a clearing agent, removing alcohol and allowing the hydrophobic paraffin wax to infiltrate the tissue.", "B) It forms cross-links with DNA to preserve it for molecular testing.", "C) It decalcifies the tissue, softening any small bone fragments.", "D) It stains the cytoplasm pink.", "E) It rehydrates the tissue to prepare it for microtomy."],
             correctAnswer: 0,
-            explanation: "เฉลย: A. Tremor, gingivitis, and bizarre behavior\nคำอธิบาย: อาการคลาสสิกของพิษปรอทอนินทรีย์เรื้อรัง (Inorganic mercury) คือ 3 อาการหลัก ได้แก่ เหงือกอักเสบ (Gingivitis), อาการสั่น (Tremor) และพฤติกรรมเปลี่ยนแปลงแปลกประหลาด หงุดหงิดง่าย (Erethism/Mad hatter syndrome)"
+            explanation: "เฉลย: A) It acts as a clearing agent, removing alcohol and allowing the hydrophobic paraffin wax to infiltrate the tissue.\nคำอธิบาย: Xylene ทำหน้าที่เป็น Clearing agent คือเป็นตัวกลางที่เข้ากันได้ทั้งกับแอลกอฮอล์และพาราฟิน โดยจะเข้าไปแทนที่แอลกอฮอล์ (ทำให้เนื้อเยื่อใส) และเปิดทางให้พาราฟิน (ซึ่งไม่ละลายในน้ำและแอลกอฮอล์) เข้าไปแทรกซึมเนื้อเยื่อได้"
         },
         {
-            question: "18. A fire victim has bright red venous blood and severe lactic acidosis. What is the biochemical target of the most likely poison?",
-            options: ["A. Hemoglobin", "B. Cytochrome c oxidase", "C. Acetylcholinesterase", "D. Na+/K+ ATPase", "E. Mitochondrial Complex I"],
+            question: "35. A pathology technician is embedding a segment of a fallopian tube (a tubular structure) into a paraffin wax block. To ensure the pathologist can evaluate the complete circular geometry of the lumen, how must this tissue be physically oriented in the wax mold?",
+            options: ["A) Embedded flat, maximizing the surface area facing the blade.", "B) Embedded 'on edge' (vertically).", "C) Embedded 'on end' so the blade cuts a cross-section.", "D) It must be frozen, not embedded in wax.", "E) Crushed to fit entirely within the cassette."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) Embedded 'on end' so the blade cuts a cross-section.\nคำอธิบาย: สำหรับโครงสร้างที่เป็นท่อ (เช่น หลอดเลือด ลำไส้ ปีกมดลูก) ต้องฝังในแนวตั้ง (On end) เพื่อให้เมื่อตัดด้วยเครื่องตัดชิ้นเนื้อ (Microtome) จะได้ภาพหน้าตัดขวาง (Cross-section) ที่แสดงให้เห็นโครงสร้างทุกชั้นและช่องว่าง (Lumen) ภายในท่อ"
+        },
+        {
+            question: "36. During microtomy, ultra-thin slices of paraffin-embedded tissue (3-5 microns) come off the blade as a continuous, slightly wrinkled ribbon. The technician immediately transfers this ribbon to a warm water bath (45°C). What is the primary purpose of this flotation step?",
+            options: ["A) To melt the paraffin wax away completely.", "B) To expand the delicate tissue ribbon and eliminate wrinkles before capturing it onto a glass slide.", "C) To perform antigen retrieval via heat.", "D) To permanently stain the tissue.", "E) To extract unbound water from the cells."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Cytochrome c oxidase\nคำอธิบาย: อาการเลือดดำสีแดงสด (เพราะเนื้อเยื่อดึง O2 ไปใช้ไม่ได้) และ Lactic acidosis รุนแรง เป็นลักษณะเฉพาะของพิษไซยาไนด์ (Cyanide) ซึ่งออกฤทธิ์โดยการจับกับเหล็กใน Cytochrome c oxidase (Complex IV) ของไมโทคอนเดรีย ทำให้หยุดกระบวนการสร้าง ATP ทันที"
+            explanation: "เฉลย: B) To expand the delicate tissue ribbon and eliminate wrinkles before capturing it onto a glass slide.\nคำอธิบาย: การนำริบบิ้นเนื้อเยื่อไปลอยในอ่างน้ำอุ่น (Flotation) ช่วยให้ความร้อนคลายริ้วรอย (Wrinkles) และขยายเนื้อเยื่อให้เรียบตึง (Expand) ทำให้สามารถช้อนสไลด์แก้วมารับชิ้นเนื้อได้ในสภาพที่สมบูรณ์"
         },
         {
-            question: "19. A worker suffers an industrial accident and presents with severe respiratory distress 24 hours later. Histology of the lung shows 'hyaline membranes.' This is characteristic of which lung pathology related to environmental injury?",
-            options: ["A. Pneumoconiosis", "B. Acute Respiratory Distress Syndrome", "C. Pulmonary fibrosis", "D. Pulmonary infarction", "E. Bronchitis"],
+            question: "37. Under a microscope viewing an H&E stained slide, a pathologist notices that the rough endoplasmic reticulum (RER) and ribosomes within a plasma cell are stained an intense, crisp blue color. Based on the biochemical principles of H&E, why do these specific organelles stain blue?",
+            options: ["A) They contain basic proteins that attract the acidic Eosin dye.", "B) They are heavily calcified, reacting with Hematoxylin.", "C) They contain abundant acidic RNA, which electrostatically attracts the positively charged (basic) Hematoxylin dye.", "D) The tissue was over-fixed in formalin.", "E) Eosin acts as a primary chromogen that turns blue in the presence of lipids."],
+            correctAnswer: 2,
+            explanation: "เฉลย: C) They contain abundant acidic RNA, which electrostatically attracts the positively charged (basic) Hematoxylin dye.\nคำอธิบาย: Rough ER และไรโบโซม มีปริมาณ RNA จำนวนมาก ซึ่ง RNA มีประจุลบ (Acidic) จึงดึงดูดสี Hematoxylin ที่มีประจุบวก (Basic dye) ทำให้ติดสีน้ำเงิน (Basophilic)"
+        },
+        {
+            question: "38. A 55-year-old patient with chronic Hepatitis C undergoes a liver biopsy to determine the extent of liver damage. The pathologist needs to assess the amount of collagen deposition to stage the degree of cirrhosis. Which special stain should be ordered to specifically highlight the fibrotic scar tissue?",
+            options: ["A) Periodic acid–Schiff (PAS)", "B) Masson's Trichrome Stain", "C) Gomori Methenamine Silver (GMS)", "D) Prussian Blue", "E) Acid-Fast Bacillus (AFB)"],
             correctAnswer: 1,
-                explanation: "เฉลย: B. Acute Respiratory Distress Syndrome\nคำอธิบาย: Hyaline membranes (แผ่นโปรตีนและซากเซลล์สีชมพูเคลือบผนังถุงลม) เป็นลักษณะทางพยาธิวิทยาที่คลาสสิกที่สุดของภาวะปอดอักเสบรุนแรงเฉียบพลัน ARDS (Acute Respiratory Distress Syndrome) ที่เกิดจากการสูดดมสารเคมีหรือควันพิษ"
+            explanation: "เฉลย: B) Masson's Trichrome Stain\nคำอธิบาย: Masson's Trichrome เป็นสีพิเศษที่ใช้ย้อมคอลลาเจน (Collagen/Fibrosis) ให้ติดสีน้ำเงินหรือเขียว ซึ่งมีประโยชน์มากในการประเมินระดับพังผืด (Fibrosis/Cirrhosis) ในตับ"
         },
         {
-            question: "20. A construction worker is exposed to high-voltage AC current. Which mechanism is most likely responsible for immediate cardiac arrest?",
-            options: ["A. Direct thermal injury to the myocardium", "B. Asystole from massive depolarization", "C. Ventricular fibrillation", "D. Coronary artery spasm", "E. Massive catecholamine surge"],
+            question: "39. A lung biopsy from an immunocompromised patient reveals large areas of caseating granulomas (necrotic inflammation). The clinical suspicion is active Tuberculosis. Which specific special stain must the pathologist order to identify the mycolic acid in the cell walls of the suspected pathogen?",
+            options: ["A) Gomori Methenamine Silver (GMS)", "B) Prussian Blue", "C) Acid-Fast Bacillus (AFB) Stain", "D) Periodic acid–Schiff (PAS)", "E) Congo Red"],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Ventricular fibrillation\nคำอธิบาย: กระแสไฟฟ้าสลับ (Alternating Current - AC) มักจะไปรบกวนคลื่นไฟฟ้าหัวใจ ทำให้กล้ามเนื้อหัวใจเต้นผิดจังหวะแบบสั่นพลิ้ว (Ventricular fibrillation) ซึ่งนำไปสู่ภาวะหัวใจหยุดเต้นฉับพลัน"
+            explanation: "เฉลย: C) Acid-Fast Bacillus (AFB) Stain\nคำอธิบาย: เชื้อวัณโรค (Mycobacterium tuberculosis) มีกรดไมโคลิก (Mycolic acid) ที่ผนังเซลล์ ทำให้มันทนต่อการล้างสีด้วยกรด-แอลกอฮอล์ จึงต้องใช้สี Acid-Fast Bacillus (AFB) ในการย้อมหาเชื้อนี้"
         },
         {
-            question: "21. A patient presents with linear tracks of blistering dermatitis on their forearm after brushing an insect off their skin. This is classic for:",
-            options: ["A. Brown Recluse bite", "B. Paederus dermatitis", "C. Allergic reaction to wasp", "D. Chemical burn", "E. Psoriasiform toxicoderma"],
+            question: "40. A 60-year-old female is diagnosed with invasive breast carcinoma. Her biopsy is sent for biomarker profiling via Immunohistochemistry (IHC). The results are: Estrogen Receptor (ER) Negative, Progesterone Receptor (PR) Negative, and HER2 is strongly Positive (3+). Based on the principles of Theranostics, which targeted therapy is this patient biologically vulnerable to?",
+            options: ["A) Tamoxifen (Anti-Estrogen)", "B) Trastuzumab (Anti-HER2 monoclonal antibody)", "C) Pembrolizumab (Anti-PD-L1)", "D) Standard generalized chemotherapy only", "E) Radiation therapy exclusively"],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Paederus dermatitis\nคำอธิบาย: ผื่นลักษณะเป็นทางยาว (Linear tracks) หรือเป็นรอยพับประกบกัน (Kissing lesions) เกิดจากการปัดหรือบี้แมลงก้นกระดก (Rove beetle/Paederus) ทำให้สาร Pederin ซึ่งมีฤทธิ์กัดกร่อนเปื้อนผิวหนัง"
+            explanation: "เฉลย: B) Trastuzumab (Anti-HER2 monoclonal antibody)\nคำอธิบาย: ผู้ป่วยมีผล IHC เป็น HER2 Positive (3+) จึงสามารถใช้ยาที่พุ่งเป้าไปที่ HER2 (Targeted therapy) ได้ เช่น Trastuzumab (Herceptin) ซึ่งเป็นยาที่ออกแบบมาเพื่อจัดการกับมะเร็งที่มีตัวรับชนิดนี้โดยเฉพาะ"
         },
         {
-            question: "22. A marathon runner finishes the race and presents with mild tachycardia and core temp of 38.9 C. He is fully conscious. The most likely diagnosis is:",
-            options: ["A. Exertional heat stroke", "B. Classic heat stroke", "C. Heat exhaustion", "D. Heat cramps", "E. Heat syncope"],
+            question: "41. A 45-year-old male presents with a massive, firm lymph node in his groin. The biopsy reveals a completely undifferentiated tumor. The pathologist runs a broad lineage IHC panel. The tumor cells are strongly positive for S100 and Melan-A, but completely negative for Pan-Cytokeratin (Pan-CK) and CD45. What is the definitive diagnosis?",
+            options: ["A) Metastatic Carcinoma", "B) Primary T-Cell Lymphoma", "C) Metastatic Malignant Melanoma", "D) Primary B-Cell Lymphoma", "E) Metastatic Sarcoma"],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Heat exhaustion\nคำอธิบาย: ภาวะเพลียแดด (Heat exhaustion) อุณหภูมิร่างกายมักสูงแต่ไม่เกิน 40 C ผู้ป่วยยังมีสติสัมปชัญญะปกติ (Fully conscious) ต่างจาก Heat stroke ที่อุณหภูมิจะ > 40 C และต้องมีอาการทางระบบประสาท"
+            explanation: "เฉลย: C) Metastatic Malignant Melanoma\nคำอธิบาย: ผล IHC ชี้ชัด: S100 และ Melan-A เป็นมาร์กเกอร์สำหรับ Melanoma (เซลล์สร้างเม็ดสี) ส่วน Pan-CK (-) ตัดความเป็นมะเร็งเยื่อบุ (Carcinoma) และ CD45 (-) ตัดความเป็นมะเร็งต่อมน้ำเหลือง (Lymphoma)"
         },
         {
-            question: "23. A 60-year-old patient receives a high dose of radiotherapy for a localized malignancy. Which of the following tissues would show the least immediate damage according to the Law of Bergonié and Tribondeau?",
-            options: ["A. Intestinal crypt epithelium", "B. Hematopoietic stem cells", "C. Mature skeletal muscle", "D. Germinal epithelium of the testis", "E. Lymphoid follicles"],
+            question: "42. A patient has a suspected hematological malignancy (Lymphoma). On a standard H&E slide, B-cell and T-cell lymphocytes appear morphologically identical as 'small round blue cells.' Which paired Immunohistochemistry (IHC) markers are strictly required to differentiate a B-cell lymphoma from a T-cell lymphoma?",
+            options: ["A) Pan-CK and Vimentin", "B) S100 and Melan-A", "C) CD20 (B-cells) and CD3 (T-cells)", "D) TTF-1 and ER", "E) PD-L1 and HER2"],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Mature skeletal muscle\nคำอธิบาย: ตามกฎของ Bergonié & Tribondeau เนื้อเยื่อที่ไวต่อรังสีคือเซลล์ที่แบ่งตัวเร็วและยังไม่พัฒนาเต็มที่ ดังนั้นเซลล์ที่ 'ทนทาน' ต่อรังสีและพังน้อยที่สุดคือเซลล์ที่เจริญเต็มที่แล้วและไม่แบ่งตัว เช่น กล้ามเนื้อลาย (Mature skeletal muscle) หรือเซลล์ประสาท"
+            explanation: "เฉลย: C) CD20 (B-cells) and CD3 (T-cells)\nคำอธิบาย: เซลล์เม็ดเลือดขาวสาย B-cell และ T-cell แยกด้วยกล้องจุลทรรศน์ปกติไม่ได้ ต้องใช้ IHC โดยใช้ CD20 เป็นมาร์กเกอร์สำหรับ B-cells และ CD3 เป็นมาร์กเกอร์สำหรับ T-cells"
         },
         {
-            question: "24. A patient has a 'cherry-red' skin appearance and lactic acidosis after a house fire. What is the molecular target of the suspected poison?",
-            options: ["A. Ferrochelatase", "B. Heme iron", "C. Cytochrome c oxidase", "D. Acetylcholinesterase", "E. Mitochondrial complex I"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Cytochrome c oxidase\nคำอธิบาย: ในเหตุไฟไหม้ ผู้ป่วยมีอาการตัวแดงเชอร์รี่ร่วมกับ Lactic acidosis รุนแรง บ่งบอกถึงพิษผสมโดยเฉพาะไซยาไนด์ (Cyanide) ที่ทำให้เกิด Lactic acidosis อย่างหนัก ไซยาไนด์มีเป้าหมายหลักในการจับกับ Cytochrome c oxidase ในไมโทคอนเดรีย ทำให้การหายใจระดับเซลล์ล้มเหลว"
-        },
-        {
-            question: "25. A 32-year-old mountaineer rapidly ascends to 4,500 meters without acclimatization. He develops a severe, throbbing headache, an unsteady gait (ataxia), and confusion. MRI reveals significant cerebral edema. What is the fundamental molecular trigger for the vascular leakage in this patient?",
-            options: ["A. Decreased plasma oncotic pressure secondary to high-altitude malnutrition", "B. Severe hypoxemia inducing widespread cerebral vasoconstriction", "C. Profound hypoxemia triggering massive cerebral vasodilation and BBB breakdown", "D. Sudden hypertensive crisis rupturing cerebral microvasculature", "E. Thrombosis of the sagittal sinus due to altitude-induced polycythemia"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Profound hypoxemia triggering massive cerebral vasodilation and BBB breakdown\nคำอธิบาย: ในภาวะ High Altitude Cerebral Edema (HACE) สมองจะขาดออกซิเจนอย่างหนัก ทำให้เกิดปฏิกิริยาขยายหลอดเลือดสมอง (Vasodilation) อย่างมหาศาล แรงดันที่สูงขึ้นทำให้ Blood-Brain Barrier (BBB) เสียหายและน้ำรั่วออกมาเป็น Vasogenic edema"
-        },
-        {
-            question: "26. A 28-year-old skier at 3,500 meters experiences severe dyspnea at rest, tachypnea, and coughs up pink, frothy sputum. He has no prior history of heart disease. What pathophysiological mechanism best explains the fluid extravasation into his alveoli?",
-            options: ["A. Left ventricular failure due to acute myocardial hypoxia", "B. Global alveolar collapse due to high-altitude surfactant destruction", "C. Ischemic necrosis of Type I pneumocytes", "D. Heterogeneous hypoxic pulmonary vasoconstriction causing capillary stress failure", "E. Massive pulmonary embolism from deep vein thrombosis"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. Heterogeneous hypoxic pulmonary vasoconstriction causing capillary stress failure\nคำอธิบาย: อาการ HAPE (High Altitude Pulmonary Edema) เกิดจากหลอดเลือดแดงปอดบางส่วนหดตัวจากความกดอากาศต่ำ (Hypoxic pulmonary vasoconstriction) ทำให้เลือดไปกระจุกและเพิ่มแรงดันอย่างรุนแรงในหลอดเลือดฝอยส่วนที่เหลือจนเกิด Stress failure ทำให้น้ำรั่วเข้าสู่ถุงลม"
-        },
-        {
-            question: "27. A diver rapidly ascends to the surface from a depth of 40 meters. Shortly after, he presents with paraplegia, severe chest pain, and respiratory distress ('the chokes'). Which pathobiological process is causing his vascular obstruction?",
-            options: ["A. Massive intravascular hemolysis releasing free hemoglobin", "B. A phase change of inert gas forming bubbles that damage the endothelium", "C. Acute rupture of the alveolar-capillary membrane (barotrauma)", "D. Oxygen toxicity generating massive reactive oxygen species", "E. Direct pressure necrosis of the spinal cord tracts"],
+            question: "43. During outpatient surgery, a dermatologist excises a 3 mm dark, irregular skin lesion highly suspicious for a primary malignant melanoma. The dermatologist requests an immediate intraoperative Frozen Section to confirm if the margins are clear before closing the wound. Why must the pathologist legally and ethically refuse this request?",
+            options: ["A) Skin tissue cannot physically freeze in a cryostat.", "B) Freezing artifacts will distort the delicate nuclear features needed for melanoma grading, and freezing a tiny (<5mm) lesion risks destroying the entire diagnostic specimen permanently.", "C) The tissue must be decalcified first.", "D) Frozen sections take over 2 hours, making it impractical for outpatient surgery.", "E) The freezing process will cause the melanin pigment to bleach, causing a false negative."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. A phase change of inert gas forming bubbles that damage the endothelium\nคำอธิบาย: อาการ Decompression sickness ชนิดรุนแรง (เช่น The chokes) เกิดจากการที่ก๊าซเฉื่อย (Nitrogen) ที่ละลายในเลือดเปลี่ยนสถานะ (Phase change) กลายเป็นฟองอากาศเมื่อความดันลดลงอย่างรวดเร็ว ฟองอากาศเหล่านี้จะไปอุดตันหลอดเลือดและทำลาย Endothelium"
+            explanation: "เฉลย: B) Freezing artifacts will distort the delicate nuclear features needed for melanoma grading, and freezing a tiny (<5mm) lesion risks destroying the entire diagnostic specimen permanently.\nคำอธิบาย: ไม่ควรทำ Frozen section ในรอยโรคที่มีขนาดเล็กมาก (<5mm) หรือรอยโรคที่ต้องการรายละเอียดของเซลล์สูง (เช่น Melanoma) เพราะการแช่แข็งอาจทำลายชิ้นเนื้อหรือบิดเบือนลักษณะเซลล์ ทำให้เสียชิ้นเนื้อไปโดยได้ผลที่ไม่แม่นยำ"
         },
         {
-            question: "28. A scuba diver at a depth of 45 meters begins to act inappropriately, removes his regulator, and attempts to offer it to a passing fish. His diving partner safely brings him to the surface, where his mental status rapidly normalizes. What is the molecular pathogenesis of his temporary altered mental state?",
-            options: ["A. Carbon dioxide retention causing severe respiratory acidosis", "B. High-pressure nervous syndrome overstimulating the cerebral cortex", "C. Dissolved inert gas infiltrating neuronal lipid bilayers and disrupting synaptic transmission", "D. Hypoxic-ischemic encephalopathy due to restricted cerebral blood flow", "E. Direct toxic effect of compressed oxygen on the basal ganglia"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Dissolved inert gas infiltrating neuronal lipid bilayers and disrupting synaptic transmission\nคำอธิบาย: อาการเมาไนโตรเจน (Nitrogen Narcosis) เกิดขึ้นในที่ลึก ความดันสูงทำให้ก๊าซไนโตรเจนละลายเข้าไปแทรกตัวในชั้นไขมัน (Lipid bilayers) ของเซลล์ประสาท รบกวนการส่งกระแสประสาท ทำให้เกิดอาการเคลิบเคลิ้ม ขาดสติ คล้ายคนเมาเหล้า"
-        },
-        {
-            question: "29. A 6-year-old boy is submerged in a freshwater pool for 4 minutes. He is successfully resuscitated but remains profoundly hypoxemic despite 100% oxygen therapy. Chest X-ray reveals diffuse bilateral infiltrates. According to modern concepts of drowning, what is the primary cause of his refractory hypoxemia?",
-            options: ["A. Massive hemolysis from hypotonic fluid leading to acute anemia", "B. Vagal-mediated laryngospasm completely sealing the airway", "C. Severe hyperkalemia triggering fatal cardiac dysrhythmias", "D. Surfactant washout causing widespread alveolar collapse and intrapulmonary shunting", "E. Rapid absorption of water causing severe volume overload and heart failure"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. Surfactant washout causing widespread alveolar collapse and intrapulmonary shunting\nคำอธิบาย: ในการจมน้ำ (Drowning) น้ำที่สูดสำลักเข้าไปในปอดจะชะล้างหรือทำลายสารลดแรงตึงผิว (Surfactant washout) ส่งผลให้ถุงลมแฟบ (Atelectasis) และเกิด Intrapulmonary shunting ทำให้เกิดภาวะขาดออกซิเจนที่รุนแรงและตอบสนองต่อการให้ออกซิเจนได้ยาก"
-        },
-        {
-            question: "30. A 45-year-old worker in a battery recycling plant presents with bilateral foot drop, colicky abdominal pain, and memory loss. Laboratory tests reveal a microcytic, hypochromic anemia. The pathogenesis of his anemia is primarily driven by the inhibition of which combination of enzymes?",
-            options: ["A. Aminolevulinate dehydratase and Ferrochelatase", "B. Cytochrome c oxidase and NADH dehydrogenase", "C. Glucose-6-phosphate dehydrogenase and Pyruvate kinase", "D. Porphobilinogen deaminase and Heme oxygenase", "E. Vitamin K epoxide reductase and Thrombin"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. Aminolevulinate dehydratase and Ferrochelatase\nคำอธิบาย: คนงานในโรงงานแบตเตอรี่มีอาการของพิษตะกั่ว (Lead poisoning) ซึ่งประกอบด้วยอาการทางสมอง, ปวดท้อง (Lead colic), ปลายประสาทอักเสบ (Foot drop/Wrist drop) ตะกั่วทำให้เกิดโลหิตจางโดยการยับยั้งเอนไซม์ ALA dehydratase และ Ferrochelatase ทำให้สร้างฮีมไม่ได้"
-        },
-        {
-            question: "31. A pregnant woman residing in a coastal fishing village consumes high amounts of large predatory fish. Her neonate is born with severe spasticity, blindness, and profound intellectual disability resembling cerebral palsy. Which specific toxin is responsible, and why is it so damaging to the fetus?",
-            options: ["A. Elemental mercury vapor; it binds irreversibly to fetal hemoglobin.", "B. Inorganic mercury salts; it induces acute tubular necrosis in the fetal kidneys.", "C. Methylmercury; it is highly lipophilic, crossing the placenta and depleting fetal CNS glutathione.", "D. Lead; it substitutes for calcium in the developing fetal bone matrix.", "E. Cadmium; it generates massive ROS causing fetal DNA fragmentation."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Methylmercury; it is highly lipophilic, crossing the placenta and depleting fetal CNS glutathione.\nคำอธิบาย: การบริโภคปลาทะเลน้ำลึกในปริมาณมากทำให้ได้รับพิษปรอทอินทรีย์ (Methylmercury) ซึ่งละลายในไขมันได้ดีมาก จึงทะลุผ่านรกเข้าทำลายสมองทารกในครรภ์ที่กำลังพัฒนา (Minamata disease) ทำให้เกิดอาการคล้ายสมองพิการแต่กำเนิด"
-        },
-        {
-            question: "32. A 50-year-old man from a rural area with well water presents with hyperkeratosis on his palms and soles, and 'raindrop' hypopigmentation on his torso. His ECG shows a prolonged QTc interval. This toxin disrupts cellular energy production by which mechanism?",
-            options: ["A. It binds to hemoglobin, preventing oxygen dissociation.", "B. It acts as a trivalent ion that substitutes for phosphate, halting ATP synthesis.", "C. It uncouples oxidative phosphorylation by destroying the mitochondrial inner membrane.", "D. It directly inhibits the sodium-potassium ATPase pump.", "E. It blocks the electron transport chain at Complex IV."],
+            question: "44. A patient with advanced lung adenocarcinoma has a metastatic lesion in their rib bone. A bone biopsy is performed. The oncologist explicitly requests that the tissue be sent for Next-Generation Sequencing (NGS) to find targetable mutations. To preserve the fragile DNA for this test, what chemical must be avoided during the processing of this calcified bone?",
+            options: ["A) 10% Neutral Buffered Formalin", "B) Strong acid decalcifying agents (e.g., Hydrochloric acid)", "C) EDTA (a gentle chelating agent)", "D) 95% Ethyl Alcohol", "E) Xylene"],
             correctAnswer: 1,
-            explanation: "เฉลย: B. It acts as a trivalent ion that substitutes for phosphate, halting ATP synthesis.\nคำอธิบาย: อาการทางผิวหนังแบบนี้เป็นลักษณะเด่นของพิษสารหนู (Arsenic) จากการดื่มน้ำบาดาล สารหนูรบกวนกระบวนการสร้างพลังงาน โดยแย่งที่ของอนินทรีย์ฟอสเฟตในกระบวนการสร้าง ATP (Arsenolysis) ทำให้เซลล์ผลิต ATP ไม่ได้"
+            explanation: "เฉลย: B) Strong acid decalcifying agents (e.g., Hydrochloric acid)\nคำอธิบาย: การใช้กรดแก่ (Strong acid) ในการสลายแคลเซียม (Decalcification) จะทำลาย DNA และ RNA อย่างรุนแรง ทำให้ไม่สามารถนำไปตรวจ NGS ได้ หากจำเป็นต้องตรวจระดับโมเลกุล ควรใช้กรดอ่อนหรือสารคีเลต (เช่น EDTA)"
         },
         {
-            question: "33. A 60-year-old male with a history of working in an electroplating factory presents with severe bone pain (osteomalacia) and severe obstructive lung disease. He has a history of smoking. Which transport mechanism does the offending heavy metal utilize to gain intracellular access and cause toxicity?",
-            options: ["A. Transferrin receptors", "B. Voltage-gated calcium channels", "C. Aquaporin channels", "D. The ZIP8 zinc transporter", "E. Active transport via the Na+/K+ pump"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. The ZIP8 zinc transporter\nคำอธิบาย: อาการปวดกระดูกอย่างรุนแรง (Itai-Itai disease) และโรคถุงลมโป่งพอง เป็นลักษณะของพิษแคดเมียม (Cadmium) แคดเมียมเข้าสู่เซลล์ได้โดยการเลียนแบบและอาศัยช่องขนส่งสังกะสี (ZIP8 zinc transporter)"
-        },
-        {
-            question: "34. A worker at a nuclear power plant is accidentally exposed to 12 Gy of whole-body gamma radiation. Eight days later, he develops intractable, bloody diarrhea, profound dehydration, and rapidly progresses to septic shock. The pathogenesis of this specific Acute Radiation Syndrome is characterized by the failure of which cells to replenish?",
-            options: ["A. Hematopoietic stem cells in the bone marrow", "B. Endothelial cells in the cerebral microvasculature", "C. Intestinal crypt stem cells", "D. Alveolar Type II pneumocytes", "E. Mature skeletal muscle cells"],
+            question: "45. A breast cancer patient's initial IHC test for HER2 returns an 'equivocal' result (2+). The pathologist needs a highly accurate test to physically visualize if the HER2/neu gene is amplified at the chromosomal level, while simultaneously keeping the tissue architecture intact. Which molecular technique is best suited for this?",
+            options: ["A) Polymerase Chain Reaction (PCR)", "B) Reverse Transcriptase PCR (RT-PCR)", "C) Fluorescence In Situ Hybridization (FISH)", "D) Flow Cytometry", "E) Next-Generation Sequencing (NGS)"],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Intestinal crypt stem cells\nคำอธิบาย: ระดับรังสี 12 Gy ทำให้เกิดกลุ่มอาการทางระบบทางเดินอาหาร (Gastrointestinal Syndrome) ซึ่งรังสีปริมาณนี้จะเข้าไปทำลาย Stem cells ที่อยู่ส่วนฐาน (Crypt) ของเยื่อบุลำไส้ ทำให้ไม่มีเซลล์ใหม่มาผลัดเปลี่ยน เยื่อบุลำไส้จึงลอกหลุดและติดเชื้อ"
+            explanation: "เฉลย: C) Fluorescence In Situ Hybridization (FISH)\nคำอธิบาย: FISH ใช้หลักการเรืองแสงเพื่อตรวจหาและนับจำนวนยีน (เช่น การเพิ่มจำนวนของยีน HER2) โดยตรงบนโครโมโซมภายในเซลล์ ขณะที่ยังคงรักษาโครงสร้างของเนื้อเยื่อ (Tissue architecture) ไว้ได้"
         },
         {
-            question: "35. A patient undergoing targeted radiotherapy for breast cancer develops severe localized erythema and blistering of the overlying skin. The radiant energy damages the epithelial cells primarily through which molecular event?",
-            options: ["A. Direct thermal combustion of the epidermal keratin layer", "B. Radiolysis of intracellular water generating massive reactive oxygen species", "C. Immediate induction of severe systemic inflammatory response syndrome", "D. Direct inhibition of the cytochrome P-450 metabolic pathway", "E. Depletion of intracellular glutathione reserves"],
+            question: "46. An oncologist is managing a patient with late-stage colon cancer who has developed resistance to targeted therapy. The patient has tumors in the liver, lung, and peritoneum. A surgical tissue biopsy is deemed too dangerous. The oncologist orders a 'Liquid Biopsy.' What specific biological material is this test analyzing to find new acquired resistance mutations?",
+            options: ["A) Whole, intact tumor cells floating in the blood serum.", "B) Circulating tumor DNA (ctDNA) shed into the bloodstream via tumor apoptosis and necrosis from all metastatic sites.", "C) Exfoliated mucosal cells from the colon.", "D) Free-floating formalin molecules in the plasma.", "E) Only the DNA shed specifically from the primary colon tumor, ignoring the lung and liver metastases."],
             correctAnswer: 1,
-            explanation: "เฉลย: B. Radiolysis of intracellular water generating massive reactive oxygen species\nคำอธิบาย: ความเสียหายหลักจากการได้รับรังสีแตกตัว (Ionizing radiation) ต่อเซลล์ ไม่ใช่ความร้อน แต่เกิดจากการที่รังสีไปชนกับโมเลกุลน้ำในเซลล์ (Radiolysis of water) ทำให้เกิดอนุมูลอิสระ (ROS) ที่ไปทำลาย DNA และเยื่อหุ้มเซลล์ต่อไป"
+            explanation: "เฉลย: B) Circulating tumor DNA (ctDNA) shed into the bloodstream via tumor apoptosis and necrosis from all metastatic sites.\nคำอธิบาย: Liquid Biopsy เป็นการตรวจหาชิ้นส่วน DNA ของเซลล์มะเร็ง (Circulating tumor DNA หรือ ctDNA) ที่ถูกปล่อยออกมาในกระแสเลือดเมื่อเซลล์มะเร็งตาย (Apoptosis/Necrosis) ซึ่งสามารถให้ข้อมูลเกี่ยวกับการกลายพันธุ์ของมะเร็งจากหลายๆ ตำแหน่งได้พร้อมกัน"
         },
         {
-            question: "36. Fifteen years after receiving pelvic irradiation for cervical cancer, a 55-year-old woman develops severe, chronic bowel strictures requiring surgical resection. Pathology of the bowel shows dense fibrosis and mucosal atrophy. What is the fundamental driver of this late deterministic radiation effect?",
-            options: ["A. Reactivation of latent viral oncogenes", "B. Ongoing autoimmune attack against irradiated antigens", "C. Chronic ischemia from persistent endothelial damage and microvascular sclerosis", "D. Gradual accumulation of amyloid protein in the intestinal wall", "E. Compensatory overgrowth of the muscularis propria"],
+            question: "47. After a total hysterectomy for uterine cancer, the pathologist meticulously slices the uterus, measures the depth of the tumor invading into the myometrium, and views it under the microscope to confirm if it breaches the serosa. The pathologist assigns a definitive 'T' category (e.g., pT2). What does this 'Pathologic Staging' provide that a preoperative CT scan (Clinical Staging) cannot?",
+            options: ["A) The exact genetic mutation of the tumor.", "B) The patient's blood type.", "C) A definitive, microscopic physical confirmation of the actual tumor spread, which serves as the ultimate Gold Standard for staging.", "D) The immediate cure for the cancer.", "E) The tumor's response to radiation."],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Chronic ischemia from persistent endothelial damage and microvascular sclerosis\nคำอธิบาย: ผลกระทบระยะยาวของรังสีรักษา (Late radiation effects) เช่น เกิดพังผืดหรือตีบตัน มีสาเหตุหลักมาจากการที่รังสีค่อยๆ ทำลาย Endothelial cells ของหลอดเลือดฝอย ทำให้เกิดการอุดตันของหลอดเลือดเล็กๆ (Microvascular sclerosis) เนื้อเยื่อจึงขาดเลือดเรื้อรังและกลายเป็นพังผืด"
+            explanation: "เฉลย: C) A definitive, microscopic physical confirmation of the actual tumor spread, which serves as the ultimate Gold Standard for staging.\nคำอธิบาย: Pathologic Staging (การจัดระยะทางพยาธิวิทยา) ให้ข้อมูลที่แม่นยำและเป็นมาตรฐานทองคำ (Gold Standard) มากกว่า Clinical Staging (จากภาพถ่ายรังสี) เพราะเป็นการดูรายละเอียดระดับเซลล์และยืนยันขอบเขตการลุกลามได้จริงจากการผ่าตัด"
         },
         {
-            question: "37. A 35-year-old farmer intentionally swallows a green liquid. He presents with severe oral ulcerations. Several days later, he develops rapidly progressive respiratory failure. High-resolution CT shows diffuse pulmonary fibrosis. Why does this specific toxin selectively destroy lung tissue?",
-            options: ["A. It is inhaled as a vapor and only contacts the alveolar surface.", "B. It binds exclusively to pulmonary surfactant, destroying its function.", "C. It selectively accumulates in pneumocytes via the polyamine transport system.", "D. It is metabolized entirely by alveolar macrophages into a caustic acid.", "E. It physically occludes the pulmonary capillary bed."],
+            question: "48. During a difficult endoscopic ultrasound-guided fine needle aspiration (EUS-FNA) of a small pancreatic cyst, a cytopathologist sits in the procedure room with a microscope. After the first needle pass, the pathologist stains a slide in 2 minutes and informs the endoscopist: 'Only benign gastrointestinal cells seen, no diagnostic cyst material yet.' This real-time process is called Rapid On-Site Evaluation (ROSE). What is the primary benefit of the pathologist's feedback in this exact moment?",
+            options: ["A) To allow the endoscopist to prescribe targeted therapy immediately.", "B) To force the endoscopist to convert the procedure to an open abdominal surgery.", "C) To guide the endoscopist to redirect the needle and perform another pass immediately, ensuring a diagnostic sample is obtained before the patient wakes up.", "D) To extract DNA for immediate sequencing.", "E) To process the tissue into a paraffin block inside the endoscopy suite."],
             correctAnswer: 2,
-            explanation: "เฉลย: C. It selectively accumulates in pneumocytes via the polyamine transport system.\nคำอธิบาย: สารพาราควอต (Paraquat - สีเขียว) มีความจำเพาะต่อการเข้าสู่เซลล์ปอดสูงมาก (Pneumocytes) โดยมันจะถูกดูดซึมผ่าน Polyamine transport system สะสมในเซลล์ปอดและสร้างอนุมูลอิสระจนเนื้อปอดถูกทำลาย"
+            explanation: "เฉลย: C) To guide the endoscopist to redirect the needle and perform another pass immediately, ensuring a diagnostic sample is obtained before the patient wakes up.\nคำอธิบาย: ROSE มีประโยชน์อย่างยิ่งในการให้คำแนะนำแบบ Real-time แก่แพทย์ผู้ทำหัตถการ หากได้ตัวอย่างที่ไม่เพียงพอหรือผิดตำแหน่ง แพทย์สามารถปรับตำแหน่งและเจาะใหม่ได้ทันที ลดโอกาสการเจาะฟรี (Non-diagnostic sample)"
         },
         {
-            question: "38. A family is found comatose in a closed garage with a car engine running. They all exhibit a distinct cherry-red discoloration of the skin. Arterial blood gas shows a normal PaO2. Why is their tissue hypoxia so profound despite normal dissolved oxygen levels?",
-            options: ["A. The toxin causes massive intravascular hemolysis, leaving no RBCs to carry oxygen.", "B. The toxin physically blocks the trachea, preventing ventilation.", "C. The toxin competitively inhibits Cytochrome c oxidase in the mitochondria.", "D. The toxin binds hemoglobin with 200x affinity and shifts the oxygen dissociation curve severely to the left.", "E. The toxin paralyzes the diaphragm, causing sudden respiratory arrest."],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. The toxin binds hemoglobin with 200x affinity and shifts the oxygen dissociation curve severely to the left.\nคำอธิบาย: พิษของคาร์บอนมอนอกไซด์ (CO) ไม่ได้ลดก๊าซออกซิเจนที่ละลายในน้ำเลือด (PaO2 จึงปกติ) แต่มันไปแย่งจับฮีโมโกลบินได้ดีกว่าออกซิเจน 200 เท่า และดึงให้กราฟการปล่อยออกซิเจนเลื่อนไปทางซ้าย (Shift left) เนื้อเยื่อจึงขาดออกซิเจน"
-        },
-        {
-            question: "39. A victim rescued from a house fire smelling faintly of 'bitter almonds' presents with severe lactic acidosis, coma, and bright red venous blood. The physician administers Hydroxocobalamin. The toxin responsible for this condition halts cellular respiration by targeting which specific structure?",
-            options: ["A. Acetylcholinesterase at the neuromuscular junction", "B. The iron in the center of the hemoglobin molecule", "C. Cytochrome c oxidase (Complex IV) in the inner mitochondrial membrane", "D. The Na+/K+ ATPase pump on the cell membrane", "E. Voltage-gated sodium channels in peripheral nerves"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Cytochrome c oxidase (Complex IV) in the inner mitochondrial membrane\nคำอธิบาย: กลิ่นอัลมอนด์ขม เลือดดำสีแดงสด และ Lactic acidosis เป็นลักษณะเฉพาะของพิษไซยาไนด์ (Cyanide) ซึ่งจะไปจับยับยั้ง Cytochrome c oxidase (Complex IV) ในไมโทคอนเดรีย ทำให้การหายใจระดับเซลล์หยุดชะงัก (Histotoxic hypoxia)"
-        },
-        {
-            question: "40. An agricultural worker presents with pinpoint pupils, profuse salivation, vomiting, and severe muscle fasciculations. He is treated with Atropine and Pralidoxime (2-PAM). The 2-PAM fails to reverse his muscle weakness because the treatment was delayed. What biochemical event caused this therapeutic failure?",
-            options: ["A. The toxin was completely metabolized into an inactive compound.", "B. 'Aging' occurred via the loss of an alkyl group, making the enzyme-toxin bond permanent.", "C. The toxin crossed the blood-brain barrier, where 2-PAM cannot reach.", "D. The patient's acetylcholine receptors were already physically destroyed.", "E. The toxin bound to muscarinic receptors rather than acetylcholinesterase."],
+            question: "49. A Molecular Tumor Board (MTB) is reviewing the Next-Generation Sequencing (NGS) report of a patient with advanced gallbladder cancer. The report reveals a rare BRAF V600E mutation—a mutation typically associated with Melanoma. Despite the tumor being in the gallbladder, the MTB recommends prescribing Vemurafenib, a BRAF-inhibitor drug. This approach to treatment is based on the concept of:",
+            options: ["A) Morphological matching", "B) Tumor-Agnostic Therapy (Precision Medicine)", "C) Palliative Care", "D) Broad-spectrum Cytotoxic Chemotherapy", "E) Spontaneous Remission"],
             correctAnswer: 1,
-            explanation: "เฉลย: B. 'Aging' occurred via the loss of an alkyl group, making the enzyme-toxin bond permanent.\nคำอธิบาย: ยาแก้พิษ 2-PAM จะใช้ได้ผลเฉพาะก่อนที่จะเกิดกระบวนการ 'Aging' ของกลุ่ม Organophosphates เท่านั้น ซึ่งถ้าทิ้งไว้นาน กลุ่ม Alkyl จะหลุดออก ทำให้โครงสร้างของเอนไซม์และสารพิษจับกันแบบถาวรและไม่สามารถกู้คืนได้อีก"
+            explanation: "เฉลย: B) Tumor-Agnostic Therapy (Precision Medicine)\nคำอธิบาย: Tumor-Agnostic Therapy คือการรักษาแบบมุ่งเป้าที่พิจารณาจาก 'ลักษณะการกลายพันธุ์ของยีน (Genetic mutation)' เป็นหลัก โดยไม่สนใจว่ามะเร็งนั้นจะเกิดขึ้นที่อวัยวะใด (Tissue of origin) ถือเป็นแนวทางสำคัญของ Precision Medicine"
         },
         {
-            question: "41. A 30-year-old rubber tapper is bitten by a snake on his ankle. There is absolutely no swelling or necrosis at the bite site. Two hours later, he develops ptosis, diplopia, and difficulty swallowing, rapidly progressing to respiratory arrest. Which mechanism best matches the venom involved?",
-            options: ["A. Procoagulant enzymes causing consumptive coagulopathy", "B. Metalloproteinases causing severe extracellular matrix degradation", "C. Phospholipase A2 physically destroying presynaptic acetylcholine vesicles", "D. Porins inserting into the diaphragm muscle, causing calcium-induced contracture", "E. Direct blockade of voltage-gated sodium channels in the spinal cord"],
+            question: "50. A patient undergoes a routine mammogram, which reveals a highly suspicious, jagged (spiculated) 4 cm mass (BI-RADS 5). A radiologist performs a core needle biopsy. Three days later, the pathology report returns a diagnosis of 'Normal benign breast tissue with mild fibrocystic change.' Because the clinical/radiological suspicion was extremely high for cancer, but the pathology result is benign, what must the pathologist do?",
+            options: ["A) Alter the pathology report to state 'Carcinoma' to match the radiologist's suspicion.", "B) Discharge the patient, as the pathology report is the gold standard and proves there is no cancer.", "C) Issue a comment identifying the Clinico-Radiological 'Discordance,' suggesting a likely sampling error (the needle missed the mass), and mandate a repeat biopsy.", "D) Perform an immediate frozen section on the paraffin block.", "E) Order a full body PET scan."],
             correctAnswer: 2,
-            explanation: "เฉลย: C. Phospholipase A2 physically destroying presynaptic acetylcholine vesicles\nคำอธิบาย: งูที่มีพิษต่อระบบประสาท (Neurotoxic) และไม่ทำให้เกิดแผลบวมเฉพาะที่ คืองูทับสมิงคลาหรืองูสามเหลี่ยม (Kraits) พิษของมัน (เช่น Beta-bungarotoxin) เป็นเอนไซม์ Phospholipase A2 ที่ไปทำลายถุงบรรจุสารสื่อประสาทที่ปลายประสาท (Presynaptic) ทำให้กล้ามเนื้อเป็นอัมพาต"
-        },
-        {
-            question: "42. A 45-year-old farmer is bitten by a Malayan Pit Viper. His leg becomes massively swollen and bruised. He begins bleeding continuously from his gums and an IV site. His Venous Clotting Time (VCT) is > 20 minutes. The consumptive coagulopathy in this patient is directly initiated by:",
-            options: ["A. Direct venom-induced lysis of circulating platelets", "B. Procoagulant metalloproteinases rapidly activating Factor X and prothrombin", "C. Venom-induced blockade of Vitamin K epoxide reductase in the liver", "D. Massive release of heparin-like substances from mast cells", "E. Immediate autoimmune destruction of circulating fibrinogen"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Procoagulant metalloproteinases rapidly activating Factor X and prothrombin\nคำอธิบาย: งูกะปะ (Malayan Pit Viper) มีพิษทำลายระบบเลือดอย่างรุนแรง (Hematotoxic) สารพิษในงูกลุ่มนี้มีคุณสมบัติเหมือนเอนไซม์ที่ไปเร่งปฏิกิริยาของระบบแข็งตัวของเลือด (Procoagulant) ทำให้ใช้ปัจจัยการแข็งตัวของเลือดหมดอย่างรวดเร็ว (Consumptive coagulopathy) เลือดจึงไม่แข็งตัว"
-        },
-        {
-            question: "43. A 25-year-old woman eats pufferfish at a specialty restaurant. Within 30 minutes, she experiences numbness of her lips, followed by ascending flaccid paralysis. She remains fully conscious but cannot breathe on her own. The toxin responsible causes paralysis by targeting:",
-            options: ["A. Acetylcholinesterase in the synaptic cleft", "B. Calcium channels in the sarcoplasmic reticulum", "C. Voltage-gated sodium channels in peripheral nerve membranes", "D. Muscarinic acetylcholine receptors in the central nervous system", "E. Cytochrome P-450 enzymes in the liver"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Voltage-gated sodium channels in peripheral nerve membranes\nคำอธิบาย: พิษจากปลาปักเป้าคือ Tetrodotoxin (TTX) ซึ่งออกฤทธิ์โดยการอุดตัน Voltage-gated sodium channels ของเซลล์ประสาทอย่างจำเพาะเจาะจง ทำให้ไม่สามารถเกิด Action potential ได้ ผู้ป่วยจึงเป็นอัมพาตแต่ยังมีสติอยู่"
-        },
-        {
-            question: "44. A swimmer in tropical waters is stung by a translucent jellyfish. He screams in agonizing pain, exhibits whip-like linear welts, and suffers cardiac arrest within three minutes. What is the primary molecular mechanism of this lethal venom?",
-            options: ["A. Severe anaphylactic shock mediated by massive systemic histamine release", "B. Porins inserting into cardiomyocyte membranes causing massive, uncontrolled calcium influx", "C. Direct inhibition of the sinoatrial node pacemaker cells", "D. Rapid intravascular hemolysis leading to obstructive renal failure", "E. Irreversible binding to the diaphragm's nicotinic receptors"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Porins inserting into cardiomyocyte membranes causing massive, uncontrolled calcium influx\nคำอธิบาย: แมงกะพรุนกล่อง (Box jellyfish) มีพิษร้ายแรงมาก โดยพิษจะเจาะรู (Porins) ที่เยื่อหุ้มเซลล์กล้ามเนื้อหัวใจ แคลเซียมปริมาณมหาศาลจะไหลทะลักเข้าไป ทำให้กล้ามเนื้อหัวใจหดเกร็งค้างและหัวใจหยุดเต้น (Cardiac arrest) ได้ภายในไม่กี่นาที"
-        },
-        {
-            question: "45. A university student wakes up with intense burning on her neck. Examination reveals linear erythematous tracks with central blistering, and symmetric bullae where her neck folds touch ('kissing lesions'). She remembers brushing off a small beetle. The toxin involved causes epidermal necrosis by:",
-            options: ["A. Inducing severe, localized allergic contact dermatitis", "B. Acting as a strong alkaline corrosive agent", "C. Inhibiting eukaryotic protein and DNA synthesis", "D. Generating localized reactive oxygen species", "E. Releasing potent collagenases that dissolve the dermis"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Inhibiting eukaryotic protein and DNA synthesis\nคำอธิบาย: อาการของแมลงก้นกระดก (Rove beetle) เกิดจากสาร Pederin ซึ่งไม่ได้เป็นกรดหรือด่างทำลายผิว แต่เป็นสารพิษระดับเซลล์ที่ยับยั้งการสร้างโปรตีนและ DNA ของเซลล์ผิวหนัง ทำให้เซลล์ผิวหนังตายและลอกเป็นแผลพุพอง"
-        },
-        {
-            question: "46. A 40-year-old man is trapped in a house fire, sustaining deep partial-thickness burns over 50% of his Total Body Surface Area. Upon arrival at the ER, his blood pressure is 70/40 mmHg, and he exhibits massive generalized edema. The primary driver of the fluid shift causing this 'Burn Shock' is:",
-            options: ["A. Acute heart failure from direct thermal injury to the myocardium", "B. Widespread capillary leak syndrome mediated by massive histamine and ROS release", "C. Rapid loss of fluid via evaporation through the destroyed stratum corneum", "D. Neurogenic vasodilation secondary to intense pain", "E. Acute renal failure causing systemic fluid retention"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Widespread capillary leak syndrome mediated by massive histamine and ROS release\nคำอธิบาย: การเกิด Burn shock ในแผลไฟไหม้ขนาดใหญ่ เกิดจากปฏิกิริยาตอบสนองของระบบร่างกายที่มีการหลั่งสารตัวกลางอักเสบ (Cytokines, ROS, Histamine) มากเกินไป ส่งผลให้หลอดเลือดฝอยทั่วร่างกายสูญเสียความสามารถในการกักเก็บน้ำ (Capillary leak syndrome)"
-        },
-        {
-            question: "47. A 20-year-old military recruit runs 10 km in 35 0C heat with high humidity. He collapses, is comatose, and his core temperature is 41.5 0C. In the ER, a catheter drains dark brown urine. Why is the urine dark, and what is the underlying pathogenesis?",
-            options: ["A. Intravascular hemolysis; extreme heat directly ruptures red blood cell membranes.", "B. Severe dehydration; the kidneys are maximally concentrating normal urine.", "C. Rhabdomyolysis; endogenous heat outpaces dissipation, causing skeletal muscle necrosis and myoglobin release.", "D. Acute hepatic necrosis; the liver is failing to process bilirubin.", "E. Direct thermal injury to the renal glomeruli causing massive hematuria."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Rhabdomyolysis; endogenous heat outpaces dissipation, causing skeletal muscle necrosis and myoglobin release.\nคำอธิบาย: อาการปัสสาวะสีโคคาโคล่าในผู้ป่วย Exertional heat stroke (เกิดจากการออกกำลังกายอย่างหนัก) มักเกิดจากกล้ามเนื้อลายสลายตัว (Rhabdomyolysis) เนื่องจากอุณหภูมิร่างกายที่สูงมากทำลายเซลล์กล้ามเนื้อ ทำให้มีการหลั่ง Myoglobin ออกมาปนในปัสสาวะ"
-        },
-        {
-            question: "48. A mountaineer loses his glove at -20 0C. His fingers become white, hard, and numb. At base camp, his hand is rewarmed in a 39 0C circulating water bath. Which mechanism caused the immediate, irreversible cellular death in his tissues prior to rewarming?",
-            options: ["A. Complete cessation of oxygen delivery due to vascular sludging", "B. Intracellular and extracellular ice crystallization causing hyperosmolarity and mechanical membrane disruption", "C. Reperfusion injury generating massive reactive oxygen species", "D. Cold-induced activation of apoptotic enzymes", "E. Sudden denaturing of cellular proteins"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Intracellular and extracellular ice crystallization causing hyperosmolarity and mechanical membrane disruption\nคำอธิบาย: หิมะกัด (Frostbite) แบบรุนแรง ทำให้เซลล์ตายในทันทีจากกระบวนการตกผลึกน้ำแข็ง (Ice crystallization) ทั้งในและนอกเซลล์ ซึ่งจะไปแทงทะลุเยื่อหุ้มเซลล์และดึงน้ำออกจากเซลล์จนเซลล์ตาย"
-        },
-        {
-            question: "49. A pedestrian is struck by a vehicle. Examination of her thigh reveals a deep, gaping wound with irregular, bruised margins. Deep within the wound, intact blood vessels and nerve fibers are seen bridging the gap. Based on these findings, what is the mechanism of this injury?",
-            options: ["A. Sharp force trauma slicing cleanly through tissues", "B. Blunt force trauma stretching and tearing tissues with varying elasticity", "C. Superficial friction scraping away the epidermis", "D. A sharp object penetrating deeply with a narrow surface opening", "E. A high-velocity projectile causing a central cavity"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Blunt force trauma stretching and tearing tissues with varying elasticity\nคำอธิบาย: ลักษณะของบาดแผลฉีกขาด (Laceration) ที่มี Tissue bridging (เส้นเลือดและเส้นประสาทพาดผ่าน) เป็นร่องรอยของการเกิดจากแรงกระแทกทื่อๆ (Blunt force trauma) ซึ่งดึงรั้งเนื้อเยื่อจนฉีกขาดจากกันตามระดับความยืดหยุ่นที่ต่างกัน"
-        },
-        {
-            question: "50. An electrician accidentally touches a live 220-volt AC wire and cannot let go. He suffers ventricular fibrillation and deep tissue necrosis in his arm, but the skin burn at the entry site is relatively small. According to Joule's Law (Q = I2 Rt), what physical property determines which tissues sustain the most severe heat damage?",
-            options: ["A. Tissue density", "B. Tissue blood flow", "C. Tissue electrical resistance", "D. Tissue heat capacity", "E. Tissue water content"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Tissue electrical resistance\nคำอธิบาย: พลังงานความร้อนที่ทำลายเนื้อเยื่อจากกระแสไฟฟ้า ขึ้นอยู่กับความต้านทานไฟฟ้าของเนื้อเยื่อ (Electrical resistance - R) ในสมการ Q = I^2 Rt ยิ่งเนื้อเยื่อไหนมีความต้านทานสูง (เช่น กระดูกหรือผิวหนังที่แห้ง) ก็จะยิ่งสะสมความร้อนและเกิดการไหม้รุนแรงกว่า"
+            explanation: "เฉลย: C) Issue a comment identifying the Clinico-Radiological 'Discordance,' suggesting a likely sampling error (the needle missed the mass), and mandate a repeat biopsy.\nคำอธิบาย: ในกรณีที่มีความขัดแย้ง (Discordance) อย่างรุนแรงระหว่างภาพรังสีวิทยา (ซึ่งสงสัยว่าเป็นมะเร็งมาก) กับผลชิ้นเนื้อ (ซึ่งปกติ) พยาธิแพทย์ต้องสงสัยว่าอาจเกิดการเจาะผิดพลาด (Sampling error) จึงต้องระบุในรายงานและแนะนำให้ทำการเจาะตรวจซ้ำ (Repeat biopsy)"
         }
     ];
 
