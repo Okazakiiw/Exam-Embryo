@@ -43,8 +43,9 @@
     <h1>📝 แบบฝึกหัดทบทวนก่อนสอบ</h1>
     <h2>วิชาพยาธิวิทยา (Pathology)</h2>
     <div class="menu-box">
-        <button class="btn-chapter" onclick="loadChapter(1)">บทที่ 1: Principles-of-Pathological-Diagnosis</button>
-        <button class="btn-chapter" onclick="loadChapter(2)">บทที่ 2: Neoplasia</button>
+        <button class="btn-chapter" onclick="loadChapter(1)">บทที่ 27 </button>
+        <button class="btn-chapter" onclick="loadChapter(2)">บทที่ 26 </button>
+        <button class="btn-chapter" onclick="loadChapter(3)">บทที่ 24-25 </button>
     </div>
 </div>
 
@@ -63,305 +64,125 @@
     // ฐานข้อมูลข้อสอบ บทที่ 1
     // ==========================================
     const chapter1Data = [
-       {
-        question: "1. A 55-year-old female undergoes a mastectomy. The surgical team wants to ensure that the tissue is perfectly preserved for potential Next-Generation Sequencing (NGS) and RNAbased assays. What is the critical time window (Cold Ischemic Time) within which the tissue must be placed in 10% Neutral Buffered Formalin to prevent RNA and protein degradation?",
-        options: ["A) Less than 1 hour", "B) Between 2 to 4 hours", "C) Exactly 6 hours", "D) Up to 24 hours if refrigerated", "E) No time limit as long as it is kept moist with saline"],
-        correctAnswer: 0,
-        explanation: "เฉลย: A) Less than 1 hour\nคำอธิบาย: Cold Ischemic Time (เวลาตั้งแต่ตัดชิ้นเนื้อออกจากร่างกายจนถึงแช่ฟอร์มาลิน) ควรน้อยกว่า 1 ชั่วโมง เพื่อป้องกันการเสื่อมสลายของ RNA และโปรตีน ซึ่งสำคัญมากสำหรับการทดสอบระดับโมเลกุล (เช่น NGS) ในอนาคต"
+        {
+            question: "1. A 34-year-old man is brought to the emergency department with hydrophobia, agitation, and difficulty swallowing three weeks after being bitten by a stray dog. He dies shortly after admission. On histopathologic examination of the brain, which finding is most characteristic of his infection?[cite: 3]",
+            options: [
+                "(A) Intracytoplasmic inclusions within neurons",
+                "(B) Intranuclear inclusions within neurons",
+                "(C) Intracytoplasmic inclusions within astrocytes",
+                "(D) Intranuclear inclusions within endothelium",
+                "(E) Intracytoplasmic inclusions within microglia"
+            ],
+            correctAnswer: 0, // A
+            explanation: "เฉลย: ตอบ (A)\nคำอธิบาย: โจทย์คือ rabies (โดนหมากัด + hydrophobia + encephalitis) พยาธิสภาพเฉพาะคือ 'Negri bodies' = inclusion body ทรงกลม/รี อยู่ใน 'cytoplasm ของ neuron' → intracytoplasmic ในเซลล์ประสาท จำกฎ: rabies = intraCYTOplasmic, ในเซลล์ NEURON[cite: 3]"
         },
         {
-            question: "2. A large 12 cm ovarian mass is removed and immediately placed in a small jar containing 30 mL of 10% NBF. The specimen is not sliced before transport. Three days later, the pathologist notes that the outer 1 mm of the tissue is well-preserved, but the entire center is liquified and necrotic. What is the precise mechanism behind this failure?",
-            options: ["A) Formalin penetrated too quickly, destroying the inner cells.", "B) The formalin-to-tissue volume ratio was drastically below the required 10:1, and lack of sectioning prevented the slow-penetrating formalin from reaching the core.", "C) The tissue was subjected to air-drying artifact before placing it in the jar.", "D) The concentration of formalin should have been 100% instead of 10%.", "E) Formalin requires heat activation to penetrate solid organs."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) The formalin-to-tissue volume ratio was drastically below the required 10:1, and lack of sectioning prevented the slow-penetrating formalin from reaching the core.\nคำอธิบาย: การใช้ฟอร์มาลินน้อยเกินไป (อัตราส่วนที่เหมาะสมคือ 10:1) และไม่ได้ฝานก้อนเนื้อขนาดใหญ่ ทำให้ฟอร์มาลินซึ่งซึมผ่านเนื้อเยื่อได้ช้า ไม่สามารถเข้าไปถึงแกนกลางได้ เซลล์ตรงกลางจึงเน่าเปื่อย (Autolysis)"
+            question: "2. In a plaque assay, 0.1 mL of a virus stock diluted to ten to the negative sixth is added to a cell monolayer, and 25 distinct plaques are counted after staining. What is the titer of the original undiluted stock?[cite: 3]",
+            options: [
+                "(A) 2.5 x 10^6 PFU/mL",
+                "(B) 2.5 x 10^7 PFU/mL",
+                "(C) 2.5 x 10^9 PFU/mL",
+                "(D) 2.5 x 10^8 PFU/mL",
+                "(E) 2.5 x 10^5 PFU/mL"
+            ],
+            correctAnswer: 3, // D
+            explanation: "เฉลย: ตอบ (D)\nคำอธิบาย: สูตร PFU/mL = (จำนวน plaque x dilution factor) / ปริมาตร inoculum = (25 x 10^6) / 0.1 mL = 25 x 10^7 = 2.5 x 10^8 PFU/mL[cite: 3]"
         },
         {
-            question: "3. A surgeon submits a skin biopsy to the lab with a request form that simply reads: 'Skin.' The pathologist is unsure whether to look for a subtle inflammatory rash, a deep fungal infection, or a melanoma. How does this inadequate clinical history physically impact the pathology workflow?",
-            options: ["A) It forces the lab to use frozen sections instead of permanent sections.", "B) It triggers an automatic rejection of the specimen.", "C) It leads to generic, untargeted processing, resulting in delayed turnaround times and a higher risk of misdiagnosis or the need for re-cuts.", "D) It requires the pathologist to perform DNA sequencing on every sample.", "E) It allows the tissue to bypass the grossing stage."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) It leads to generic, untargeted processing, resulting in delayed turnaround times and a higher risk of misdiagnosis or the need for re-cuts.\nคำอธิบาย: ประวัติทางคลินิกที่ไม่เพียงพอทำให้พยาธิแพทย์ไม่ทราบเป้าหมายที่ต้องตรวจหา ทำให้ต้องสุ่มตรวจแบบกว้างๆ ซึ่งอาจทำให้พลาดรอยโรคที่สำคัญ ต้องตัดชิ้นเนื้อมาตรวจใหม่ เสียเวลา และเพิ่มความเสี่ยงในการวินิจฉัยผิดพลาด"
+            question: "3. A virology laboratory needs a cell line that is immortalized and can be passaged indefinitely for continuous propagation of a virus. Which of the following cell preparations is most appropriate for this purpose?[cite: 3]",
+            options: [
+                "(A) Primary rhesus monkey kidney cells",
+                "(B) Human embryonic skin fibroblast cells",
+                "(C) Freshly isolated human amnion cells",
+                "(D) Human diploid embryonic lung cells",
+                "(E) HeLa human cervical carcinoma cells"
+            ],
+            correctAnswer: 4, // E
+            explanation: "เฉลย: ตอบ (E)\nคำอธิบาย: 'immortalized + passage ได้ไม่จำกัด' = Continuous cell line มาจาก tumor cell → HeLa, Vero, Hep-2, LLC-MK2 ดังนั้น HeLa (cervical carcinoma) จึงตรงที่สุด[cite: 3]"
         },
         {
-            question: "4. During a lumpectomy for breast cancer, the surgeon places a short stitch superiorly and a long stitch laterally on the specimen. In the pathology lab, the pathologist applies ink to the margin. What is the ultimate clinical purpose of these actions?",
-            options: ["A) To make the specimen easier to embed in paraffin wax.", "B) To accurately determine Pathologic Staging and Margin Clearance.", "C) To prevent the tissue from undergoing autolysis.", "D) To chemically decalcify the breast tissue.", "E) To highlight the tumor cells during H&E staining."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) To accurately determine Pathologic Staging and Margin Clearance.\nคำอธิบาย: การทำเครื่องหมายด้วยไหม (Stitches) และหมึก (Ink) ช่วยให้พยาธิแพทย์ระบุทิศทาง (Orientation) ของก้อนเนื้อได้ถูกต้อง เพื่อประเมินว่าขอบเขตการผ่าตัด (Margin) ปลอดจากเซลล์มะเร็งหรือไม่ ซึ่งสำคัญต่อการวางแผนการรักษาขั้นต่อไป"
+            question: "4. In a hemagglutination inhibition assay for influenza, patient serum is mixed with virus and red blood cells in a microtiter well. The red cells settle into a compact button at the bottom of the well. Which interpretation of this well is correct?[cite: 3]",
+            options: [
+                "(A) The virus lacks a functional hemagglutinin",
+                "(B) The red blood cells have completely lysed",
+                "(C) The serum contains antibody against the virus",
+                "(D) The antigen and the antibody are both absent",
+                "(E) The virus is present without any antibody"
+            ],
+            correctAnswer: 2, // C
+            explanation: "เฉลย: ตอบ (C)\nคำอธิบาย: RBC จมเป็น 'button' = Inhibition = มี antibody เพราะ Ab ในซีรัมไปบล็อกไวรัสไว้ ไวรัสเลยจับ RBC ไม่ได้ → RBC ไม่กระจาย จมรวมเป็นจุด[cite: 3]"
         },
         {
-            question: "5. A patient presents with a suspicious 1 cm pigmented lesion on the back. The dermatologist surgically removes the entire lesion along with a 2 mm rim of normal-appearing surrounding skin. This procedure is known as an:",
-            options: ["A) Incisional Biopsy", "B) Fine Needle Aspiration", "C) Exfoliative Cytology", "D) Excisional Biopsy", "E) Core Needle Biopsy"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D) Excisional Biopsy\nคำอธิบาย: Excisional Biopsy คือการตัดเอารอยโรคออกทั้งหมด (พร้อมเนื้อเยื่อปกติรอบๆ เล็กน้อย) ซึ่งนอกจากจะได้ชิ้นเนื้อไปตรวจวินิจฉัยแล้ว ยังถือเป็นการรักษา (Therapeutic) ไปในตัว"
+            question: "5. A laboratory propagates influenza virus in embryonated chicken eggs to obtain a high yield of virus for vaccine production. Into which site should the virus be inoculated to achieve maximal propagation for this purpose?[cite: 3]",
+            options: [
+                "(A) Inoculation into the yolk sac",
+                "(B) Inoculation into the allantoic cavity",
+                "(C) Inoculation onto the chorioallantoic membrane",
+                "(D) Inoculation into the amniotic cavity",
+                "(E) Inoculation into the embryo body"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: ตอบ (B)\nคำอธิบาย: Influenza เลี้ยงในไข่ได้ 2 ที่ คือ amniotic และ allantoic 'Amniotic' = ใช้แยกเชื้อครั้งแรก, 'Allantoic' = ใช้ผลิตไวรัสปริมาณมาก (vaccine / high-yield) โจทย์เน้น high yield เพื่อผลิตวัคซีน → ตอบ allantoic cavity[cite: 3]"
         },
         {
-            question: "6. A patient has a blistering skin disease suspected to be an autoimmune bullous dermatosis. The dermatologist needs to evaluate the full thickness of the skin, from the superficial epidermis down into the subcutaneous fat. Which biopsy technique is most appropriate?",
-            options: ["A) Shave biopsy", "B) Exfoliative brush cytology", "C) Punch biopsy", "D) Endoscopic forceps biopsy", "E) Incisional wedge biopsy"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Punch biopsy\nคำอธิบาย: Punch biopsy เป็นการใช้เครื่องมือเจาะผิวหนังเป็นรูปทรงกระบอก ทำให้ได้เนื้อเยื่อครบทุกชั้นตั้งแต่ชั้นหนังกำพร้า หนังแท้ ไปจนถึงชั้นไขมันใต้ผิวหนัง (Full thickness) เหมาะสำหรับการวินิจฉัยโรคผิวหนังที่มีความลึก"
+            question: "6. A laboratory develops a molecular assay to detect dengue virus, an RNA virus, from patient serum. A reverse transcription step must be performed before the amplification cycles. What is the reason this preliminary step is required?[cite: 3]",
+            options: [
+                "(A) The DNA polymerase acts only on a DNA template",
+                "(B) The primers cannot bind single stranded viral RNA",
+                "(C) The viral RNA is destroyed by the heating cycles",
+                "(D) The fluorescent probe detects only DNA molecules",
+                "(E) The RNA genome cannot be separated into two strands"
+            ],
+            correctAnswer: 0, // A
+            explanation: "เฉลย: ตอบ (A)\nคำอธิบาย: Taq DNA polymerase ทำงานได้เฉพาะกับ 'DNA template' ดังนั้น RNA virus ต้องแปลง RNA -> cDNA ด้วย reverse transcriptase ก่อน แล้วจึงเข้าสู่ PCR ปกติ = RT-PCR[cite: 3]"
         },
         {
-            question: "7. A radiologist performed a biopsy from suspicious liver nodule. The goal is to preserve the architecture of the tissue to evaluate the histologic grade and perform IHC biomarker testing. Which tool was used?",
-            options: ["A) Core Needle Biopsy", "B) Fine Needle Aspiration", "C) Endoscopic Forceps", "D) Scalpel", "E) Cytology Brush"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A) Core Needle Biopsy\nคำอธิบาย: Core Needle Biopsy (CNB) เป็นการใช้เข็มขนาดใหญ่เจาะเอาชิ้นเนื้อออกเป็นแท่ง (Core) ทำให้คงสถาปัตยกรรมของเนื้อเยื่อ (Tissue architecture) ไว้ได้ ซึ่งจำเป็นสำหรับการประเมินระดับความรุนแรง (Histologic grade) และการตรวจ IHC"
+            question: "7. A patient presents with an acute febrile illness. An acute-phase serum and a convalescent-phase serum collected two weeks apart are tested, and the antibody titer rises from 1:16 to 1:64. Which conclusion is best supported by this result?[cite: 3]",
+            options: [
+                "(A) The patient was vaccinated in the distant past",
+                "(B) The antibody is nonspecific and cross reacting",
+                "(C) The patient has immunity from a remote infection",
+                "(D) The patient has a recent infection by the agent",
+                "(E) The result reflects maternally derived antibody"
+            ],
+            correctAnswer: 3, // D
+            explanation: "เฉลย: ตอบ (D)\nคำอธิบาย: Titer เพิ่ม 1:16 -> 1:64 = เพิ่มขึ้น 4 เท่า (4-fold rising) ใน paired serum = หลักฐานของ 'การติดเชื้อเฉียบพลัน/เร็วๆ นี้'[cite: 3]"
         },
         {
-            question: "8. An aspirate from a suspected lymphoma in a lymph node is obtained. The pathologist wants to evaluate the cytoplasmic granules and extracellular matrix components. They intentionally allow the cellular fluid to evaporate rapidly at room temperature before staining. Which stain is the standard preparation for this specific fixation method?",
-            options: ["A) Papanicolaou (Pap) Stain", "B) Hematoxylin & Eosin (H&E)", "C) Romanowsky-type stain (e.g., Diff-Quik or Giemsa)", "D) Gomori Methenamine Silver (GMS)", "E) Prussian Blue"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Romanowsky-type stain (e.g., Diff-Quik or Giemsa)\nคำอธิบาย: การปล่อยให้เซลล์แห้งในอากาศ (Air-dried fixation) มักใช้ร่วมกับการย้อมสีตระกูล Romanowsky (เช่น Diff-Quik, Giemsa) ซึ่งเหมาะสำหรับการดูลักษณะของแกรนูลในไซโตพลาสซึม และสารเคลือบเซลล์ (Extracellular matrix)"
+            question: "8. A respiratory specimen is inoculated onto a cell monolayer. Several days later, guinea pig red blood cells are added to the culture and are observed to adhere to the surface of the cultured cells. What does this finding most likely indicate?[cite: 3]",
+            options: [
+                "(A) The cell monolayer has been completely lysed",
+                "(B) Interferon has blocked further viral spread",
+                "(C) Infected cells express surface viral hemagglutinin",
+                "(D) Antibody has neutralized the free viral particles",
+                "(E) Viral plaques have formed within the monolayer"
+            ],
+            correctAnswer: 2, // C
+            explanation: "เฉลย: ตอบ (C)\nคำอธิบาย: RBC มาเกาะผิวเซลล์เพาะเลี้ยง = Hemadsorption เกิดเพราะเซลล์ติดเชื้อสร้าง hemagglutinin โผล่ที่ผิวเซลล์ พบใน Orthomyxovirus (influenza) และ Paramyxovirus[cite: 3]"
         },
         {
-            question: "9. During routine automated tissue processing, the fixed tissue passes through ascending grades of alcohol (70% to 100%). What is the specific biochemical purpose of this step?",
-            options: ["A) To cross-link cellular proteins.", "B) To extract all unbound intracellular water.", "C) To render the tissue optically transparent.", "D) To provide a rigid structural matrix for cutting.", "E) To stain the nuclei blue."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) To extract all unbound intracellular water.\nคำอธิบาย: กระบวนการ Dehydration ใช้แอลกอฮอล์ความเข้มข้นเพิ่มขึ้นตามลำดับ เพื่อดึงน้ำที่ไม่ได้จับยึด (Unbound water) ออกจากเซลล์อย่างค่อยเป็นค่อยไป เตรียมความพร้อมสำหรับการแทรกซึมของพาราฟิน (ซึ่งไม่เข้ากับน้ำ)"
+            question: "9. A patient with an acute dengue infection has serum tested by capture ELISA, and the ratio of IgM to IgG is calculated to be 0.8. Which interpretation of this laboratory result is correct?[cite: 3]",
+            options: [
+                "(A) This indicates a primary dengue virus infection",
+                "(B) This indicates prior vaccination against dengue",
+                "(C) This indicates the absence of dengue infection",
+                "(D) This indicates an acute chikungunya coinfection",
+                "(E) This indicates a secondary dengue virus infection"
+            ],
+            correctAnswer: 4, // E
+            explanation: "เฉลย: ตอบ (E)\nคำอธิบาย: เกณฑ์ IgM/IgG ratio ของ dengue: ratio >= 1.2 = Primary infection, ratio < 1.2 = Secondary infection โจทย์ ratio = 0.8 (< 1.2) -> Secondary dengue[cite: 3]"
         },
         {
-            question: "10. A technician is embedding a skin biopsy into a paraffin wax block. Instead of embedding the skin 'on edge' (vertically), the technician accidentally embeds it flat (horizontally) against the mold. When the pathologist views the slide, what is the critical diagnostic consequence?",
-            options: ["A) The tissue will shatter due to over-dehydration.", "B) The epithelial cells will lose their DNA.", "C) The pathologist cannot evaluate all layers of the skin simultaneously or accurately measure the depth of tumor invasion.", "D) The wax will not solidify properly.", "E) The tissue will stain entirely pink, losing basophilia."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) The pathologist cannot evaluate all layers of the skin simultaneously or accurately measure the depth of tumor invasion.\nคำอธิบาย: การฝังชิ้นเนื้อผิดทิศทาง (เช่น ฝังผิวหนังในแนวนอนแทนที่จะเป็นแนวตั้ง 'on edge') จะทำให้เมื่อตัดสไลด์ออกมา จะไม่เห็นโครงสร้างผิวหนังครบทุกชั้น (Epidermis, Dermis, Subcutis) ทำให้ไม่สามารถประเมินความลึกของการลุกลามของเนื้องอกได้"
-        },
-        {
-            question: "11. A microtome is used to slice a paraffin-embedded tissue block into ultra-thin sections. For a routine H&E stain, what is the standard thickness to ensure a proper cellular monolayer?",
-            options: ["A) 1-2 microns", "B) 3-5 microns", "C) 8-10 microns", "D) 15-20 microns", "E) 50 microns"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) 3-5 microns\nคำอธิบาย: สำหรับการย้อมสี H&E ทั่วไป (Routine H&E stain) ความหนามาตรฐานของการตัดชิ้นเนื้อ (Microtomy) คือ 3-5 ไมครอน ซึ่งเป็นความหนาที่เหมาะสมเพื่อให้เซลล์เรียงตัวเป็นชั้นเดียว (Monolayer) แสงผ่านได้ และสังเกตรายละเอียดได้ชัดเจน"
-        },
-        {
-            question: "12. A pathologist examines a liver biopsy stained with H&E. The cytoplasm of the hepatocytes appears bright pink. Based on the biochemical principles of the stain, what causes the cytoplasm to take on this color?",
-            options: ["A) Hematoxylin, a positively charged dye, binds to the basic cytoplasm.", "B) Eosin, a negatively charged (acidic) dye, binds to basic intracellular proteins in the cytoplasm.", "C) The cells were subjected to prolonged cold ischemia.", "D) The tissue was embedded on end.", "E) Eosin acts as an enzyme that degrades RNA, leaving a pink residue."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Eosin, a negatively charged (acidic) dye, binds to basic intracellular proteins in the cytoplasm.\nคำอธิบาย: สี Eosin เป็นสีที่มีประจุลบ (Acidic dye) จึงเข้าไปจับกับโปรตีนในไซโตพลาสซึมที่มีประจุบวก (Basic proteins) ทำให้ไซโตพลาสซึมติดสีชมพู (Acidophilic/Eosinophilic)"
-        },
-        {
-            question: "13. A patient with a suspected fungal infection undergoes a lung biopsy. Routine H&E staining shows inflammation but no clear organisms. Which special stain should the pathologist order to specifically highlight the fungal cell walls?",
-            options: ["A) Periodic acid–Schiff (PAS)", "B) Trichrome Stain", "C) Gomori Methenamine Silver (GMS)", "D) Prussian Blue", "E) Congo Red"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Gomori Methenamine Silver (GMS)\nคำอธิบาย: สี GMS นิยมใช้ย้อมเพื่อย้อมผนังเซลล์ของเชื้อรา (Fungal cell walls) ให้ติดสีดำเด่นชัด ตัดกับพื้นหลังสีเขียว ทำให้มองหาเชื้อราได้ง่ายกว่าสี H&E"
-        },
-        {
-            question: "14. A lung biopsy from a 60-year-old smoker reveals a solid, undifferentiated tumor. The pathologist orders an IHC panel. The tumor is strongly positive for TTF-1 and Pan-CK, but negative for CD45 and S100. What is the most accurate diagnostic interpretation?",
-            options: ["A) Primary Melanoma", "B) Primary T-Cell Lymphoma", "C) Metastatic Sarcoma", "D) Primary Lung Adenocarcinoma", "E) Benign Granuloma"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D) Primary Lung Adenocarcinoma\nคำอธิบาย: ผล IHC: Pan-CK(+) บ่งชี้ว่าเป็นมะเร็งเยื่อบุ (Carcinoma), TTF-1(+) บ่งชี้ว่ามีต้นกำเนิดจากปอด (หรือไทรอยด์), CD45(-) ตัดมะเร็งต่อมน้ำเหลือง (Lymphoma) ออก, S100(-) ตัด Melanoma ออก ดังนั้น วินิจฉัยได้ว่าเป็นมะเร็งปอด (Primary Lung Adenocarcinoma)"
-        },
-        {
-            question: "15. In an Immunohistochemistry procedure, heat is applied to the tissue slides before the primary antibody is introduced. What is the specific purpose of this heating step?",
-            options: ["A) To melt away the remaining paraffin wax.", "B) To dehydrate the tissue further.", "C) To perform Antigen Retrieval by breaking formalin cross-links and unmasking protein targets.", "D) To activate the DAB chromogen into a brown precipitate.", "E) To destroy any background bacteria on the slide."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) To perform Antigen Retrieval by breaking formalin cross-links and unmasking protein targets.\nคำอธิบาย: การให้ความร้อน (Heat-Induced Epitope Retrieval - HIER) ในกระบวนการ IHC มีจุดประสงค์เพื่อทำลายพันธะเชื่อมขวาง (Cross-links) ที่เกิดจากฟอร์มาลิน เพื่อเปิดเผยตำแหน่งแอนติเจน (Antigen retrieval) ให้แอนติบอดีเข้าไปจับได้"
-        },
-        {
-            question: "16. A patient with Non-Small Cell Lung Cancer (NSCLC) has a biopsy sent for molecular testing. The oncologist wants to know if the patient is a candidate for Pembrolizumab, an immunotherapy drug. Which biomarker must the pathologist evaluate via IHC to predict the response to this specific drug?",
-            options: ["A) Estrogen Receptor (ER)", "B) HER2", "C) PD-L1", "D) BRAF V600E", "E) ALK"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) PD-L1\nคำอธิบาย: Pembrolizumab เป็นยาในกลุ่ม Immune checkpoint inhibitor ที่ออกฤทธิ์ยับยั้ง PD-1/PD-L1 pathway การตรวจระดับ PD-L1 ด้วย IHC บนเซลล์มะเร็ง จึงจำเป็นเพื่อประเมินว่าผู้ป่วยจะตอบสนองต่อยานี้หรือไม่"
-        },
-        {
-            question: "17. During a complex parotid gland surgery, the surgeon is unsure if a small nerve adjacent to the tumor is infiltrated by cancer cells. The surgeon needs an answer within 15-20 minutes to decide whether to sacrifice the nerve. Which pathological consultation must be requested?",
-            options: ["A) Permanent H&E Section", "B) Cell Block Preparation", "C) Rapid On-Site Evaluation (ROSE)", "D) Intraoperative Frozen Section", "E) Next-Generation Sequencing (NGS)"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D) Intraoperative Frozen Section\nคำอธิบาย: Intraoperative Frozen Section (การตรวจชิ้นเนื้อแช่แข็งขณะผ่าตัด) ใช้เมื่อศัลยแพทย์ต้องการคำตอบแบบเร่งด่วน (15-20 นาที) ระหว่างการผ่าตัด เพื่อตัดสินใจขอบเขตการผ่าตัด หรือยืนยันรอยโรค"
-        },
-        {
-            question: "18. A 25-year-old patient presents with a swollen, necrotic cervical lymph node. The clinical suspicion is highly suggestive of active Tuberculosis (a highly infectious disease). The surgeon considers sending the node for an intraoperative frozen section to confirm granulomas. Why should the pathologist refuse this request?",
-            options: ["A) The tissue is too calcified to freeze.", "B) Frozen sections pose severe biohazard risks to lab staff when highly infectious diseases like TB are suspected.", "C) TB bacteria are destroyed by cold temperatures.", "D) A lymph node is too small to be frozen.", "E) Granulomas cannot be seen under a microscope without IHC."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Frozen sections pose severe biohazard risks to lab staff when highly infectious diseases like TB are suspected.\nคำอธิบาย: การทำ Frozen section ไม่มีการใช้ฟอร์มาลินฆ่าเชื้อ (No fixation) จึงมีความเสี่ยงสูงที่เชื้อโรคติดต่อร้ายแรง (เช่น TB, HIV) จะแพร่กระจายในห้องปฏิบัติการ (Biohazard risk) จึงไม่ควรทำในกรณีที่สงสัยโรคติดเชื้อเหล่านี้"
-        },
-        {
-            question: "19. A cytopathologist is called to the endoscopy suite to perform Rapid On-Site Evaluation (ROSE) during an FNA of a pancreatic mass. What is the primary function of the pathologist in this specific setting?",
-            options: ["A) To administer chemotherapy immediately if cancer is found.", "B) To provide real-time feedback on specimen adequacy before the patient leaves the suite.", "C) To perform a complete staging of the cancer.", "D) To process the tissue into a paraffin block on the spot.", "E) To legally sign out the final pathology report."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) To provide real-time feedback on specimen adequacy before the patient leaves the suite.\nคำอธิบาย: Rapid On-Site Evaluation (ROSE) มีเป้าหมายหลักเพื่อตรวจสอบว่าเซลล์ที่เจาะมาได้ (Aspirate) มีปริมาณและความสมบูรณ์เพียงพอ (Adequacy) ต่อการวินิจฉัยหรือไม่ เพื่อหลีกเลี่ยงการเจาะซ้ำในภายหลัง"
-        },
-        {
-            question: "20. A clinician performs a Fine Needle Aspiration using a suction technique on a highly fibrotic breast mass. After preparing the slide, the pathologist notes that the cells are sheared apart, with ruptured membranes and scattered nuclear contents, making diagnosis impossible. What is the root cause of this artifact?",
-            options: ["A) Cold ischemia time exceeded 1 hour.", "B) Excessive negative pressure (vacuum) caused suction lysis.", "C) The slide was wet-fixed in alcohol instead of air-dried.", "D) The needle gauge used was too large (14G).", "E) Formalin concentration was too high."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Excessive negative pressure (vacuum) caused suction lysis.\nคำอธิบาย: การใช้แรงดูด (Suction) มากเกินไปในการทำ FNA สามารถทำให้เซลล์แตก (Suction lysis) หรือฉีกขาด (Shearing) ทำให้ไม่สามารถประเมินลักษณะเซลล์เพื่อการวินิจฉัยได้"
-        },
-        {
-            question: "21. A patient with chronic myelogenous leukemia (CML) requires molecular testing to identify the BCR-ABL1 gene fusion (a fusion transcript). Because this target is an RNA molecule, which specific molecular technique must be used to convert the highly unstable RNA into DNA before amplification?",
-            options: ["A) Standard PCR", "B) Fluorescence In Situ Hybridization (FISH)", "C) Reverse Transcriptase PCR (RT-PCR)", "D) Next-Generation Sequencing (NGS)", "E) Chromogenic In Situ Hybridization (CISH)"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Reverse Transcriptase PCR (RT-PCR)\nคำอธิบาย: RT-PCR (Reverse Transcriptase PCR) เป็นเทคนิคที่ใช้เอนไซม์ Reverse Transcriptase เพื่อแปลง RNA ที่ไม่เสถียร ให้เป็น DNA ที่เสถียรกว่า (cDNA) ก่อนนำไปเพิ่มปริมาณ (Amplification) ด้วย PCR ต่อไป"
-        },
-        {
-            question: "22. A Molecular Tumor Board (MTB) is reviewing a case of advanced colon cancer. They need to simultaneously evaluate hundreds of genes to detect single nucleotide variants, indels, and determine Tumor Mutational Burden (TMB) from a single small biopsy. Which diagnostic technology is strictly required?",
-            options: ["A) Routine H&E Staining", "B) Next-Generation Sequencing (NGS)", "C) Polymerase Chain Reaction (PCR)", "D) Immunohistochemistry (IHC)", "E) Exfoliative Cytology"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Next-Generation Sequencing (NGS)\nคำอธิบาย: Next-Generation Sequencing (NGS) เป็นเทคโนโลยีขั้นสูงที่สามารถอ่านลำดับยีนได้หลายร้อยถึงหลายพันยีนพร้อมกัน (Massively parallel sequencing) ทำให้สามารถหาการกลายพันธุ์และประเมิน TMB ได้จากชิ้นเนื้อขนาดเล็ก"
-        },
-        {
-            question: "23. A patient undergoes a cervical Pap smear. The molecular test returns positive for High-Risk HPV-16. According to the molecular pathogenesis of HPV, what is the direct consequence of the E6 and E7 viral oncoproteins integrating into the host cells?",
-            options: ["A) They induce an immediate autoimmune attack against the cervix.", "B) They aggressively inhibit human tumor suppressor genes (p53 and Rb), leading to uncontrolled proliferation.", "C) They cause the cells to differentiate into bone tissue.", "D) They stop the cells from shedding into the cervical fluid.", "E) They cause immediate autolysis of the cervical mucosa."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) They aggressively inhibit human tumor suppressor genes (p53 and Rb), leading to uncontrolled proliferation.\nคำอธิบาย: โปรตีนก่อมะเร็ง E6 และ E7 ของ High-Risk HPV ทำงานโดยยับยั้งยีนต้านมะเร็ง (Tumor suppressor genes) ที่สำคัญ คือ p53 และ Rb ตามลำดับ ทำให้เซลล์สูญเสียการควบคุมและแบ่งตัวอย่างผิดปกติ"
-        },
-        {
-            question: "24. A Pathology report for a breast cancer excision includes the 'Histologic Grade' (e.g., Grade 3). Which specific microscopic features does the pathologist evaluate to determine this grade, which indicates the tumor's biological aggressiveness?",
-            options: ["A) The physical dimensions of the tumor in centimeters.", "B) The distance of the tumor cells from the surgical ink.", "C) Tissue architecture (differentiation), nuclear pleomorphism, and mitotic rate.", "D) The presence or absence of the HER2 protein.", "E) The exact anatomical quadrant of the breast involved."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Tissue architecture (differentiation), nuclear pleomorphism, and mitotic rate.\nคำอธิบาย: Histologic Grade ของมะเร็งเต้านม (Nottingham Grading System) ประเมินจาก 3 ปัจจัย คือ 1. การสร้างท่อ/ต่อม (Tubule formation/Differentiation) 2. ความผิดปกติของนิวเคลียส (Nuclear pleomorphism) และ 3. อัตราการแบ่งตัว (Mitotic count)"
-        },
-        {
-            question: "25. The Multidisciplinary Tumor Board (MDT) notices a 'Discordance' in a patient's case: the radiologist strongly suspects a highly aggressive malignancy based on MRI, but the pathologist's report states 'Benign inflammatory tissue.' What is the mandatory next step in the clinical pathway?",
-            options: ["A) Proceed with aggressive chemotherapy based on the MRI.", "B) Ignore the MRI and discharge the patient.", "C) The pathologist issues a comment recommending clinical correlation and likely a repeat biopsy (Re-biopsy).", "D) Perform an immediate frozen section on the already fixed tissue.", "E) Change the pathology report to match the radiology report to avoid confusion."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) The pathologist issues a comment recommending clinical correlation and likely a repeat biopsy (Re-biopsy).\nคำอธิบาย: เมื่อเกิดความขัดแย้ง (Discordance) ระหว่างผลทางคลินิก/รังสีวิทยา กับผลพยาธิวิทยา (เช่น รังสีสงสัยมะเร็ง แต่ชิ้นเนื้อปกติ) พยาธิแพทย์จะแนะนำให้พิจารณาข้อมูลทางคลินิกร่วมด้วย (Clinical correlation) และมักจะแนะนำให้เจาะชิ้นเนื้อซ้ำ (Re-biopsy) เพราะอาจเกิดจาก Sampling error"
-        },
-        {
-            question: "26. A technician is preparing a tissue fixative for the operating room. According to standard pre-analytical protocols, what is the primary biochemical mechanism by which 10% Neutral Buffered Formalin (NBF) preserves tissue architecture and prevents autolysis?",
-            options: ["A) It extracts intracellular water through osmosis.", "B) It rapidly freezes the cytoplasm, halting enzymatic activity.", "C) It creates covalent methylene cross-bridges between protein molecules.", "D) It dissolves the lipid bilayer, allowing wax to enter the cells.", "E) It lowers the tissue pH to a level where bacteria cannot survive."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) It creates covalent methylene cross-bridges between protein molecules.\nคำอธิบาย: ฟอร์มาลินคงสภาพเนื้อเยื่อ (Fixation) โดยการสร้างพันธะโควาเลนต์ (Methylene cross-bridges) ระหว่างโปรตีนในเซลล์ ทำให้โปรตีนไม่สูญเสียรูปร่างและหยุดการทำงานของเอนไซม์ ป้องกันการเน่าสลาย (Autolysis)"
-        },
-        {
-            question: "27. Following a breast lumpectomy, the pathologist uses surgical inks to orient the specimen: red for the anterior margin, and blue for the deep (fascial) margin. The final microscopic report states: 'Invasive ductal carcinoma present; tumor cells extensively infiltrate the blue-inked margin.' What is the immediate clinical interpretation of this specific finding?",
-            options: ["A) The tumor is a deeply invasive melanoma.", "B) The patient has a positive deep margin, indicating residual tumor in the patient's chest wall/fascia, requiring re-excision.", "C) The tumor was completely excised because the red margin was clear.", "D) The blue ink caused a false-positive reaction under the microscope.", "E) The tumor has metastasized to the axillary lymph nodes."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) The patient has a positive deep margin, indicating residual tumor in the patient's chest wall/fascia, requiring re-excision.\nคำอธิบาย: การพบเซลล์มะเร็งที่ขอบรอยตัดที่มีหมึกสีน้ำเงิน (Positive margin) แสดงว่าตัดมะเร็งออกไม่หมด และยังมีเซลล์มะเร็งหลงเหลืออยู่ในตัวผู้ป่วย (ในกรณีนี้คือส่วนลึกที่ติดกับผังผืด/ผนังหน้าอก) จึงจำเป็นต้องผ่าตัดซ้ำ (Re-excision)"
-        },
-        {
-            question: "28. A 40-year-old male presents with a highly suspicious 6 mm asymmetrical, multi-colored mole on his forearm. To achieve both the definitive diagnosis and complete therapeutic removal in a single procedure while allowing the pathologist to evaluate the margins, which biopsy technique is the standard of care?",
-            options: ["A) Incisional wedge biopsy", "B) Excisional biopsy", "C) Shave biopsy", "D) Core needle biopsy (CNB)", "E) Fine needle aspiration (FNA)"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Excisional biopsy\nคำอธิบาย: สำหรับรอยโรคที่สงสัยว่าเป็น Melanoma และมีขนาดไม่ใหญ่มาก วิธีมาตรฐานคือ Excisional biopsy เพื่อตัดเอารอยโรคออกทั้งหมด (เพื่อการวินิจฉัยและรักษา) และช่วยให้พยาธิแพทย์สามารถประเมินขอบเขตและการลุกลามได้อย่างแม่นยำ"
-        },
-        {
-            question: "29. A patient has a massive 20 cm unresectable sarcoma deep in the thigh muscles. The oncologist requires a tissue diagnosis and molecular subtyping to initiate neoadjuvant chemotherapy to shrink the tumor before attempting surgery. The surgeon performs an image-guided core needle biopsy. What is the primary intent and major clinical limitation of this specific procedure?",
-            options: ["A) Intent: Therapeutic; Limitation: Causes severe hemodilution.", "B) Intent: Diagnostic; Limitation: Cannot evaluate surgical margin clearance.", "C) Intent: Curative; Limitation: Removes too much normal tissue.", "D) Intent: Diagnostic; Limitation: Destroys the cellular architecture completely.", "E) Intent: Therapeutic; Limitation: Requires rapid on-site evaluation (ROSE)."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Intent: Diagnostic; Limitation: Cannot evaluate surgical margin clearance.\nคำอธิบาย: Core needle biopsy มีจุดประสงค์เพื่อการวินิจฉัย (Diagnostic) โดยนำชิ้นเนื้อขนาดเล็กมาตรวจ ข้อจำกัดคือไม่สามารถประเมินความสมบูรณ์ของการตัดเนื้องอก (Surgical margin) ได้ เพราะไม่ได้ตัดก้อนออกทั้งหมด"
-        },
-        {
-            question: "30. An endocrinologist is performing an FNA on a heavily vascularized thyroid nodule. To prevent red blood cells from obscuring the diagnostic epithelial cells (hemodilution), the clinician uses a 25G needle, gently inserting it into the nodule with rapid pecking motions without pulling back on the syringe plunger. What is this specific sampling technique?",
-            options: ["A) Abrasive exfoliative cytology", "B) Suction aspiration technique", "C) Core needle biopsy", "D) Capillary (French) technique", "E) Punch biopsy"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D) Capillary (French) technique\nคำอธิบาย: Capillary technique (หรือ Non-aspiration FNA) คือการเจาะชิ้นเนื้อโดยใช้เข็มขนาดเล็กเจาะเข้าออกอย่างรวดเร็ว (Pecking motion) โดยไม่ใช้แรงดูด (No suction) เพื่ออาศัยแรงดึงดูดของหลอดเลือดฝอย (Capillary action) ดูดเซลล์เข้ามา ช่วยลดปัญหาเลือดปน (Hemodilution) โดยเฉพาะในอวัยวะที่มีเลือดมาก"
-        },
-        {
-            question: "31. A gynecologist performs a cervical Pap smear to screen for pre-cancerous dysplasia. The cells are smeared onto a glass slide. To evaluate the subtle, crisp nuclear chromatin patterns required to diagnose HPV-related changes using the Papanicolaou stain, what is the mandatory immediate next step?",
-            options: ["A) Allow the slide to air-dry completely to expand the cells.", "B) Submerge the slide instantly in 95% Ethyl alcohol (Wet Fixation).", "C) Apply a Romanowsky (Diff-Quik) stain directly to the wet slide.", "D) Fix the slide using a gentle flame.", "E) Place the slide in 10% Neutral Buffered Formalin for 24 hours."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Submerge the slide instantly in 95% Ethyl alcohol (Wet Fixation).\nคำอธิบาย: การย้อมแบบ Papanicolaou (Pap stain) ต้องการรายละเอียดของนิวเคลียสที่คมชัด (Crisp nuclear detail) จึงจำเป็นต้องแช่สไลด์ในแอลกอฮอล์ทันที (Wet Fixation) ห้ามปล่อยให้เซลล์แห้ง"
-        },
-        {
-            question: "32. A pathologist examines a cytology smear from a lymph node FNA. The cells appear artificially flattened and expanded, allowing excellent visualization of the cytoplasmic granules and extracellular matrix, but the nuclear details are slightly smudged. Which fixation and staining combination produced this specific appearance?",
-            options: ["A) Wet Fixation with Papanicolaou (Pap) Stain", "B) Formalin Fixation with Hematoxylin & Eosin (H&E) Stain", "C) Air-Dried Fixation with Romanowsky (Diff-Quik/Giemsa) Stain", "D) Alcohol Fixation with Gomori Methenamine Silver (GMS) Stain", "E) Acid Decalcification with Masson's Trichrome Stain"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Air-Dried Fixation with Romanowsky (Diff-Quik/Giemsa) Stain\nคำอธิบาย: การปล่อยให้เซลล์แห้ง (Air-dried fixation) แล้วย้อมด้วยสี Romanowsky (เช่น Diff-Quik, Giemsa) จะทำให้เซลล์แบนและขยายขนาดขึ้น (Flattened and expanded) ช่วยให้เห็นแกรนูลและสารเคลือบเซลล์ชัดเจน แต่รายละเอียดนิวเคลียสอาจเบลอเล็กน้อย"
-        },
-        {
-            question: "33. A pulmonologist drains 500 mL of fluid from a patient's pleural cavity. The fluid contains suspicious cells. The pathologist wants to perform a comprehensive 10-marker Immunohistochemistry (IHC) panel and extract DNA for Next-Generation Sequencing (NGS). Which cytology preparation technique bridges this fluid sample into a solid format suitable for these advanced tests?",
-            options: ["A) Direct wet smear", "B) Liquid Biopsy", "C) Abrasive exfoliative brush", "D) Cell Block", "E) Touch imprint cytology"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D) Cell Block\nคำอธิบาย: Cell Block เป็นเทคนิคที่เปลี่ยนเซลล์จากของเหลว (Fluid) ให้กลายเป็นก้อนแข็ง (Solid format) โดยใช้สารคงสภาพและปั่นเหวี่ยง แล้วนำไปผ่านกระบวนการเหมือนเนื้อเยื่อปกติ ทำให้สามารถตัดได้หลายสไลด์เพื่อทำ IHC และสกัด DNA สำหรับ NGS"
-        },
-        {
-            question: "34. During routine tissue processing, after the tissue has been dehydrated by ascending grades of alcohol, it is submerged in Xylene. What is the specific role of Xylene in this automated process?",
-            options: ["A) It acts as a clearing agent, removing alcohol and allowing the hydrophobic paraffin wax to infiltrate the tissue.", "B) It forms cross-links with DNA to preserve it for molecular testing.", "C) It decalcifies the tissue, softening any small bone fragments.", "D) It stains the cytoplasm pink.", "E) It rehydrates the tissue to prepare it for microtomy."],
-            correctAnswer: 0,
-            explanation: "เฉลย: A) It acts as a clearing agent, removing alcohol and allowing the hydrophobic paraffin wax to infiltrate the tissue.\nคำอธิบาย: Xylene ทำหน้าที่เป็น Clearing agent คือเป็นตัวกลางที่เข้ากันได้ทั้งกับแอลกอฮอล์และพาราฟิน โดยจะเข้าไปแทนที่แอลกอฮอล์ (ทำให้เนื้อเยื่อใส) และเปิดทางให้พาราฟิน (ซึ่งไม่ละลายในน้ำและแอลกอฮอล์) เข้าไปแทรกซึมเนื้อเยื่อได้"
-        },
-        {
-            question: "35. A pathology technician is embedding a segment of a fallopian tube (a tubular structure) into a paraffin wax block. To ensure the pathologist can evaluate the complete circular geometry of the lumen, how must this tissue be physically oriented in the wax mold?",
-            options: ["A) Embedded flat, maximizing the surface area facing the blade.", "B) Embedded 'on edge' (vertically).", "C) Embedded 'on end' so the blade cuts a cross-section.", "D) It must be frozen, not embedded in wax.", "E) Crushed to fit entirely within the cassette."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Embedded 'on end' so the blade cuts a cross-section.\nคำอธิบาย: สำหรับโครงสร้างที่เป็นท่อ (เช่น หลอดเลือด ลำไส้ ปีกมดลูก) ต้องฝังในแนวตั้ง (On end) เพื่อให้เมื่อตัดด้วยเครื่องตัดชิ้นเนื้อ (Microtome) จะได้ภาพหน้าตัดขวาง (Cross-section) ที่แสดงให้เห็นโครงสร้างทุกชั้นและช่องว่าง (Lumen) ภายในท่อ"
-        },
-        {
-            question: "36. During microtomy, ultra-thin slices of paraffin-embedded tissue (3-5 microns) come off the blade as a continuous, slightly wrinkled ribbon. The technician immediately transfers this ribbon to a warm water bath (45°C). What is the primary purpose of this flotation step?",
-            options: ["A) To melt the paraffin wax away completely.", "B) To expand the delicate tissue ribbon and eliminate wrinkles before capturing it onto a glass slide.", "C) To perform antigen retrieval via heat.", "D) To permanently stain the tissue.", "E) To extract unbound water from the cells."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) To expand the delicate tissue ribbon and eliminate wrinkles before capturing it onto a glass slide.\nคำอธิบาย: การนำริบบิ้นเนื้อเยื่อไปลอยในอ่างน้ำอุ่น (Flotation) ช่วยให้ความร้อนคลายริ้วรอย (Wrinkles) และขยายเนื้อเยื่อให้เรียบตึง (Expand) ทำให้สามารถช้อนสไลด์แก้วมารับชิ้นเนื้อได้ในสภาพที่สมบูรณ์"
-        },
-        {
-            question: "37. Under a microscope viewing an H&E stained slide, a pathologist notices that the rough endoplasmic reticulum (RER) and ribosomes within a plasma cell are stained an intense, crisp blue color. Based on the biochemical principles of H&E, why do these specific organelles stain blue?",
-            options: ["A) They contain basic proteins that attract the acidic Eosin dye.", "B) They are heavily calcified, reacting with Hematoxylin.", "C) They contain abundant acidic RNA, which electrostatically attracts the positively charged (basic) Hematoxylin dye.", "D) The tissue was over-fixed in formalin.", "E) Eosin acts as a primary chromogen that turns blue in the presence of lipids."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) They contain abundant acidic RNA, which electrostatically attracts the positively charged (basic) Hematoxylin dye.\nคำอธิบาย: Rough ER และไรโบโซม มีปริมาณ RNA จำนวนมาก ซึ่ง RNA มีประจุลบ (Acidic) จึงดึงดูดสี Hematoxylin ที่มีประจุบวก (Basic dye) ทำให้ติดสีน้ำเงิน (Basophilic)"
-        },
-        {
-            question: "38. A 55-year-old patient with chronic Hepatitis C undergoes a liver biopsy to determine the extent of liver damage. The pathologist needs to assess the amount of collagen deposition to stage the degree of cirrhosis. Which special stain should be ordered to specifically highlight the fibrotic scar tissue?",
-            options: ["A) Periodic acid–Schiff (PAS)", "B) Masson's Trichrome Stain", "C) Gomori Methenamine Silver (GMS)", "D) Prussian Blue", "E) Acid-Fast Bacillus (AFB)"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Masson's Trichrome Stain\nคำอธิบาย: Masson's Trichrome เป็นสีพิเศษที่ใช้ย้อมคอลลาเจน (Collagen/Fibrosis) ให้ติดสีน้ำเงินหรือเขียว ซึ่งมีประโยชน์มากในการประเมินระดับพังผืด (Fibrosis/Cirrhosis) ในตับ"
-        },
-        {
-            question: "39. A lung biopsy from an immunocompromised patient reveals large areas of caseating granulomas (necrotic inflammation). The clinical suspicion is active Tuberculosis. Which specific special stain must the pathologist order to identify the mycolic acid in the cell walls of the suspected pathogen?",
-            options: ["A) Gomori Methenamine Silver (GMS)", "B) Prussian Blue", "C) Acid-Fast Bacillus (AFB) Stain", "D) Periodic acid–Schiff (PAS)", "E) Congo Red"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Acid-Fast Bacillus (AFB) Stain\nคำอธิบาย: เชื้อวัณโรค (Mycobacterium tuberculosis) มีกรดไมโคลิก (Mycolic acid) ที่ผนังเซลล์ ทำให้มันทนต่อการล้างสีด้วยกรด-แอลกอฮอล์ จึงต้องใช้สี Acid-Fast Bacillus (AFB) ในการย้อมหาเชื้อนี้"
-        },
-        {
-            question: "40. A 60-year-old female is diagnosed with invasive breast carcinoma. Her biopsy is sent for biomarker profiling via Immunohistochemistry (IHC). The results are: Estrogen Receptor (ER) Negative, Progesterone Receptor (PR) Negative, and HER2 is strongly Positive (3+). Based on the principles of Theranostics, which targeted therapy is this patient biologically vulnerable to?",
-            options: ["A) Tamoxifen (Anti-Estrogen)", "B) Trastuzumab (Anti-HER2 monoclonal antibody)", "C) Pembrolizumab (Anti-PD-L1)", "D) Standard generalized chemotherapy only", "E) Radiation therapy exclusively"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Trastuzumab (Anti-HER2 monoclonal antibody)\nคำอธิบาย: ผู้ป่วยมีผล IHC เป็น HER2 Positive (3+) จึงสามารถใช้ยาที่พุ่งเป้าไปที่ HER2 (Targeted therapy) ได้ เช่น Trastuzumab (Herceptin) ซึ่งเป็นยาที่ออกแบบมาเพื่อจัดการกับมะเร็งที่มีตัวรับชนิดนี้โดยเฉพาะ"
-        },
-        {
-            question: "41. A 45-year-old male presents with a massive, firm lymph node in his groin. The biopsy reveals a completely undifferentiated tumor. The pathologist runs a broad lineage IHC panel. The tumor cells are strongly positive for S100 and Melan-A, but completely negative for Pan-Cytokeratin (Pan-CK) and CD45. What is the definitive diagnosis?",
-            options: ["A) Metastatic Carcinoma", "B) Primary T-Cell Lymphoma", "C) Metastatic Malignant Melanoma", "D) Primary B-Cell Lymphoma", "E) Metastatic Sarcoma"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Metastatic Malignant Melanoma\nคำอธิบาย: ผล IHC ชี้ชัด: S100 และ Melan-A เป็นมาร์กเกอร์สำหรับ Melanoma (เซลล์สร้างเม็ดสี) ส่วน Pan-CK (-) ตัดความเป็นมะเร็งเยื่อบุ (Carcinoma) และ CD45 (-) ตัดความเป็นมะเร็งต่อมน้ำเหลือง (Lymphoma)"
-        },
-        {
-            question: "42. A patient has a suspected hematological malignancy (Lymphoma). On a standard H&E slide, B-cell and T-cell lymphocytes appear morphologically identical as 'small round blue cells.' Which paired Immunohistochemistry (IHC) markers are strictly required to differentiate a B-cell lymphoma from a T-cell lymphoma?",
-            options: ["A) Pan-CK and Vimentin", "B) S100 and Melan-A", "C) CD20 (B-cells) and CD3 (T-cells)", "D) TTF-1 and ER", "E) PD-L1 and HER2"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) CD20 (B-cells) and CD3 (T-cells)\nคำอธิบาย: เซลล์เม็ดเลือดขาวสาย B-cell และ T-cell แยกด้วยกล้องจุลทรรศน์ปกติไม่ได้ ต้องใช้ IHC โดยใช้ CD20 เป็นมาร์กเกอร์สำหรับ B-cells และ CD3 เป็นมาร์กเกอร์สำหรับ T-cells"
-        },
-        {
-            question: "43. During outpatient surgery, a dermatologist excises a 3 mm dark, irregular skin lesion highly suspicious for a primary malignant melanoma. The dermatologist requests an immediate intraoperative Frozen Section to confirm if the margins are clear before closing the wound. Why must the pathologist legally and ethically refuse this request?",
-            options: ["A) Skin tissue cannot physically freeze in a cryostat.", "B) Freezing artifacts will distort the delicate nuclear features needed for melanoma grading, and freezing a tiny (<5mm) lesion risks destroying the entire diagnostic specimen permanently.", "C) The tissue must be decalcified first.", "D) Frozen sections take over 2 hours, making it impractical for outpatient surgery.", "E) The freezing process will cause the melanin pigment to bleach, causing a false negative."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Freezing artifacts will distort the delicate nuclear features needed for melanoma grading, and freezing a tiny (<5mm) lesion risks destroying the entire diagnostic specimen permanently.\nคำอธิบาย: ไม่ควรทำ Frozen section ในรอยโรคที่มีขนาดเล็กมาก (<5mm) หรือรอยโรคที่ต้องการรายละเอียดของเซลล์สูง (เช่น Melanoma) เพราะการแช่แข็งอาจทำลายชิ้นเนื้อหรือบิดเบือนลักษณะเซลล์ ทำให้เสียชิ้นเนื้อไปโดยได้ผลที่ไม่แม่นยำ"
-        },
-        {
-            question: "44. A patient with advanced lung adenocarcinoma has a metastatic lesion in their rib bone. A bone biopsy is performed. The oncologist explicitly requests that the tissue be sent for Next-Generation Sequencing (NGS) to find targetable mutations. To preserve the fragile DNA for this test, what chemical must be avoided during the processing of this calcified bone?",
-            options: ["A) 10% Neutral Buffered Formalin", "B) Strong acid decalcifying agents (e.g., Hydrochloric acid)", "C) EDTA (a gentle chelating agent)", "D) 95% Ethyl Alcohol", "E) Xylene"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Strong acid decalcifying agents (e.g., Hydrochloric acid)\nคำอธิบาย: การใช้กรดแก่ (Strong acid) ในการสลายแคลเซียม (Decalcification) จะทำลาย DNA และ RNA อย่างรุนแรง ทำให้ไม่สามารถนำไปตรวจ NGS ได้ หากจำเป็นต้องตรวจระดับโมเลกุล ควรใช้กรดอ่อนหรือสารคีเลต (เช่น EDTA)"
-        },
-        {
-            question: "45. A breast cancer patient's initial IHC test for HER2 returns an 'equivocal' result (2+). The pathologist needs a highly accurate test to physically visualize if the HER2/neu gene is amplified at the chromosomal level, while simultaneously keeping the tissue architecture intact. Which molecular technique is best suited for this?",
-            options: ["A) Polymerase Chain Reaction (PCR)", "B) Reverse Transcriptase PCR (RT-PCR)", "C) Fluorescence In Situ Hybridization (FISH)", "D) Flow Cytometry", "E) Next-Generation Sequencing (NGS)"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Fluorescence In Situ Hybridization (FISH)\nคำอธิบาย: FISH ใช้หลักการเรืองแสงเพื่อตรวจหาและนับจำนวนยีน (เช่น การเพิ่มจำนวนของยีน HER2) โดยตรงบนโครโมโซมภายในเซลล์ ขณะที่ยังคงรักษาโครงสร้างของเนื้อเยื่อ (Tissue architecture) ไว้ได้"
-        },
-        {
-            question: "46. An oncologist is managing a patient with late-stage colon cancer who has developed resistance to targeted therapy. The patient has tumors in the liver, lung, and peritoneum. A surgical tissue biopsy is deemed too dangerous. The oncologist orders a 'Liquid Biopsy.' What specific biological material is this test analyzing to find new acquired resistance mutations?",
-            options: ["A) Whole, intact tumor cells floating in the blood serum.", "B) Circulating tumor DNA (ctDNA) shed into the bloodstream via tumor apoptosis and necrosis from all metastatic sites.", "C) Exfoliated mucosal cells from the colon.", "D) Free-floating formalin molecules in the plasma.", "E) Only the DNA shed specifically from the primary colon tumor, ignoring the lung and liver metastases."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Circulating tumor DNA (ctDNA) shed into the bloodstream via tumor apoptosis and necrosis from all metastatic sites.\nคำอธิบาย: Liquid Biopsy เป็นการตรวจหาชิ้นส่วน DNA ของเซลล์มะเร็ง (Circulating tumor DNA หรือ ctDNA) ที่ถูกปล่อยออกมาในกระแสเลือดเมื่อเซลล์มะเร็งตาย (Apoptosis/Necrosis) ซึ่งสามารถให้ข้อมูลเกี่ยวกับการกลายพันธุ์ของมะเร็งจากหลายๆ ตำแหน่งได้พร้อมกัน"
-        },
-        {
-            question: "47. After a total hysterectomy for uterine cancer, the pathologist meticulously slices the uterus, measures the depth of the tumor invading into the myometrium, and views it under the microscope to confirm if it breaches the serosa. The pathologist assigns a definitive 'T' category (e.g., pT2). What does this 'Pathologic Staging' provide that a preoperative CT scan (Clinical Staging) cannot?",
-            options: ["A) The exact genetic mutation of the tumor.", "B) The patient's blood type.", "C) A definitive, microscopic physical confirmation of the actual tumor spread, which serves as the ultimate Gold Standard for staging.", "D) The immediate cure for the cancer.", "E) The tumor's response to radiation."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) A definitive, microscopic physical confirmation of the actual tumor spread, which serves as the ultimate Gold Standard for staging.\nคำอธิบาย: Pathologic Staging (การจัดระยะทางพยาธิวิทยา) ให้ข้อมูลที่แม่นยำและเป็นมาตรฐานทองคำ (Gold Standard) มากกว่า Clinical Staging (จากภาพถ่ายรังสี) เพราะเป็นการดูรายละเอียดระดับเซลล์และยืนยันขอบเขตการลุกลามได้จริงจากการผ่าตัด"
-        },
-        {
-            question: "48. During a difficult endoscopic ultrasound-guided fine needle aspiration (EUS-FNA) of a small pancreatic cyst, a cytopathologist sits in the procedure room with a microscope. After the first needle pass, the pathologist stains a slide in 2 minutes and informs the endoscopist: 'Only benign gastrointestinal cells seen, no diagnostic cyst material yet.' This real-time process is called Rapid On-Site Evaluation (ROSE). What is the primary benefit of the pathologist's feedback in this exact moment?",
-            options: ["A) To allow the endoscopist to prescribe targeted therapy immediately.", "B) To force the endoscopist to convert the procedure to an open abdominal surgery.", "C) To guide the endoscopist to redirect the needle and perform another pass immediately, ensuring a diagnostic sample is obtained before the patient wakes up.", "D) To extract DNA for immediate sequencing.", "E) To process the tissue into a paraffin block inside the endoscopy suite."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) To guide the endoscopist to redirect the needle and perform another pass immediately, ensuring a diagnostic sample is obtained before the patient wakes up.\nคำอธิบาย: ROSE มีประโยชน์อย่างยิ่งในการให้คำแนะนำแบบ Real-time แก่แพทย์ผู้ทำหัตถการ หากได้ตัวอย่างที่ไม่เพียงพอหรือผิดตำแหน่ง แพทย์สามารถปรับตำแหน่งและเจาะใหม่ได้ทันที ลดโอกาสการเจาะฟรี (Non-diagnostic sample)"
-        },
-        {
-            question: "49. A Molecular Tumor Board (MTB) is reviewing the Next-Generation Sequencing (NGS) report of a patient with advanced gallbladder cancer. The report reveals a rare BRAF V600E mutation—a mutation typically associated with Melanoma. Despite the tumor being in the gallbladder, the MTB recommends prescribing Vemurafenib, a BRAF-inhibitor drug. This approach to treatment is based on the concept of:",
-            options: ["A) Morphological matching", "B) Tumor-Agnostic Therapy (Precision Medicine)", "C) Palliative Care", "D) Broad-spectrum Cytotoxic Chemotherapy", "E) Spontaneous Remission"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B) Tumor-Agnostic Therapy (Precision Medicine)\nคำอธิบาย: Tumor-Agnostic Therapy คือการรักษาแบบมุ่งเป้าที่พิจารณาจาก 'ลักษณะการกลายพันธุ์ของยีน (Genetic mutation)' เป็นหลัก โดยไม่สนใจว่ามะเร็งนั้นจะเกิดขึ้นที่อวัยวะใด (Tissue of origin) ถือเป็นแนวทางสำคัญของ Precision Medicine"
-        },
-        {
-            question: "50. A patient undergoes a routine mammogram, which reveals a highly suspicious, jagged (spiculated) 4 cm mass (BI-RADS 5). A radiologist performs a core needle biopsy. Three days later, the pathology report returns a diagnosis of 'Normal benign breast tissue with mild fibrocystic change.' Because the clinical/radiological suspicion was extremely high for cancer, but the pathology result is benign, what must the pathologist do?",
-            options: ["A) Alter the pathology report to state 'Carcinoma' to match the radiologist's suspicion.", "B) Discharge the patient, as the pathology report is the gold standard and proves there is no cancer.", "C) Issue a comment identifying the Clinico-Radiological 'Discordance,' suggesting a likely sampling error (the needle missed the mass), and mandate a repeat biopsy.", "D) Perform an immediate frozen section on the paraffin block.", "E) Order a full body PET scan."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C) Issue a comment identifying the Clinico-Radiological 'Discordance,' suggesting a likely sampling error (the needle missed the mass), and mandate a repeat biopsy.\nคำอธิบาย: ในกรณีที่มีความขัดแย้ง (Discordance) อย่างรุนแรงระหว่างภาพรังสีวิทยา (ซึ่งสงสัยว่าเป็นมะเร็งมาก) กับผลชิ้นเนื้อ (ซึ่งปกติ) พยาธิแพทย์ต้องสงสัยว่าอาจเกิดการเจาะผิดพลาด (Sampling error) จึงต้องระบุในรายงานและแนะนำให้ทำการเจาะตรวจซ้ำ (Repeat biopsy)"
+            question: "10. A screening enzyme immunoassay for HIV is repeatedly reactive in a blood donor. According to the classic diagnostic algorithm, which method confirms the result by detecting antibodies against individual viral proteins?[cite: 3]",
+            options: [
+                "(A) Nucleic acid hybridization on a blot",
+                "(B) Western blot immunoblotting technique",
+                "(C) Latex particle agglutination testing",
+                "(D) Hemagglutination inhibition testing",
+                "(E) Neutralization assay in cell culture"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: ตอบ (B)\nคำอธิบาย: ตามอัลกอริทึมคลาสสิกในเลคเชอร์: screening EIA reactive -> ยืนยันด้วย 'Western blot' โดยดู band ของโปรตีนจำเพาะ HIV เช่น gp160, gp120, p24 (ตรวจ antibody ต่อโปรตีนแต่ละตัว)[cite: 3]"
         }
     ];
 
@@ -369,308 +190,369 @@
     // ฐานข้อมูลข้อสอบ บทที่ 2
     // ==========================================
     const chapter2Data = [
-        {
-            question: "1. A 55-year-old woman palpates a firm, irregular lump in her right breast. A biopsy is performed, and the pathologist describes the mass as 'stony hard' on gross examination. Microscopically, islands of malignant epithelial cells are surrounded by dense, abundant collagenous connective tissue. What is the specific term for this host-derived connective tissue response?",
-            options: ["A. Anaplasia", "B. Desmoplasia", "C. Metaplasia", "D. Dysplasia", "E. Hyperplasia"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Desmoplasia\nคำอธิบาย: Desmoplasia คือการสร้างพังผืด (Fibrous tissue หรือ Collagen) อย่างมหาศาลจากเนื้อเยื่อเกี่ยวพันรอบๆ เซลล์มะเร็ง เพื่อพยายามล้อมกรอบมะเร็ง ทำให้ก้อนมะเร็งมีลักษณะแข็งมาก (Stony hard หรือ Scirrhous tumor)"
+       {
+        question: "1. A 3-year-old boy develops acute watery diarrhea and vomiting. Stool electron microscopy reveals a naked virus with a wheel-like appearance and a segmented double-stranded RNA genome. Purified genome from this virus, when introduced into cells alone, fails to produce new virions. Which single feature best explains why the naked genome is not infectious on its own?[cite: 4]",
+        options: [
+            "A. The genome must first integrate into the host chromosome",
+            "B. The virion carries its own polymerase needed to begin synthesis",
+            "C. The genome is identical in sense to host messenger RNA",
+            "D. The genome is translated directly by host ribosomes",
+            "E. The virus depends on a helper virus to complete replication"
+        ],
+        correctAnswer: 1, // B
+        explanation: "เฉลย: ตอบ B\nคำอธิบาย: ไวรัสในเคสคือ Rotavirus (naked, wheel-like, dsRNA แบบท่อน) จีโนม dsRNA ไม่สามารถให้ ribosome ของคนอ่านได้โดยตรง ต้องอาศัย viral RdRp สร้าง mRNA ก่อน ดังนั้นไวรัสต้อง 'พก' polymerase ติดมาในอนุภาคเอง จีโนมเปล่าๆ จึงไม่ติดเชื้อ[cite: 4]"
+    },
+    {
+        question: "2. A researcher compares two respiratory viruses. Virus X can be translated immediately upon entry, and its isolated genome alone is infectious. Virus Y is not infectious as naked genome and its genome serves as a template first. Which pairing correctly classifies these two viruses by Baltimore group?[cite: 4]",
+        options: [
+            "A. Virus X is negative-sense RNA, Virus Y is positive-sense RNA",
+            "B. Virus X is double-stranded DNA, Virus Y is single-stranded DNA",
+            "C. Virus X is positive-sense RNA, Virus Y is negative-sense RNA",
+            "D. Virus X is double-stranded RNA, Virus Y is positive-sense RNA",
+            "E. Virus X is single-stranded DNA, Virus Y is double-stranded DNA"
+        ],
+        correctAnswer: 2, // C
+        explanation: "เฉลย: ตอบ C\nคำอธิบาย: Virus X แปลได้ทันทีและจีโนมเปล่าติดเชื้อได้ = positive-sense ssRNA (จีโนมทำหน้าที่เป็น mRNA เลย) ส่วน Virus Y ต้องใช้จีโนมเป็น template ก่อน = negative-sense ssRNA (ต้องสร้างสาย + ก่อนด้วย RdRp)[cite: 4]"
+    },
+    {
+        question: "3. A 45-year-old man is diagnosed with chronic hepatitis B. Laboratory studies show the virus has a partially double-stranded DNA genome yet uses reverse transcriptase during its life cycle. Which statement about the replication of this virus is most accurate?[cite: 4]",
+        options: [
+            "A. Its RNA genome is copied into DNA by an enzyme called integrase",
+            "B. Its DNA is transcribed into an RNA intermediate reverse-copied to DNA",
+            "C. Its genome is directly translated without any RNA intermediate",
+            "D. Its replication occurs entirely by semiconservative DNA copying",
+            "E. Its capsid enzyme transcribes viral DNA within the cytoplasm only"
+        ],
+        correctAnswer: 1, // B
+        explanation: "เฉลย: ตอบ B\nคำอธิบาย: Hepadnavirus (HBV): DNA ถูก transcribe เป็น RNA intermediate (pgRNA) แล้ว reverse transcriptase คัดลอกกลับเป็น DNA[cite: 4]"
+    },
+    {
+        question: "4. During an influenza pandemic, a novel strain arises after avian and human viruses co-infect a single pig cell, producing progeny carrying gene segments from both parental viruses. Which property of the viral genome is the essential prerequisite for this mechanism?[cite: 4]",
+        options: [
+            "A. The genome exists as multiple separate segments",
+            "B. The genome is a continuous single-stranded molecule",
+            "C. The genome undergoes reverse transcription each cycle",
+            "D. The genome integrates permanently into host chromosomes",
+            "E. The genome is protected by a rigid complex-symmetry capsid"
+        ],
+        correctAnswer: 0, // A
+        explanation: "เฉลย: ตอบ A\nคำอธิบาย: การที่ยีนจากไวรัส 2 ตัวมารวมกันได้ (reassortment → antigenic shift) เกิดได้เพราะจีโนมของ influenza เป็น 'ท่อนแยกหลายท่อน' (segmented) ท่อนจึงสลับข้ามสายพันธุ์ได้[cite: 4]"
+    },
+    {
+        question: "5. A newborn presents with jaundice, hepatosplenomegaly, and periventricular calcifications. Histology of infected cells shows large basophilic intranuclear inclusions resembling an owl's eye. The mother had no symptoms during pregnancy. Which route of transmission most likely delivered this pathogen to the infant?[cite: 4]",
+        options: [
+            "A. Fecal-oral ingestion of contaminated water after birth",
+            "B. Direct inoculation across the placenta before birth",
+            "C. Respiratory droplet inhalation in the nursery ward",
+            "D. An arthropod bite transmitting the agent to the infant",
+            "E. Sexual contact serving as the source of the infection"
+        ],
+        correctAnswer: 1, // B
+        explanation: "เฉลย: ตอบ B\nคำอธิบาย: Owl's eye inclusion = Cytomegalovirus (CMV) เป็นสาเหตุ congenital infection ที่พบบ่อย แพร่แบบ vertical ผ่านรก (transplacental) ก่อนคลอด[cite: 4]"
+    },
+    {
+        question: "6. A virologist studies a candidate drug that selectively inhibits RNA-dependent RNA polymerase. The compound shows low toxicity to human cells in culture. Which statement best explains the low host toxicity, and which viral group would this drug fail to inhibit?[cite: 4]",
+        options: [
+            "A. Humans lack this enzyme, so it spares double-stranded DNA viruses",
+            "B. Humans have abundant enzyme, so it spares positive-sense viruses",
+            "C. This enzyme mirrors a human enzyme, so all viruses are inhibited",
+            "D. This enzyme performs reverse transcription, so it spares retroviruses",
+            "E. Humans lack this enzyme, so it fails against positive-sense viruses"
+        ],
+        correctAnswer: 0, // A
+        explanation: "เฉลย: ตอบ A\nคำอธิบาย: คนไม่มี RdRp ยาที่ยับยั้ง RdRp จึงจำเพาะต่อไวรัสและพิษต่อเซลล์คนต่ำ (selective toxicity) และยาจะ 'ไม่ออกฤทธิ์' ต่อไวรัสที่ไม่ใช้ RdRp เช่น dsDNA virus[cite: 4]"
+    },
+    {
+        question: "7. A 20-year-old woman has a painful vesicular rash on her lip that recurs several times per year, especially during stress. Plotting virus production over time would show recurring peaks separated by periods of no detectable virus. Which pattern of infection does this represent, and which virus shares the same pattern?[cite: 4]",
+        options: [
+            "A. Slow infection that shares its pattern with the AIDS virus",
+            "B. Latent-reactivating infection sharing its pattern with chickenpox virus",
+            "C. Acute infection that shares its pattern with the rotavirus",
+            "D. Chronic infection that shares its pattern with hepatitis C virus",
+            "E. Persistent infection sharing its pattern with the measles virus"
+        ],
+        correctAnswer: 1, // B
+        explanation: "เฉลย: ตอบ B\nคำอธิบาย: รอยโรคเริมที่ปากกลับเป็นซ้ำเวลาเครียด = HSV รูปแบบ latent-reactivating (กราฟ peak ซ้ำเป็นระลอก คั่นด้วยช่วงตรวจไม่พบไวรัส) ไวรัสที่อยู่กลุ่มเดียวกันคือ VZV (chickenpox/shingles)[cite: 4]"
+    },
+    {
+        question: "8. An experiment tracks a bacteriophage after it injects DNA into a bacterium. Instead of immediately producing new phages, the phage DNA becomes inserted into the bacterial chromosome and is copied along with it through many rounds of binary fission. Which term best describes this phase of the phage life cycle?[cite: 4]",
+        options: [
+            "A. The lytic cycle driven by an aggressively virulent phage",
+            "B. The lysogenic cycle established by an integrated temperate phage",
+            "C. The eclipse phase during which no genome has yet entered",
+            "D. The maturation phase producing fully infectious particles",
+            "E. The budding release that spares the host from destruction"
+        ],
+        correctAnswer: 1, // B
+        explanation: "เฉลย: ตอบ B\nคำอธิบาย: phage DNA แทรกเข้า chromosome ของแบคทีเรียแล้วถูกคัดลอกไปพร้อมการแบ่งตัว = lysogenic cycle โดย temperate phage (DNA ที่แทรกเรียก prophage)[cite: 4]"
+    },
+    {
+        question: "9. A patient acquires a fatal progressive neurologic disease. Brain biopsy shows spongiform change with no inflammatory infiltrate, and no nucleic acid is recovered from the infectious material despite extensive testing. The agent resists treatments that normally destroy nucleic acids. Which description best fits the responsible agent?[cite: 4]",
+        options: [
+            "A. A small circular RNA molecule that replicates in plant hosts",
+            "B. A misfolded proteinaceous particle lacking any nucleic acid",
+            "C. A defective virus that requires a helper virus to replicate",
+            "D. An enveloped virus released slowly by continuous budding",
+            "E. A naked virus that persists silently as a nuclear episome"
+        ],
+        correctAnswer: 1, // B
+        explanation: "เฉลย: ตอบ B\nคำอธิบาย: โรคสมองเสื่อมแบบ spongiform ไม่มี inflammation ตรวจไม่พบกรดนิวคลีอิก และทนต่อการทำลาย nucleic acid = Prion (โปรตีนก่อโรคที่ไม่มีกรดนิวคลีอิก) เช่น CJD, BSE[cite: 4]"
+    },
+    {
+        question: "10. A study measures the growth of a virus in a single infection cycle. Early after entry, no infectious particles can be detected inside the cell even though the virus is present. The investigator labels this the period before any infectious virions have yet been assembled. Which term correctly names this specific interval?[cite: 4]",
+        options: [
+            "A. The latent period ending when progeny are released outside",
+            "B. The rise period during which extracellular titers climb",
+            "C. The eclipse period before infectious particles are detectable",
+            "D. The maturation period converting particles to infectious form",
+            "E. The adsorption period when virions first attach to receptors"
+        ],
+        correctAnswer: 2, // C
+        explanation: "เฉลย: ตอบ C\nคำอธิบาย: ช่วงที่ไวรัสเข้าเซลล์แล้วแต่ยังตรวจไม่พบอนุภาคติดเชื้อ = eclipse period ต้องแยกจาก latent period ซึ่งนับตั้งแต่ไวรัสเข้าจน progeny ตัวแรกถูกปล่อยออกนอกเซลล์ Eclipse สั้นกว่าและอยู่ภายใน latent period[cite: 4]"
+    }
+];
+    const chapter3Data = [
+           {
+            question: "1. A 45-year-old man with poorly controlled diabetes presents with progressive facial pain, periorbital swelling, and black necrotic eschar on his hard palate. CT scan reveals erosion into the maxillary sinus. Biopsy shows broad, ribbon-like, pauciseptate hyphae with irregular branching at wide angles. Which of the following organisms is most likely responsible?[cite: 5]",
+            options: [
+                "A. Aspergillus fumigatus",
+                "B. Fusarium solani",
+                "C. Rhizopus oryzae",
+                "D. Scedosporium apiospermum",
+                "E. Cladophialophora bantiana"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Rhizopus oryzae\nคำอธิบาย: ผู้ป่วยเบาหวานที่มี rhinocerebral mucormycosis เป็นลักษณะเฉพาะของเชื้อรากลุ่ม Mucorales โดยเฉพาะ Rhizopus spp. ลักษณะทาง histology คือ hyphae แบบ non-septate (coenocytic/pauciseptate), กว้าง, ribbon-like, แตกกิ่งแบบมุมกว้าง (wide-angle branching) ต่างจาก Aspergillus ที่มี septate hyphae แตกกิ่งแบบ dichotomous 45 องศา Risk factor สำคัญ: DM, immunosuppression, neutropenia[cite: 5]"
         },
         {
-            question: "2. A 40-year-old man undergoes a routine chest X-ray for employment screening, which reveals a well-circumscribed, 2-cm 'coin lesion' in the right lung. He is completely asymptomatic. Surgical excision and pathologic examination reveal a disorganized, haphazard mass composed of mature hyaline cartilage, adipose tissue, and ciliated respiratory epithelium. What is the most appropriate classification for this lesion?",
-            options: ["A. Teratoma", "B. Choristoma", "C. Hamartoma", "D. Adenocarcinoma", "E. Sarcoma"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Hamartoma\nคำอธิบาย: Hamartoma คือก้อนเนื้อที่เกิดจากการเจริญเติบโตผิดสัดส่วนและจัดเรียงตัวสะเปะสะปะของเซลล์ที่เจริญเต็มที่ (Mature cells) ซึ่งเป็นเซลล์ปกติที่พบได้ในอวัยวะนั้นๆ อยู่แล้ว (เช่น กระดูกอ่อนและเยื่อบุทางเดินหายใจในปอด)"
+            question: "2. A 32-year-old HIV-positive man from northern Thailand with a CD4 count of 35 cells/mm3 presents with fever, weight loss, and multiple umbilicated papules resembling molluscum contagiosum on his face and trunk. Touch preparation from a skin lesion reveals intracellular organisms that reproduce by binary fission with a central septum. Which organism is most likely responsible for this clinical presentation?[cite: 5]",
+            options: [
+                "A. Histoplasma capsulatum",
+                "B. Cryptococcus neoformans",
+                "C. Talaromyces marneffei",
+                "D. Sporothrix schenckii",
+                "E. Blastomyces dermatitidis"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Talaromyces marneffei\nคำอธิบาย: ผู้ป่วย HIV ที่ CD4 ต่ำมาก จากภาคเหนือของไทย มีตุ่มคล้าย molluscum contagiosum เป็นลักษณะเฉพาะของ talaromycosis จุดสำคัญ: T. marneffei เป็น dimorphic fungus ตัวเดียวที่สืบพันธุ์แบบ binary fission (fission yeast) มี central septum ไม่ใช่ budding[cite: 5]"
         },
         {
-            question: "3. A 25-year-old man presents with severe lower gastrointestinal bleeding. An exploratory laparotomy reveals a Meckel's diverticulum. Histologic examination of the resected diverticulum reveals histologically normal pancreatic acinar tissue situated within the wall of the ileum. This finding is best described as a:",
-            options: ["A. Teratoma", "B. Choristoma", "C. Hamartoma", "D. Adenoma", "E. Carcinoma in situ"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Choristoma\nคำอธิบาย: Choristoma (หรือ Ectopic/Heterotopic tissue) คือเนื้อเยื่อปกติที่ไปเจริญผิดที่ผิดตำแหน่ง เช่น เนื้อเยื่อตับอ่อนปกติที่ไปเจริญหลงอยู่ในผนังลำไส้"
+            question: "3. A 28-year-old gardener presents with a painless nodule on his right index finger that developed two weeks after a thorn prick. Over the next month, similar nodules appeared along the lymphatic drainage of the arm. Tissue culture at 37 degrees Celsius shows cigar-shaped budding yeast cells. Which of the following best describes the mold-phase morphology of this organism in the environment at 25 degrees Celsius?[cite: 5]",
+            options: [
+                "A. Tuberculate macroconidia on hyphae",
+                "B. Arthroconidia alternating with empty cells",
+                "C. Conidia arranged in a daisy-wheel pattern",
+                "D. Broad-based budding yeast with thick walls",
+                "E. Spherules containing endospores inside them"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Conidia arranged in a daisy-wheel pattern\nคำอธิบาย: Sporothrix schenckii: yeast phase (37°C) = cigar-shaped budding yeast, mold phase (25°C) = conidia เรียงเป็น daisy-wheel/rosette pattern บน conidiophore[cite: 5]"
         },
         {
-            question: "4. A 30-year-old woman presents with pelvic pain. Ultrasound reveals a 10-cm cystic mass in her left ovary. Upon surgical resection, the cyst is found to contain hair, sebaceous material, and fully formed teeth. Microscopic examination shows mature tissues derived from the ectoderm, mesoderm, and endoderm. From which specific cell type does this neoplasm originate?",
-            options: ["A. Somatic epithelial cells", "B. Multipotent mesenchymal stem cells", "C. Totipotent germ cells", "D. Neural crest cells", "E. Hematopoietic stem cells"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Totipotent germ cells\nคำอธิบาย: Teratoma เป็นเนื้องอกที่ประกอบด้วยเนื้อเยื่อจากเจิร์มเลเยอร์ทั้ง 3 ชั้น (Ectoderm, Mesoderm, Endoderm) จึงต้องมีต้นกำเนิดมาจากเซลล์สืบพันธุ์ที่มีศักยภาพสูงสุดในการพัฒนาไปเป็นเซลล์เนื้อเยื่อใดก็ได้ (Totipotent germ cells)"
+            question: "4. A 60-year-old man with AIDS and a CD4 count of 80 cells/mm3 presents with severe headache, fever, and neck stiffness. Lumbar puncture yields cloudy cerebrospinal fluid. India ink preparation reveals round, encapsulated budding yeast cells. Which virulence factor is most directly responsible for inhibiting phagocytosis by this organism?[cite: 5]",
+            options: [
+                "A. Melanin pigment deposited in the cell wall",
+                "B. Polysaccharide capsule of glucuronoxylomannan",
+                "C. Secreted aspartic protease enzyme activity",
+                "D. Phospholipase released during tissue invasion",
+                "E. Beta-glucan polymer within the cell wall"
+            ],
+            correctAnswer: 1, // B
+            explanation: "คำตอบ: B — Polysaccharide capsule of glucuronoxylomannan\nคำอธิบาย: Capsule ของ Cryptococcus neoformans ประกอบด้วย glucuronoxylomannan (GXM) ทำหน้าที่หลักในการ anti-phagocytosis เป็น virulence factor ที่สำคัญที่สุด[cite: 5]"
         },
         {
-            question: "5. A 70-year-old woman presents with a rapidly enlarging neck mass causing tracheal compression. Biopsy reveals a highly aggressive tumor. The pathologist notes that the neoplastic cells form disorganized solid sheets, completely lacking the ability to form normal thyroid follicles. Furthermore, the cells exhibit extreme variation in size and shape, with some forming bizarre, multinucleated tumor giant cells. This complete failure of the neoplastic cells to structurally and functionally resemble the normal tissue of origin is specifically termed:",
-            options: ["A. Desmoplasia", "B. Metaplasia", "C. Dysplasia", "D. Anaplasia", "E. Hyperplasia"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. Anaplasia\nคำอธิบาย: Anaplasia คือการที่เซลล์มะเร็งสูญเสียลักษณะเฉพาะและการทำหน้าที่ของเซลล์ต้นกำเนิดไปอย่างสิ้นเชิง (Lack of differentiation) ถือเป็นลักษณะสำคัญของมะเร็งที่มีความรุนแรงสูง เซลล์จะมีรูปร่างแปลกประหลาด นิวเคลียสผิดปกติ และจัดเรียงตัวสะเปะสะปะ"
+            question: "5. A 22-year-old woman presents with hypopigmented and hyperpigmented macules on her upper trunk that fluoresce yellow-green under Wood lamp examination. KOH preparation of skin scrapings reveals short, fragmented hyphae mixed with round, thick-walled yeast cells. This microscopic pattern is classically described as which of the following appearances?[cite: 5]",
+            options: [
+                "A. Medusa head arrangement of tangled filaments",
+                "B. Spaghetti and meatballs mixed morphology",
+                "C. Rosette pattern of conidia along the hyphae",
+                "D. Broad-based budding with double refractile wall",
+                "E. Septate hyphae with acute-angle dichotomous branching"
+            ],
+            correctAnswer: 1, // B
+            explanation: "คำตอบ: B — Spaghetti and meatballs mixed morphology\nคำอธิบาย: Malassezia furfur ใน KOH prep จะเห็น fragmented hyphae (spaghetti) ร่วมกับ round, thick-walled yeast cells (meatballs) เป็นลักษณะเฉพาะเรียกว่า 'spaghetti and meatballs' พบในผู้ป่วย pityriasis versicolor[cite: 5]"
         },
         {
-            question: "6. A 65-year-old man has a localized, moderately differentiated neoplastic mass in his prostate gland. Which of the following biological behaviors or pathological findings would serve as the most unequivocal, definitive proof that this neoplasm is malignant rather than benign?",
-            options: ["A. Presence of numerous mitotic figures", "B. Rapid clinical growth rate", "C. Extensive central ischemic necrosis", "D. Metastasis to the lumbar spine", "E. Severe cellular pleomorphism"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. Metastasis to the lumbar spine\nคำอธิบาย: ข้อพิสูจน์ที่ชัดเจนและแน่นอนที่สุดว่าก้อนเนื้องอกนั้นเป็น 'มะเร็ง (Malignancy)' คือ 'การแพร่กระจายไปยังอวัยวะอื่น (Metastasis)' เพราะเนื้องอกชนิดธรรมดา (Benign) จะอยู่เฉพาะที่และไม่มีการกระจายตัวข้ามอวัยวะเด็ดขาด"
+            question: "6. A 50-year-old cave explorer from Thailand presents with fever, cough, and bilateral reticulonodular infiltrates on chest X-ray that mimic pulmonary tuberculosis. The organism was isolated from soil enriched with bat excreta in the cave. In tissue sections, the yeast form is found inside macrophages as small intracellular budding yeast. Which organism is the most likely cause of this infection?[cite: 5]",
+            options: [
+                "A. Talaromyces marneffei",
+                "B. Coccidioides immitis",
+                "C. Histoplasma capsulatum",
+                "D. Cryptococcus neoformans",
+                "E. Blastomyces dermatitidis"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Histoplasma capsulatum\nคำอธิบาย: Histoplasma capsulatum พบในดินที่มีมูลค้างคาว/นก ลักษณะเด่น: intracellular budding yeast ภายใน macrophage, mold phase สร้าง tuberculate macroconidia[cite: 5]"
         },
         {
-            question: "7. A 50-year-old patient with suspected lung cancer undergoes a Positron Emission Tomography (PET) scan using Fluorodeoxyglucose (FDG). The tumor mass demonstrates intense FDG uptake. This diagnostic imaging technique exploits which fundamental metabolic shift characteristic of cancer cells?",
-            options: ["A. Increased reliance on lipid beta-oxidation", "B. High rate of oxidative phosphorylation in the presence of oxygen", "C. Aerobic glycolysis generating lactate despite adequate oxygen (Warburg effect)", "D. Complete shutdown of the Krebs cycle", "E. Excessive storage of glycogen within the tumor stroma"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Aerobic glycolysis generating lactate despite adequate oxygen (Warburg effect)\nคำอธิบาย: Warburg effect คือกลไกที่เซลล์มะเร็งเลือกใช้ Glycolysis ในการสร้างพลังงานแม้ว่าจะมีออกซิเจนเพียงพอ (Aerobic glycolysis) ทำให้มันต้องดึงกลูโคสเข้าเซลล์จำนวนมหาศาล เครื่อง PET scan จึงอาศัยหลักการนี้โดยใช้สาร FDG (กลูโคสอาบรังสี) เพื่อตรวจจับตำแหน่งของมะเร็ง"
+            question: "7. A 40-year-old immunocompromised patient develops a urinary tract infection. Urine culture on CHROMagar Candida medium grows green-colored colonies. The isolate produces germ tubes when incubated in serum at 37 degrees Celsius for 2 hours and forms chlamydospores on cornmeal agar. Which species is this?[cite: 5]",
+            options: [
+                "A. Candida tropicalis",
+                "B. Candida glabrata",
+                "C. Candida albicans",
+                "D. Candida parapsilosis",
+                "E. Candida krusei"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Candida albicans\nคำอธิบาย: C. albicans มีคุณสมบัติเฉพาะ 2 อย่างที่ใช้ในการ identify: 1) สร้าง germ tube ใน serum ที่ 37°C ภายใน 2 ชม. 2) สร้าง chlamydospores บน cornmeal agar และบน CHROMagar ขึ้นเป็นสีเขียว (green colonies)[cite: 5]"
         },
         {
-            question: "8. A researcher is studying a highly aggressive glioblastoma cell line in vitro. Unlike normal human somatic cells, which undergo replicative senescence after 50-70 divisions, these cancer cells continue to divide indefinitely without chromosomal shortening. What molecular mechanism most directly allows for this limitless replicative potential?",
-            options: ["A. Inactivation of the p53 tumor suppressor gene", "B. Upregulation of telomerase reverse transcriptase (TERT)", "C. Amplification of the MYC oncogene", "D. Overexpression of anti-apoptotic BCL-2", "E. Downregulation of E-cadherin"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Upregulation of telomerase reverse transcriptase (TERT)\nคำอธิบาย: เซลล์มะเร็งสามารถแบ่งตัวได้เรื่อยๆ อย่างไม่มีขีดจำกัด (Limitless replicative potential) โดยการสร้างเอนไซม์ Telomerase (TERT) ขึ้นมาเติมความยาวของส่วนปลายโครโมโซม (Telomere) ทำให้เซลล์ไม่แก่และไม่เข้าสู่ภาวะชราภาพ"
+            question: "8. A medical student is studying fungal morphology. She learns that one group of fungi can exist as yeast at body temperature and as mold in the environment. This phenomenon is termed thermal dimorphism. Which of the following organisms does NOT exhibit thermal dimorphism?[cite: 5]",
+            options: [
+                "A. Talaromyces marneffei",
+                "B. Histoplasma capsulatum",
+                "C. Aspergillus fumigatus",
+                "D. Sporothrix schenckii",
+                "E. Coccidioides immitis"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Aspergillus fumigatus\nคำอธิบาย: Aspergillus เป็น mold เสมอ ทั้งในร่างกายและสิ่งแวดล้อม ไม่ใช่ dimorphic fungus[cite: 5]"
         },
         {
-            question: "9. A rapidly enlarging hepatocellular carcinoma outgrows its local blood supply, leading to central hypoxic necrosis. However, the neoplastic cells at the periphery of the necrotic zone survive by secreting a specific factor that promotes the sprouting of new host capillaries. The expression of this factor is most directly triggered by the stabilization of which protein?",
-            options: ["A. Hypoxia-Inducible Factor 1-alpha", "B. Vascular Endothelial Growth Factor", "C. Transforming Growth Factor-beta", "D. Epidermal Growth Factor Receptor", "E. Platelet-Derived Growth Factor"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. Hypoxia-Inducible Factor 1-alpha\nคำอธิบาย: เมื่อเซลล์มะเร็งอยู่ในภาวะขาดออกซิเจน (Hypoxia) โปรตีน HIF-1alpha จะมีความเสถียรและไม่ถูกทำลาย มันจะเดินทางเข้าสู่นิวเคลียสไปกระตุ้นการสร้างสาร VEGF เพื่อดึงหลอดเลือดใหม่มาเลี้ยงก้อนมะเร็ง"
+            question: "9. A dermatologist performs a KOH preparation on nail clippings from a patient with thickened, discolored toenails. After adding 10-40% KOH, the preparation is placed at room temperature for 15 to 20 minutes before microscopic examination. What is the primary purpose of the waiting period?[cite: 5]",
+            options: [
+                "A. To allow fungal spores to germinate and become visible",
+                "B. To fix the specimen and prevent artifact formation",
+                "C. To dissolve keratin and cellular debris for clarity",
+                "D. To stain the fungal cell walls with potassium hydroxide",
+                "E. To kill contaminating bacteria in the clinical sample"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — To dissolve keratin and cellular debris for clarity\nคำอธิบาย: KOH preparation ใช้เวลา 15-20 นาทีที่อุณหภูมิห้อง เพื่อให้ KOH ละลาย keratin และ cellular debris ทำให้ suspension ใสขึ้น ตรวจหาโครงสร้างเชื้อราได้ง่ายขึ้น[cite: 5]"
         },
         {
-            question: "10. A 35-year-old woman is diagnosed with early-onset breast cancer. Her family history is significant: her mother had a soft-tissue sarcoma at age 40, and her brother developed leukemia at age 15. A genetic panel reveals a germline mutation characteristic of Li-Fraumeni syndrome. This syndrome is caused by an inherited defect in which critical tumor suppressor gene?",
-            options: ["A. RB1", "B. BRCA1", "C. APC", "D. TP53", "E. MLH1"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. TP53\nคำอธิบาย: Li-Fraumeni syndrome เป็นโรคทางพันธุกรรมที่เกิดจากการกลายพันธุ์ระดับเซลล์สืบพันธุ์ (Germline mutation) ของยีนต้านมะเร็ง TP53 (p53) ผู้ป่วยจะสูญเสียเบรกของวงจรเซลล์ ทำให้มีความเสี่ยงสูงมากที่จะเป็นมะเร็งหลายชนิดตั้งแต่อายุน้อย"
+            question: "10. A 55-year-old woman on immunosuppressive therapy after a renal transplant presents with hemoptysis and a chest X-ray showing an intracavitary mass with an air crescent sign. Sputum culture grows a mold with septate hyphae that branch dichotomously at 45-degree angles. LPCB staining shows conidiophores ending in a vesicle bearing phialides and chains of conidia. Which structure is the specialized stalk that elevates the vesicle above the hyphae?[cite: 5]",
+            options: [
+                "A. Metulae",
+                "B. Phialides",
+                "C. Conidiophore",
+                "D. Sporangiophore",
+                "E. Rhizoid"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Conidiophore\nคำอธิบาย: Conidiophore = ก้านสร้างสปอร์ ทำหน้าที่ชูส่วนสร้างสปอร์ให้ยื่นออกจาก hyphae ลำดับโครงสร้างจากล่างขึ้นบน: hyphae → conidiophore → vesicle → metulae → phialides → conidia[cite: 5]"
         },
         {
-            question: "11. A 50-year-old man, a lifelong non-smoker, is diagnosed with squamous cell carcinoma of the tonsil. Molecular testing confirms the tumor is driven by the integration of high-risk Human Papillomavirus (HPV) type 16. To achieve malignant transformation, the virus must bypass critical host cell cycle checkpoints. Which of the following accurately describes the primary molecular mechanism utilized by this specific virus?",
-            options: ["A. Viral protein E6 promotes the ubiquitin-mediated degradation of p53, while E7 binds and neutralizes the Retinoblastoma (RB) protein.", "B. Viral protein E7 directly phosphorylates p53, while E6 activates the E2F transcription factor.", "C. The virus inserts a promoter directly upstream of the MYC oncogene, driving limitless replication.", "D. Viral proteins bind to and irreversibly inhibit the host's DNA Mismatch Repair (MMR) pathway.", "E. Viral protein E6 overexpresses BCL-2, while E7 directly inhibits cytochrome c release from mitochondria."],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. Viral protein E6 promotes the ubiquitin-mediated degradation of p53, while E7 binds and neutralizes the Retinoblastoma (RB) protein.\nคำอธิบาย: กลไกการเกิดมะเร็งของเชื้อ HPV สายพันธุ์เสี่ยงสูง (High-risk HPV) คือการสร้างโปรตีนไวรัส E6 ไปย่อยสลายยีน p53 และโปรตีน E7 ไปจับยับยั้งยีน Rb ทำให้เซลล์สูญเสียระบบควบคุมวัฏจักรเซลล์โดยสมบูรณ์"
+            question: "11. A child presents with a circular, erythematous, scaly patch on the scalp with broken-off hairs. Wood lamp examination reveals bright green fluorescence of the affected hairs. KOH preparation shows long septate hyphae and arthroconidia around the hair shaft. The dermatophyte most commonly associated with positive Wood lamp fluorescence in tinea capitis is transmitted from which reservoir?[cite: 5]",
+            options: [
+                "A. Contaminated soil in tropical regions",
+                "B. Infected cats and dogs in households",
+                "C. Person-to-person contact in dormitories",
+                "D. Swimming pool surfaces in public facilities",
+                "E. Contaminated fomites in barber shops"
+            ],
+            correctAnswer: 1, // B
+            explanation: "คำตอบ: B — Infected cats and dogs in households\nคำอธิบาย: Microsporum canis เป็น dermatophyte ที่พบบ่อยที่สุดที่ทำให้เกิด tinea capitis ที่ fluoresce สีเขียว เชื้อนี้เป็น zoophilic dermatophyte ติดต่อจากสัตว์เลี้ยง (แมว, สุนัข)[cite: 5]"
         },
         {
-            question: "12. A 2-year-old boy presents with leukocoria (a white pupillary reflex) in both eyes. Ophthalmoscopic exam reveals bilateral retinal masses. Genetic testing confirms an inherited germline mutation. The normal, unmutated version of this gene functions primarily to:",
-            options: ["A. Induce apoptosis in response to DNA damage", "B. Prevent the cell cycle transition from G1 to S phase", "C. Repair DNA double-strand breaks", "D. Prevent shortening of chromosomal ends", "E. Mediate cellular adhesion to the basement membrane"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Prevent the cell cycle transition from G1 to S phase\nคำอธิบาย: ผู้ป่วยเป็นโรคมะเร็งจอตา (Retinoblastoma) ซึ่งเกิดจากความบกพร่องของยีน RB หน้าที่ปกติของยีน RB คือทำหน้าที่เป็น 'เบรก' ของวัฏจักรเซลล์ โดยป้องกันไม่ให้เซลล์เปลี่ยนระยะจาก G1 ไปสู่ S phase จนกว่าจะได้รับการกระตุ้นที่เหมาะสม"
+            question: "12. A 38-year-old farmer presents with verrucous, cauliflower-like lesions on his lower extremity that have slowly enlarged over 2 years. Biopsy of the lesion reveals granulomatous inflammation with round, dark brown, thick-walled cells showing cross-septation inside multinucleated giant cells. These cells are called muriform cells. Which organism is most likely the cause of this subcutaneous mycosis?[cite: 5]",
+            options: [
+                "A. Sporothrix schenckii",
+                "B. Cladophialophora bantiana",
+                "C. Fonsecaea pedrosoi",
+                "D. Exophiala jeanselmei",
+                "E. Basidiobolus ranarum"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Fonsecaea pedrosoi\nคำอธิบาย: Chromoblastomycosis เกิดจาก dematiaceous fungi โดย F. pedrosoi เป็นสาเหตุที่พบบ่อยที่สุด ลักษณะเด่น: muriform cells (sclerotic bodies/copper pennies) ภายใน multinucleated giant cells[cite: 5]"
         },
         {
-            question: "13. A 65-year-old male with a 40 pack-year smoking history presents with progressive lethargy, confusion, and severe constipation. Imaging reveals a centrally located lung mass. Laboratory tests show a dangerously elevated serum calcium level (14.5 mg/dL; normal 8.5-10.5). A bone scan shows absolutely no evidence of bone metastasis. Which paraneoplastic mechanism is the most likely cause of his hypercalcemia?",
-            options: ["A. Direct destruction of the parathyroid glands by the tumor", "B. Ectopic secretion of Parathyroid Hormone", "C. Ectopic secretion of Parathyroid Hormone-related Protein", "D. Massive release of calcium from necrotic tumor cells", "E. Tumor secretion of Osteoclast Activating Factor into the bone marrow"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Ectopic secretion of Parathyroid Hormone-related Protein\nคำอธิบาย: ภาวะแคลเซียมในเลือดสูงในผู้ป่วยมะเร็งปอด (โดยเฉพาะ Squamous cell carcinoma) ที่ไม่มีการกระจายไปกระดูก มักเกิดจากการที่เซลล์มะเร็งสร้างสาร PTHrP (PTH-related protein) ซึ่งมีฤทธิ์คล้ายฮอร์โมนพาราไทรอยด์ดึงแคลเซียมออกจากกระดูกเข้าสู่กระแสเลือด"
+            question: "13. An HIV-positive patient presents with white, adherent plaques on the buccal mucosa that bleed when scraped. In the pathogenesis of Candida tissue invasion, the organism first adheres to epithelial cells, then undergoes morphological transition from yeast to hyphae, and ultimately penetrates tissue. Which adhesin molecule plays a critical role in the initial attachment step of this sequence?[cite: 5]",
+            options: [
+                "A. Glucuronoxylomannan capsular antigen",
+                "B. Hwp1 surface adhesion protein",
+                "C. Melanin deposited in the cell wall",
+                "D. Keratinase enzyme secreted by hyphae",
+                "E. Galactomannan released from cell wall"
+            ],
+            correctAnswer: 1, // B
+            explanation: "คำตอบ: B — Hwp1 surface adhesion protein\nคำอธิบาย: ขั้นตอนแรกของการก่อโรคของ Candida คือ adhesion and colonization โดยใช้ adhesin proteins สำคัญ ได้แก่ Hwp1 (Hyphal wall protein 1) และ Als3 ในการยึดเกาะกับ epithelial cells[cite: 5]"
         },
         {
-            question: "14. A 55-year-old man presents with recent-onset hypertension, central obesity, purple abdominal striae, and severe hypokalemia. Chest CT reveals a large hilar mass, and biopsy confirms Small Cell Lung Carcinoma. His endocrine abnormalities are due to a paraneoplastic syndrome. Which hormone is the tumor most likely secreting ectopically?",
-            options: ["A. Adrenocorticotropic hormone", "B. Antidiuretic hormone", "C. Insulin", "D. Erythropoietin", "E. Calcitonin"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. Adrenocorticotropic hormone\nคำอธิบาย: กลุ่มอาการ Cushing's syndrome (อ้วนกลางลำตัว, รอยแตกลายสีม่วง, ความดันสูง) ในผู้ป่วยมะเร็งปอดชนิดเซลล์เล็ก (Small Cell Lung Carcinoma) มักเกิดจากการที่เซลล์มะเร็งหลั่งฮอร์โมน ACTH ผิดที่ (Ectopic ACTH) ไปกระตุ้นต่อมหมวกไตให้สร้างคอร์ติซอลมากเกินไป"
+            question: "14. A 65-year-old diabetic man from the southwestern United States presents with chronic pneumonia unresponsive to antibiotics. Sputum culture at 25 degrees Celsius reveals arthroconidia separated by empty disjunctor cells. In tissue biopsy, large spherules filled with endospores are observed. Which organism is responsible for this presentation?[cite: 5]",
+            options: [
+                "A. Histoplasma capsulatum",
+                "B. Blastomyces dermatitidis",
+                "C. Coccidioides immitis",
+                "D. Talaromyces marneffei",
+                "E. Sporothrix schenckii"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Coccidioides immitis\nคำอธิบาย: C. immitis พบใน southwestern US/Mexico Mold phase (25°C) สร้าง arthroconidia ที่มี empty disjunctor cells คั่น Tissue phase: spherules ขนาดใหญ่ที่มี endospores ข้างใน[cite: 5]"
         },
         {
-            question: "15. A 70-year-old man with advanced, metastatic pancreatic cancer has lost 15 kg over the past two months. He experiences profound weakness, anorexia, and visible skeletal muscle wasting. His family states he still eats small, calorie-dense meals daily. This systemic state of 'cancer cachexia' is primarily driven by the release of which host-macrophage or tumor-derived molecule?",
-            options: ["A. Insulin-like Growth Factor (IGF-1)", "B. Cortisol", "C. Tumor Necrosis Factor-alpha", "D. Thyroid hormone (T4)", "E. Glucagon"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Tumor Necrosis Factor-alpha\nคำอธิบาย: Cancer cachexia คือภาวะผอมหนังหุ้มกระดูกและกล้ามเนื้อสลายตัวในผู้ป่วยมะเร็งระยะสุดท้าย เกิดจากสารอักเสบโดยเฉพาะ TNF-alpha (หรือมีอีกชื่อว่า Cachectin) ที่หลั่งจากทั้งมะเร็งและเม็ดเลือดขาว ทำให้ร่างกายเผาผลาญผิดปกติแม้จะยังรับประทานอาหารได้"
+            question: "15. A microbiologist observes a mold culture using LPCB stain. At 25 degrees Celsius, the organism grows with brush-like conidiophores bearing metulae, phialides, and chains of conidia. At 37 degrees Celsius on BHI agar, the same organism grows as yeast cells dividing by binary fission. The colony produces a distinctive red, diffusible pigment on SDA. Which organism demonstrates this combination of features?[cite: 5]",
+            options: [
+                "A. Histoplasma capsulatum",
+                "B. Blastomyces dermatitidis",
+                "C. Talaromyces marneffei",
+                "D. Sporothrix schenckii",
+                "E. Coccidioides immitis"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Talaromyces marneffei\nคำอธิบาย: T. marneffei เป็น dimorphic fungus ตัวเดียวที่สร้าง red diffusible pigment บน SDA ที่ 25°C และ Yeast phase (37°C) เป็น fission yeast ที่แบ่งตัวด้วย central septum[cite: 5]"
         },
         {
-            question: "16. A pathologist is evaluating a biopsy of a large, highly anaplastic retroperitoneal mass. Morphologically, it is difficult to determine if the tumor is a carcinoma, sarcoma, or lymphoma. Immunohistochemistry is ordered. The tumor cells stain strongly positive for Vimentin but are entirely negative for Cytokeratin and CD45. This immunophenotype strongly suggests the tumor is a:",
-            options: ["A. Carcinoma", "B. Sarcoma", "C. Lymphoma", "D. Melanoma", "E. Glioblastoma"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Sarcoma\nคำอธิบาย: การย้อมสี Immunohistochemistry ใช้เพื่อยืนยันต้นกำเนิดเซลล์: Vimentin เป็นมาร์กเกอร์ของเซลล์กลุ่มเนื้อเยื่อเกี่ยวพันหรือ Mesenchymal (จึงบ่งบอกว่าเป็น Sarcoma) ส่วน Cytokeratin เป็นของ Epithelial (Carcinoma) และ CD45 เป็นของเม็ดเลือดขาว (Lymphoma)"
+            question: "16. A patient with AIDS develops cryptococcal meningitis. The laboratory performs a latex agglutination test on cerebrospinal fluid to confirm the diagnosis. This test specifically detects which molecular component of the causative organism?[cite: 5]",
+            options: [
+                "A. Beta-glucan polysaccharide from fungal cell wall",
+                "B. Galactomannan antigen released from cell surface",
+                "C. Glucuronoxylomannan capsular polysaccharide antigen",
+                "D. Mannoprotein actively released during active infection",
+                "E. Chitin fragments shed during active fungal growth"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Glucuronoxylomannan capsular polysaccharide antigen\nคำอธิบาย: CALAT (Cryptococcal Antigen Latex Agglutination Test) ตรวจหา GXM (glucuronoxylomannan) ซึ่งเป็น capsular polysaccharide antigen ของ Cryptococcus[cite: 5]"
         },
         {
-            question: "17. A multidisciplinary tumor board is reviewing the case of a 60-year-old man who recently underwent surgical resection for colon cancer. The pathology report details a high histologic grade (poorly differentiated cells) and a TNM stage of T3 N1 M0. When counseling the patient regarding his long-term prognosis and survival, which factor holds the greatest clinical significance?",
-            options: ["A. The high histologic grade", "B. The degree of cellular pleomorphism", "C. The TNM anatomic stage", "D. The mitotic index of the tumor cells", "E. The specific mutations identified in the tumor"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. The TNM anatomic stage\nคำอธิบาย: ในการประเมินการพยากรณ์โรค (Prognosis) ของโรคมะเร็งส่วนใหญ่ การแบ่งระยะการแพร่กระจายและการลุกลามของมะเร็ง (TNM Stage) มีความสำคัญทางคลินิกและใช้ทำนายอัตรารอดชีวิตได้แม่นยำกว่าระดับความผิดปกติของเซลล์ (Histologic grade)"
+            question: "17. A 48-year-old man with acute myeloid leukemia undergoing chemotherapy develops sinusitis with black eschar on the nasal mucosa. Tissue biopsy shows angioinvasive, broad, ribbon-like hyphae that lack septa and branch at irregular wide angles. Which classification best describes these hyphae?[cite: 5]",
+            options: [
+                "A. Narrow septate hyphae with V-shaped branching",
+                "B. Pseudohyphae with constrictions at each septum",
+                "C. Coenocytic hyphae with wide-angle irregular branching",
+                "D. Dematiaceous septate hyphae with melanin pigmentation",
+                "E. Hyaline septate hyphae with parallel smooth cell walls"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Coenocytic hyphae with wide-angle irregular branching\nคำอธิบาย: เชื้อ Mucorales (Rhizopus, Mucor) มี hyphae แบบ coenocytic (non-septate/pauciseptate), กว้าง, ribbon-like, แตกกิ่งมุมกว้าง (wide-angle) อย่างไม่สม่ำเสมอ[cite: 5]"
         },
         {
-            question: "18. A general surgeon is removing a 2-cm suspicious mass from a patient's breast. During the operation, she needs to know immediately if the surgical margins are completely free of tumor cells before closing the incision. Which pathological technique is required in this scenario?",
-            options: ["A. Formalin-fixed, paraffin-embedded (FFPE) permanent section", "B. Flow cytometry", "C. Fine needle aspiration (FNA) cytology", "D. Frozen section analysis", "E. Electron microscopy"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. Frozen section analysis\nคำอธิบาย: Frozen section (การตัดชิ้นเนื้อแช่แข็ง) เป็นเทคนิคทางพยาธิวิทยาที่ใช้ตรวจดูชิ้นเนื้ออย่างเร่งด่วนในขณะที่ศัลยแพทย์กำลังผ่าตัด เพื่อประเมินทันทีว่าตัดก้อนมะเร็งออกหมดหรือยัง (ขอบเขตแผลปลอดเซลล์มะเร็งหรือไม่) โดยใช้เวลาตรวจเพียง 15-20 นาที"
+            question: "18. A neonatal ICU patient develops candidemia with blood cultures growing Candida albicans. The clinician considers the pathogenesis of invasive candidiasis. Which morphological transition is most critical for this organism to penetrate host tissue and cause invasive disease?[cite: 5]",
+            options: [
+                "A. Transition from mold form to yeast form at body temperature",
+                "B. Formation of thick-walled chlamydospores within tissue",
+                "C. Transition from yeast form to hyphal form within tissue",
+                "D. Production of arthroconidia by fragmentation of hyphae",
+                "E. Development of a polysaccharide capsule around the yeast"
+            ],
+            correctAnswer: 2, // C
+            explanation: "คำตอบ: C — Transition from yeast form to hyphal form within tissue\nคำอธิบาย: Morphological transition จาก yeast เป็น hyphae เป็นขั้นตอนที่สำคัญที่สุดในการ tissue invasion ของ C. albicans โดย Hyphae สามารถ penetrate เข้าเนื้อเยื่อได้ดีกว่า yeast form[cite: 5]"
         },
         {
-            question: "19. A 35-year-old woman undergoes a cervical biopsy following an abnormal Pap smear. The histopathology shows severely dysplastic squamous cells exhibiting hyperchromasia, pleomorphism, and numerous mitoses occupying the full thickness of the epithelium. However, the underlying basement membrane remains completely intact with no cellular breakthrough. What is the most accurate diagnosis?",
-            options: ["A. Benign squamous papilloma", "B. Mild dysplasia (CIN I)", "C. Carcinoma in situ (CIN III)", "D. Microinvasive squamous cell carcinoma", "E. Metastatic carcinoma"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Carcinoma in situ (CIN III)\nคำอธิบาย: Carcinoma in situ (มะเร็งระยะ 0) คือรอยโรคที่มีเซลล์ผิดปกติระดับสูงสุดกระจายเต็มความหนาของชั้นเยื่อบุผิว (Full thickness) แต่เซลล์เหล่านั้นยังไม่ได้ทะลุผ่าน Basement membrane ลงไป (ยังไม่มีการลุกลามรุกราน)"
+            question: "19. A patient with suspected invasive fungal infection undergoes lung biopsy. The pathologist uses GMS stain in addition to routine H&E staining. Which statement correctly describes the advantage of GMS over H&E for detecting fungal elements in tissue sections?[cite: 5]",
+            options: [
+                "A. GMS stains fungal nuclei while H&E stain does not",
+                "B. GMS highlights fungal cell walls with dark contrast",
+                "C. GMS distinguishes bacterial from fungal infections",
+                "D. GMS allows identification of the exact fungal species",
+                "E. GMS stains only viable fungi and ignores dead ones"
+            ],
+            correctAnswer: 1, // B
+            explanation: "คำตอบ: B — GMS highlights fungal cell walls with dark contrast\nคำอธิบาย: GMS (Grocott-Gomori Methenamine Silver) stain ย้อม cell wall ของเชื้อราให้เป็นสีน้ำตาลดำ-ดำ ตัดกับพื้นหลังสีเขียว ทำให้เห็นโครงสร้างเชื้อราชัดเจนกว่า H&E[cite: 5]"
         },
         {
-            question: "20. An agricultural worker in a developing country presents with right upper quadrant pain and hepatomegaly. Imaging reveals a large liver mass. He has a history of consuming grain heavily contaminated with Aspergillus flavus. The resulting toxin (Aflatoxin B1) promotes hepatocellular carcinoma by causing a specific signature mutation in which gene?",
-            options: ["A. TP53", "B. BRCA1", "C. APC", "D. RB1", "E. VHL"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. TP53\nคำอธิบาย: Aflatoxin B1 (สารพิษจากเชื้อราในธัญพืช) เป็นสารก่อมะเร็งตับที่รุนแรง โดยทำให้เกิดการกลายพันธุ์แบบจำเพาะเจาะจงที่ยีนต้านมะเร็ง TP53 (ทำให้เกิดการเปลี่ยนเบส G เป็น T ในยีน p53)"
-        },
-        {
-            question: "21. A 60-year-old man presents with painless generalized lymphadenopathy. Lymph node biopsy reveals Follicular Lymphoma. Cytogenetic analysis shows a t(14;18) chromosomal translocation. This specific translocation drives oncogenesis by upregulating a protein that directly performs which function?",
-            options: ["A. Promotes rapid transition through the cell cycle", "B. Inhibits the release of cytochrome c from mitochondria, evading apoptosis", "C. Phosphorylates the Retinoblastoma (Rb) protein", "D. Enhances telomere elongation", "E. Promotes the repair of mismatched DNA bases"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Inhibits the release of cytochrome c from mitochondria, evading apoptosis\nคำอธิบาย: การสับเปลี่ยนโครโมโซม t(14;18) ใน Follicular lymphoma ทำให้ยีน BCL-2 ไปอยู่ใต้ Promoter ที่ทำงานหนัก ส่งผลให้มีการสร้างโปรตีน BCL-2 มากเกินไป ซึ่ง BCL-2 เป็นโปรตีนต้านการตาย (Anti-apoptotic) โดยจะไปอุดไม่ให้ Cytochrome c รั่วออกจากไมโทคอนเดรีย มะเร็งจึงรอดจากการตาย"
-        },
-        {
-            question: "22. A 50-year-old woman presents with a rapidly growing, asymmetrical, darkly pigmented skin lesion with irregular borders. A biopsy confirms the diagnosis of 'Melanoma.' Regarding the principles of tumor nomenclature, what is the clinical nature of this specific tumor?",
-            options: ["A. It is benign because it ends in the suffix '-oma'", "B. It is a benign proliferation of basal cells", "C. It is malignant despite ending in the suffix '-oma'", "D. It is a malignant tumor derived from glandular epithelium", "E. It is a malignant tumor derived from mesenchymal tissue"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. It is malignant despite ending in the suffix '-oma'\nคำอธิบาย: แม้ตามกฎทั่วไป เนื้องอกที่ลงท้ายด้วย '-oma' จะเป็นเนื้องอกชนิดธรรมดา (Benign) แต่มีข้อยกเว้นสำคัญหลายตัวที่เป็นมะเร็งร้ายแรง (Malignant) เช่น Melanoma (มะเร็งเซลล์สร้างเม็ดสี), Lymphoma, Seminoma, Hepatoma"
-        },
-        {
-            question: "23. A breast carcinoma cell begins the process of metastasis by detaching from the primary tumor mass. At the molecular level, this initial detachment and loosening of intercellular junctions is primarily facilitated by the downregulation or loss of which specific cell adhesion molecule?",
-            options: ["A. Integrin", "B. Fibronectin", "C. Laminin", "D. E-cadherin", "E. CD44"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. E-cadherin\nคำอธิบาย: ขั้นตอนแรกสุดของการลุกลามและแพร่กระจาย (Invasion and Metastasis) คือเซลล์มะเร็งจะลดการสร้างโปรตีน E-cadherin ซึ่งปกติทำหน้าที่เชื่อมเซลล์เยื่อบุผิวให้ติดกันเหนียวแน่น ทำให้เซลล์มะเร็งหลุดร่อนออกจากกลุ่มก้อนเดิม"
-        },
-        {
-            question: "24. A 65-year-old man with a known history of advanced colorectal carcinoma presents with jaundice and right upper quadrant pain. CT scan reveals multiple large, metastatic nodules scattered throughout the liver. Based on typical patterns of tumor dissemination, by which specific route did these colon cancer cells most likely reach the liver?",
-            options: ["A. Lymphatic spread via the thoracic duct", "B. Direct continuous invasion through the peritoneal cavity", "C. Hematogenous spread via the portal vein", "D. Hematogenous spread via the inferior vena cava", "E. Seeding along the visceral nerve sheaths"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Hematogenous spread via the portal vein\nคำอธิบาย: มะเร็งลำไส้ใหญ่และอวัยวะในทางเดินอาหาร มักแพร่กระจายผ่านทางกระแสเลือด (Hematogenous spread) โดยเลือดจากทางเดินอาหารจะต้องไหลไปกรองที่ตับผ่านทางหลอดเลือดดำพอร์ทัล (Portal vein) ก่อน ตับจึงเป็นจุดที่พบการกระจายของมะเร็งกลุ่มนี้มากที่สุด"
-        },
-        {
-            question: "25. A 40-year-old man is diagnosed with cancer of the ascending colon. He has a strong family history of early-onset colon cancer and endometrial cancer, highly suggestive of Lynch syndrome (Hereditary Non-Polyposis Colorectal Cancer). The fundamental genetic defect in this syndrome involves a failure in which cellular process?",
-            options: ["A. DNA mismatch repair (MMR), leading to microsatellite instability", "B. Nucleotide excision repair of UV-induced pyrimidine dimers", "C. Homologous recombination repair of double-strand DNA breaks", "D. Regulation of the mitotic spindle assembly checkpoint", "E. Deactivation of reactive oxygen species (ROS)"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. DNA mismatch repair (MMR), leading to microsatellite instability\nคำอธิบาย: Lynch syndrome เกิดจากการกลายพันธุ์ของกลุ่มยีน Mismatch repair (MMR) ซึ่งทำหน้าที่ซ่อมแซม DNA ที่จับคู่เบสผิดพลาด เมื่อระบบนี้พัง จะเกิดภาวะ Microsatellite instability และเสี่ยงต่อการเกิดมะเร็งลำไส้ใหญ่และเยื่อบุมดลูก"
-        },
-        {
-            question: "26. A 55-year-old farmer who has worked outdoors his entire life presents with an ulcerated, non-healing nodule on his lower lip. Biopsy confirms squamous cell carcinoma. The ultraviolet (UV) radiation from prolonged sun exposure most likely initiated tumorigenesis by causing which of the following specific DNA alterations?",
-            options: ["A. Direct physical double-strand DNA breaks", "B. Covalent cross-linking of adjacent pyrimidine bases (Pyrimidine dimers)", "C. Insertion of viral oncoproteins into the host genome", "D. Direct alkylation of guanine residues", "E. Massive generation of intracellular lipid peroxides"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Covalent cross-linking of adjacent pyrimidine bases (Pyrimidine dimers)\nคำอธิบาย: รังสีอัลตราไวโอเลต (UV) จากแสงแดด ทำลาย DNA โดยทำให้เกิดการจับตัวกันของเบสไพริมิดีนที่อยู่ติดกัน เกิดเป็น Pyrimidine dimers (เช่น Thymine dimers) ทำให้โครงสร้าง DNA บิดเบี้ยว ขัดขวางการถอดรหัสและเกิดการกลายพันธุ์"
-        },
-        {
-            question: "27. A 62-year-old woman with advanced pancreatic adenocarcinoma presents to the emergency department with a swollen, painful left calf. Ultrasound confirms a deep vein thrombosis. Two weeks later, she develops a new thrombosis in her right arm (migratory thrombophlebitis). This paraneoplastic phenomenon (Trousseau syndrome) is primarily driven by the tumor's release of:",
-            options: ["A. Ectopic erythropoietin", "B. Pro-coagulant mucins and tissue factor", "C. Ectopic adrenocorticotropic hormone", "D. Autoantibodies against platelet glycoproteins", "E. Tumor necrosis factor-alpha"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Pro-coagulant mucins and tissue factor\nคำอธิบาย: Trousseau syndrome เป็นภาวะหลอดเลือดดำอักเสบและมีลิ่มเลือดอุดตันย้ายที่ไปมา มักพบในมะเร็งตับอ่อนหรือกระเพาะอาหาร เกิดจากมะเร็งหลั่งเมือก (Mucins) และ Tissue factor ออกมากระตุ้นระบบการแข็งตัวของเลือดจนเกิดลิ่มเลือดง่ายผิดปกติ"
-        },
-        {
-            question: "28. A 50-year-old man undergoes an upper endoscopy for chronic dyspepsia. Biopsy of the gastric mucosa reveals chronic gastritis with intestinal metaplasia, heavily colonized by Helicobacter pylori. If left untreated, this infection predisposes the patient to gastric adenocarcinoma primarily through which mechanism?",
-            options: ["A. Direct insertion of bacterial DNA into the host epithelial genome", "B. Bacterial production of a direct-acting alkylating agent", "C. Chronic inflammation inducing reactive oxygen species (ROS) and compensatory cell proliferation", "D. Bacterial toxins completely disabling the host's Nucleotide Excision Repair (NER) pathway", "E. Direct degradation of the p53 protein by the bacterial CagA toxin"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Chronic inflammation inducing reactive oxygen species (ROS) and compensatory cell proliferation\nคำอธิบาย: เชื้อ H. pylori ก่อมะเร็งกระเพาะอาหารผ่านกลไกการทำให้เกิด 'การอักเสบเรื้อรัง (Chronic inflammation)' ซึ่งทำให้เกิดสารอนุมูลอิสระ (ROS) ทำลาย DNA และกระตุ้นให้เยื่อบุกระเพาะอาหารแบ่งตัวชดเชยอย่างต่อเนื่อง จนเกิดการสะสมความผิดพลาดใน DNA"
-        },
-        {
-            question: "29. A 60-year-old man with a heavy smoking history presents with proximal muscle weakness that paradoxically improves with repeated muscle use. He is subsequently diagnosed with Small Cell Lung Carcinoma. His weakness is attributed to Eaton-Lambert syndrome. What is the underlying pathogenesis of this neurologic paraneoplastic syndrome?",
-            options: ["A. Direct tumor infiltration of the peripheral motor nerves", "B. Ectopic secretion of a neurotoxin by the malignant cells", "C. Immune cross-reactivity where host antibodies attack normal voltage-gated Ca2+ channels", "D. Tumor-induced severe hypocalcemia impairing muscle contraction", "E. Systemic depletion of acetylcholine stores by the tumor"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Immune cross-reactivity where host antibodies attack normal voltage-gated Ca2+ channels\nคำอธิบาย: Eaton-Lambert syndrome เป็น Paraneoplastic syndrome ที่ร่างกายสร้างแอนติบอดีไปโจมตีมะเร็งปอด แต่แอนติบอดีนั้นดันไปโจมตีข้าม (Cross-react) ใส่ Voltage-gated calcium channels ที่ปลายประสาทสั่งการ ทำให้ปล่อย Acetylcholine ไม่ได้ ผู้ป่วยจึงมีอาการกล้ามเนื้ออ่อนแรง"
-        },
-        {
-            question: "30. A 45-year-old woman with a 2-cm invasive ductal carcinoma of the breast is scheduled for a lumpectomy. The surgeon injects a radiocolloid dye around the tumor to identify and remove only the 'Sentinel Lymph Node'. What is the primary oncological rationale for this specific procedure?",
-            options: ["A. To inject high-dose chemotherapy directly into the lymphatic system", "B. The SLN is the only node capable of filtering out metastatic sarcoma cells", "C. To prevent the development of Trousseau syndrome", "D. If the SLN is negative for tumor cells, downstream regional nodes are highly likely to be negative, sparing the patient from radical dissection", "E. Removing the SLN eliminates the tumor's ability to trigger angiogenesis"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. If the SLN is negative for tumor cells, downstream regional nodes are highly likely to be negative, sparing the patient from radical dissection\nคำอธิบาย: Sentinel Lymph Node (ต่อมน้ำเหลืองเซนติเนล) คือต่อมน้ำเหลืองด่านแรกสุดที่รับน้ำเหลืองจากก้อนมะเร็ง หากผ่าตัดด่านแรกนี้มาตรวจแล้วไม่พบเซลล์มะเร็ง ก็มีโอกาสสูงมากที่ต่อมน้ำเหลืองด่านถัดๆ ไปจะยังไม่มีมะเร็งกระจายไป ช่วยลดการผ่าตัดเลาะต่อมน้ำเหลืองทั้งหมดโดยไม่จำเป็น"
-        },
-        {
-            question: "31. A 25-year-old man presents with rectal bleeding. Colonoscopy reveals hundreds of polyps carpeting his entire colon. Genetic testing confirms Familial Adenomatous Polyposis (FAP). This condition is initiated by a germline loss-of-function mutation in the APC gene. The normal, healthy APC protein acts as a 'gatekeeper' by promoting the degradation of which pro-proliferative molecule?",
-            options: ["A. beta-catenin", "B. p53", "C. Cytochrome c", "D. E2F transcription factor", "E. Vascular Endothelial Growth Factor (VEGF)"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. beta-catenin\nคำอธิบาย: โปรตีน APC ปกติทำหน้าที่เป็น Gatekeeper คอยจับและย่อยสลาย Beta-catenin เมื่อยีน APC พัง Beta-catenin จะสะสมและเข้าสู่นิวเคลียสไปกระตุ้นยีนที่ทำให้เซลล์แบ่งตัวอย่างต่อเนื่อง นำไปสู่การเกิดติ่งเนื้อจำนวนมากในลำไส้ใหญ่"
-        },
-        {
-            question: "32. A 50-year-old woman is newly diagnosed with breast cancer. The pathologist wishes to determine if the tumor has an amplification of the ERBB2 (HER2) gene to see if the patient is a candidate for Trastuzumab (targeted therapy). Which laboratory technique uses fluorescent probes bound to chromosomes to directly visualize this gene amplification?",
-            options: ["A. Flow Cytometry", "B. Liquid Biopsy", "C. Fluorescence In Situ Hybridization (FISH)", "D. Immunohistochemistry (IHC) for Cytokeratin", "E. Polymerase Chain Reaction (PCR)"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Fluorescence In Situ Hybridization (FISH)\nคำอธิบาย: FISH เป็นเทคนิคทางอณูพันธุศาสตร์ที่ใช้โพรบเรืองแสงจับกับชิ้นส่วน DNA บนโครโมโซมในสไลด์ เพื่อตรวจสอบและนับจำนวนยีนที่มีการเพิ่มจำนวน (Gene amplification) เช่น การตรวจยีน HER2 ในมะเร็งเต้านมได้อย่างแม่นยำ"
-        },
-        {
-            question: "33. A 65-year-old patient with advanced melanoma is treated with Pembrolizumab, a monoclonal antibody that targets and blocks the PD-1 receptor on T-cells. By blocking the PD-1/PD-L1 interaction, this immunotherapy achieves its clinical effect by:",
-            options: ["A. Directly causing apoptosis of the melanoma cells", "B. Reversing T-cell exhaustion, allowing the immune system to recognize and attack the tumor", "C. Inhibiting the tumor's ability to sprout new blood vessels (Angiogenesis)", "D. Preventing the melanoma cells from detaching and entering the lymphatic system", "E. Blocking the tumor's ability to utilize aerobic glycolysis (Warburg effect)"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Reversing T-cell exhaustion, allowing the immune system to recognize and attack the tumor\nคำอธิบาย: มะเร็งบางชนิดหลบหลีกภูมิคุ้มกันโดยแสดงโปรตีน PD-L1 ไปจับกับ PD-1 บน T-cell ทำให้ T-cell อ่อนล้าและหยุดทำงาน (Exhaustion) ยากลุ่ม Immune checkpoint inhibitors จะไปบล็อกจุดนี้ ทำให้ T-cell กลับมาตื่นตัวและทำลายมะเร็งได้อีกครั้ง"
-        },
-        {
-            question: "34. A 55-year-old man is undergoing targeted therapy for a known EGFR-mutated lung adenocarcinoma. After 10 months of successful tumor shrinkage, his tumor begins to grow again. Instead of performing a highly invasive lung biopsy to check for new resistance mutations, his oncologist orders a blood test to sequence fragmented tumor DNA circulating in his plasma. This modern diagnostic technique is known as:",
-            options: ["A. Flow cytometry", "B. Fine needle aspiration (FNA)", "C. Liquid biopsy (evaluating ctDNA)", "D. Frozen section", "E. Exfoliative cytology"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Liquid biopsy (evaluating ctDNA)\nคำอธิบาย: Liquid biopsy เป็นเทคนิคสมัยใหม่ที่ใช้การเจาะเลือดเพื่อตรวจหาชิ้นส่วน DNA ของเซลล์มะเร็งที่หลุดรอดเข้าสู่กระแสเลือด (circulating tumor DNA - ctDNA) ช่วยให้สามารถติดตามการกลายพันธุ์ของมะเร็งเพื่อเปลี่ยนยาได้โดยไม่ต้องเจาะเนื้อเยื่อปอดซ้ำ"
-        },
-        {
-            question: "35. A 38-year-old woman is diagnosed with triple-negative breast cancer. She has a strong family history of breast and ovarian cancers. Genetic testing reveals a germline mutation in the BRCA1 gene. This genetic defect severely impairs the cell's ability to repair which type of DNA damage?",
-            options: ["A. Pyrimidine dimers via Nucleotide Excision Repair", "B. Base mismatches via Mismatch Repair (MMR)", "C. Double-strand breaks via Homologous Recombination", "D. Single-strand breaks via Base Excision Repair", "E. Telomere shortening via Telomerase activation"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Double-strand breaks via Homologous Recombination\nคำอธิบาย: ยีน BRCA1 และ BRCA2 มีหน้าที่สำคัญในกระบวนการซ่อมแซม DNA แบบ Homologous Recombination ซึ่งเป็นการซ่อมแซมสาย DNA ที่ขาดสะบั้นทั้งสองเส้น (Double-strand breaks) หากยีนนี้พัง เซลล์จะสะสมความเสียหายของ DNA อย่างรวดเร็วเสี่ยงต่อมะเร็งเต้านม/รังไข่"
-        },
-        {
-            question: "36. A 45-year-old man presents with a slow-growing, painless mass in his right parotid gland. Surgical excision and microscopic examination reveal a well-circumscribed tumor composed of both epithelial glandular nests and a myxoid/chondroid (cartilage-like) stroma. Based on the concept of divergent differentiation from a single neoplastic clone, what is this tumor called?",
-            options: ["A. Teratoma", "B. Choristoma", "C. Pleomorphic adenoma (Mixed tumor)", "D. Fibrosarcoma", "E. Squamous cell carcinoma"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Pleomorphic adenoma (Mixed tumor)\nคำอธิบาย: Pleomorphic adenoma (หรือ Mixed tumor) เป็นเนื้องอกของต่อมน้ำลายที่มีการเจริญแยกสาย (Divergent differentiation) ของเซลล์ต้นกำเนิดเพียงชนิดเดียว ให้กลายเป็นทั้งเซลล์เยื่อบุต่อม (Epithelial) และเนื้อเยื่อเกี่ยวพันคล้ายกระดูกอ่อน (Chondroid/Myxoid stroma)"
-        },
-        {
-            question: "37. A 60-year-old woman developed a secondary Acute Myeloid Leukemia (AML). Her medical history is significant for breast cancer treated 10 years ago with a regimen containing Cyclophosphamide, an alkylating agent. In the context of chemical carcinogenesis, Cyclophosphamide is best classified as a:",
-            options: ["A. Procarcinogen requiring cytochrome P-450 activation", "B. Direct-acting carcinogen that requires no metabolic conversion", "C. Tumor promoter that stimulates cell division without causing DNA damage", "D. Viral oncoprotein analog", "E. Natural biological toxin"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Direct-acting carcinogen that requires no metabolic conversion\nคำอธิบาย: ยาเคมีบำบัดกลุ่ม Alkylating agents ถูกจัดอยู่ในกลุ่ม Direct-acting carcinogens ในแง่ของการก่อมะเร็ง เนื่องจากมันสามารถเข้าทำปฏิกิริยาทำลาย DNA ได้โดยตรง นำไปสู่การเกิดมะเร็งเม็ดเลือดขาวแทรกซ้อนในภายหลัง (Secondary leukemia)"
-        },
-        {
-            question: "38. A 25-year-old woman is diagnosed with papillary thyroid carcinoma. Her medical history notes that she received extensive radiation therapy to her neck at age 8 for a childhood lymphoma. Ionizing radiation (like X-rays or Gamma rays) primarily causes cellular transformation through which dual mechanisms?",
-            options: ["A. Creating pyrimidine dimers and inhibiting telomerase", "B. Direct double-strand DNA breaks and generation of Reactive Oxygen Species (ROS) from ionized water", "C. Inserting viral oncogenes and hypermethylating tumor suppressor genes", "D. Activating the Wnt signaling pathway and inhibiting apoptosis", "E. Triggering a severe autoimmune response against the thyroid gland"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Direct double-strand DNA breaks and generation of Reactive Oxygen Species (ROS) from ionized water\nคำอธิบาย: รังสีแตกตัว (Ionizing radiation) ก่อมะเร็งได้จาก 2 กลไกหลัก คือ 1) พลังงานรังสีวิ่งชนสาย DNA ทำให้เกิดรอยขาด (Double-strand breaks) โดยตรง และ 2) รังสีชนกับโมเลกุลน้ำในเซลล์ทำให้เกิดอนุมูลอิสระ (ROS) ซึ่งจะไปทำลาย DNA อีกทอดหนึ่ง"
-        },
-        {
-            question: "39. A 65-year-old man has his prostate surgically removed due to localized prostate cancer. Following surgery, his oncologist monitors his serum Prostate-Specific Antigen (PSA) levels every 6 months. What is the primary clinical limitation and the most appropriate use of tumor markers like PSA or CEA?",
-            options: ["A. They are highly specific and should be used as the sole diagnostic tool for initial cancer detection.", "B. They lack sufficient sensitivity/specificity for definitive primary diagnosis but are excellent for monitoring response to therapy and detecting early relapse.", "C. They determine the histologic grade of the tumor without needing a biopsy.", "D. They are used to definitively stage the anatomical spread of the disease (TNM).", "E. They directly neutralize the tumor cells and serve as a form of immunotherapy."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. They lack sufficient sensitivity/specificity for definitive primary diagnosis but are excellent for monitoring response to therapy and detecting early relapse.\nคำอธิบาย: Tumor markers (สารบ่งชี้มะเร็ง) ส่วนใหญ่มีความจำเพาะไม่เพียงพอที่จะใช้เป็นเครื่องมือหลักในการวินิจฉัยโรคมะเร็งตั้งแต่ต้น (เพราะอาจสูงขึ้นในภาวะอื่นได้) แต่มีประโยชน์อย่างมากในการติดตามผลการรักษาและตรวจหาการกลับมาเป็นซ้ำ"
-        },
-        {
-            question: "40. A patient with metastatic colon cancer is treated with Bevacizumab, a monoclonal antibody. The mechanism of action of this drug is to bind and neutralize Vascular Endothelial Growth Factor (VEGF). By doing so, this targeted therapy directly attempts to counter which specific Hallmark of Cancer?",
-            options: ["A. Evading growth suppressors", "B. Resisting cell death (Apoptosis)", "C. Sustained angiogenesis", "D. Limitless replicative potential", "E. Deregulating cellular energetics (Warburg effect)"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Sustained angiogenesis\nคำอธิบาย: ยา Bevacizumab ทำหน้าที่จับและยับยั้ง VEGF (Vascular Endothelial Growth Factor) จึงเป็นการขัดขวางคุณสมบัติหลักของมะเร็งในด้าน Sustained angiogenesis หรือการพยายามสร้างหลอดเลือดใหม่เพื่อหาอาหารมาเลี้ยงก้อนมะเร็ง"
-        },
-        {
-            question: "41. A pathologist examines a tissue section from an invasive carcinoma. The report describes the malignant cells as growing in 'disorganized, solid sheets without any defined glandular structures or distinct layers relative to the basement membrane.' Which specific morphologic feature of anaplasia does this description illustrate?",
-            options: ["A. Cellular pleomorphism", "B. Hyperchromasia", "C. Loss of polarity", "D. Atypical mitoses", "E. Desmoplasia"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Loss of polarity\nคำอธิบาย: Loss of polarity (การสูญเสียขั้วของเซลล์) คือลักษณะของเซลล์มะเร็งที่สูญเสียการจัดเรียงตัวที่เป็นระเบียบหรือไม่มีทิศทางที่แน่นอนเมื่อเทียบกับ Basement membrane กลายเป็นกลุ่มก้อนหรือแผ่นทึบที่ดูสะเปะสะปะ"
-        },
-        {
-            question: "42. A 70-year-old man presents with weight loss and abdominal pain. Physical examination reveals thickened, hyperpigmented, velvety patches of skin in his axillae and posterior neck (Acanthosis nigricans). An endoscopy subsequently reveals a gastric adenocarcinoma. The skin changes in this paraneoplastic syndrome are most likely caused by the tumor's ectopic secretion of:",
-            options: ["A. Adrenocorticotropic hormone (ACTH)", "B. Epidermal Growth Factor (EGF) or TGF-alpha", "C. Parathyroid hormone-related protein (PTHrP)", "D. Antidiuretic hormone (ADH)", "E. Insulin"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Epidermal Growth Factor (EGF) or TGF-alpha\nคำอธิบาย: ภาวะ Acanthosis nigricans (รอยดำปื้นหนาคล้ายกำมะหยี่ที่คอและรักแร้) ที่พบร่วมกับมะเร็งกระเพาะอาหาร เป็น Paraneoplastic syndrome ที่เกิดจากมะเร็งสร้างฮอร์โมนกลุ่ม Growth factors (เช่น TGF-alpha หรือ EGF) ไปกระตุ้นเซลล์ผิวหนังให้หนาตัว"
-        },
-        {
-            question: "43. A 40-year-old man presents with a firm, painless neck mass and nasal obstruction. Biopsy confirms Nasopharyngeal Carcinoma. This specific malignancy is strongly associated with the latent infection and oncogenic integration of which virus?",
-            options: ["A. Human Papillomavirus (HPV)", "B. Human T-cell Leukemia Virus type 1 (HTLV-1)", "C. Hepatitis B Virus (HBV)", "D. Epstein-Barr Virus (EBV)", "E. Cytomegalovirus (CMV)"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. Epstein-Barr Virus (EBV)\nคำอธิบาย: เชื้อ Epstein-Barr Virus (EBV) มีความสัมพันธ์อย่างใกล้ชิดกับการเกิดมะเร็งหลังโพรงจมูก (Nasopharyngeal Carcinoma) โดยเฉพาะในกลุ่มประชากรแถบเอเชีย และยังสัมพันธ์กับการเกิดมะเร็งต่อมน้ำเหลือง Burkitt lymphoma"
-        },
-        {
-            question: "44. An oncologist is explaining the TNM staging system to a medical student using a pathology report for a resected colon cancer. The report states the tumor is 'T3'. In the context of hollow visceral organs like the colon, the 'T' category primarily quantifies which specific anatomical feature?",
-            options: ["A. The number of lymph nodes containing metastatic tumor cells", "B. The exact diameter of the tumor in centimeters", "C. The presence of distant metastasis to the liver", "D. The depth of contiguous tumor invasion through the layers of the organ wall", "E. The histologic grade and mitotic index of the tumor"],
-            correctAnswer: 3,
-            explanation: "เฉลย: D. The depth of contiguous tumor invasion through the layers of the organ wall\nคำอธิบาย: ในระบบ TNM Staging ตัวอักษร 'T' (Tumor) สำหรับอวัยวะที่เป็นท่อกลวง (เช่น ลำไส้ หรือกระเพาะอาหาร) จะใช้เพื่อบ่งบอก 'ความลึกของการลุกลาม' (Depth of invasion) ว่ามะเร็งกินทะลุผ่านชั้นต่างๆ ของผนังอวัยวะไปถึงไหน ไม่ได้ใช้วัดจากขนาดเส้นผ่านศูนย์กลางเหมือนในอวัยวะแบบก้อนทึบ (เช่น เต้านม)"
-        },
-        {
-            question: "45. A patient with long-standing, poorly controlled Ulcerative Colitis eventually develops colorectal carcinoma. The chronic inflammatory state is considered 'tumor-promoting.' In the tumor microenvironment, which role do tumor-associated macrophages (TAMs) inadvertently play in driving this malignant progression?",
-            options: ["A. They actively phagocytose and destroy early cancer cells.", "B. They secrete growth factors, VEGF, and reactive oxygen species (ROS) that aid tumor survival and mutation.", "C. They present tumor neoantigens efficiently to Cytotoxic T-cells.", "D. They secrete high levels of p53 to force the tumor cells into apoptosis.", "E. They completely block the process of angiogenesis."],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. They secrete growth factors, VEGF, and reactive oxygen species (ROS) that aid tumor survival and mutation.\nคำอธิบาย: การอักเสบเรื้อรังส่งเสริมการเกิดมะเร็งได้ โดยเม็ดเลือดขาวชนิด Macrophages ที่อยู่ในก้อนมะเร็ง (TAMs) จะถูกมะเร็งหลอกให้หลั่ง Growth factors, สารกระตุ้นหลอดเลือด (VEGF) และสารอนุมูลอิสระ ซึ่งกลับกลายเป็นประโยชน์ต่อการอยู่รอดและการลุกลามของมะเร็งเอง"
-        },
-        {
-            question: "46. A 55-year-old woman presents with severe abdominal distension. A CT scan reveals a massive mucin-producing tumor originating from her appendix that has ruptured, filling the entire peritoneal cavity with a jelly-like substance (Pseudomyxoma peritonei). This specific pattern of tumor dissemination is best classified as:",
-            options: ["A. Hematogenous spread", "B. Lymphatic spread", "C. Seeding of body cavities", "D. Iatrogenic implantation", "E. Skip metastasis"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. Seeding of body cavities\nคำอธิบาย: Pseudomyxoma peritonei (ก้อนเมือกกระจายเต็มช่องท้อง) เป็นตัวอย่างคลาสสิกของการแพร่กระจายแบบ Seeding of body cavities คือเซลล์มะเร็งหลุดร่วงและงอกเกาะตามเยื่อบุผิวภายในโพรงของร่างกาย (เช่น ช่องท้อง, ช่องเยื่อหุ้มปอด)"
-        },
-        {
-            question: "47. A 30-year-old man presents with seizures. An MRI of his brain reveals a large, infiltrating mass in the right cerebral hemisphere. A biopsy diagnoses a 'Glioma.' Based on standard nomenclature rules and historical exceptions, what is the biological behavior of this tumor?",
-            options: ["A. It is benign and strictly localized because it ends in '-oma'.", "B. It is a benign proliferation of connective tissue.", "C. It is unequivocally malignant and highly invasive, despite the '-oma' suffix.", "D. It is a malignant tumor of epithelial origin.", "E. It is a slow-growing hamartoma."],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. It is unequivocally malignant and highly invasive, despite the '-oma' suffix.\nคำอธิบาย: Glioma (เช่น Astrocytoma, Glioblastoma) เป็นมะเร็งสมองที่แม้ชื่อจะลงท้ายด้วย '-oma' แต่มันมีพฤติกรรมรุกรานและทำลายเนื้อเยื่อสมองรอบๆ อย่างรุนแรง (Malignant) ถือเป็นหนึ่งในข้อยกเว้นของการตั้งชื่อเนื้องอก"
-        },
-        {
-            question: "48. A pathologist notes the presence of 'Tumor Giant Cells' in a high-grade sarcoma. To differentiate these malignant cells from benign Langhans giant cells seen in tuberculosis, the pathologist looks for which characteristic feature in the tumor giant cells?",
-            options: ["A. A horseshoe-shaped arrangement of multiple, identical small nuclei", "B. Cytoplasm packed with phagocytosed lipid droplets", "C. A single, massively enlarged, bizarrely shaped, and hyperchromatic nucleus", "D. The presence of abundant intracellular melanin", "E. A distinct lack of any nuclear material (anucleate)"],
-            correctAnswer: 2,
-            explanation: "เฉลย: C. A single, massively enlarged, bizarrely shaped, and hyperchromatic nucleus\nคำอธิบาย: Tumor giant cell เกิดจากการแบ่งนิวเคลียสที่ผิดปกติของเซลล์มะเร็ง ทำให้ได้นิวเคลียสขนาดใหญ่โตมโหฬาร รูปร่างประหลาด (Bizarre) และมีสีเข้มจัด (Hyperchromatic) ต่างจาก Langhans giant cell ในวัณโรคซึ่งเป็นการรวมตัวของ Macrophages และมีนิวเคลียสขนาดปกติเรียงตัวคล้ายเกือกม้า"
-        },
-        {
-            question: "49. A 68-year-old man with advanced prostate cancer develops severe lower back pain. An X-ray reveals densely sclerotic (osteoblastic) metastatic lesions in his lumbar vertebrae. This specific tendency of prostate cancer cells to metastasize selectively to bone is a classic example of:",
-            options: ["A. The Warburg effect", "B. Organ / Tissue Tropism (Seed and Soil hypothesis)", "C. Lymphatic skip metastasis", "D. The Angiogenic switch", "E. Immune evasion via PD-L1"],
-            correctAnswer: 1,
-            explanation: "เฉลย: B. Organ / Tissue Tropism (Seed and Soil hypothesis)\nคำอธิบาย: มะเร็งแต่ละชนิดมีความชอบในการแพร่กระจายไปยังอวัยวะเป้าหมายที่แตกต่างกัน (Organ tropism) ตามทฤษฎี Seed and soil hypothesis ซึ่งเซลล์มะเร็ง (Seed) จะเจริญได้ดีเฉพาะในสภาพแวดล้อมของอวัยวะบางอย่าง (Soil) ที่มีเคมีเหมาะสมเท่านั้น เช่น มะเร็งต่อมลูกหมากชอบกระจายไปที่กระดูก"
-        },
-        {
-            question: "50. A patient's pancreatic carcinoma is sequenced, revealing a point mutation in the KRAS gene. In normal cellular physiology, the RAS protein functions as a downstream signal transducer. The mutation converts KRAS into a potent oncogene by causing it to:",
-            options: ["A. Lose its GTPase activity, trapping the protein in a continuously active, 'ON' state", "B. Completely degrade the cell's telomeres", "C. Prevent the phosphorylation of the RB protein", "D. Directly bind to and inhibit the p53 protein", "E. Form pyrimidine dimers in adjacent cells"],
-            correctAnswer: 0,
-            explanation: "เฉลย: A. Lose its GTPase activity, trapping the protein in a continuously active, 'ON' state\nคำอธิบาย: โปรตีน RAS ปกติจะสลับระหว่างสถานะเปิด (จับ GTP) และปิด (จับ GDP) โดยมีเอนไซม์ GTPase ในตัวช่วยปิดสวิตช์ แต่เมื่อเกิดการกลายพันธุ์ ยีน KRAS จะสูญเสียฤทธิ์ GTPase ทำให้สวิตช์ค้างอยู่ที่สถานะ 'ON' ตลอดเวลา สั่งให้เซลล์แบ่งตัวไม่หยุด"
+            question: "20. A 56-year-old immunocompromised patient develops Pneumocystis jirovecii pneumonia. The infectious disease team notes that this organism requires special diagnostic methods because it cannot be grown on standard fungal culture media. Which of the following best explains why routine culture fails for this organism?[cite: 5]",
+            options: [
+                "A. The organism requires strict anaerobic growth conditions",
+                "B. The organism cannot be cultivated on any available medium",
+                "C. The organism only grows at temperatures below 25 degrees",
+                "D. The organism is killed by antifungal agents present in agar",
+                "E. The organism requires viral co-infection to replicate"
+            ],
+            correctAnswer: 1, // B
+            explanation: "คำตอบ: B — The organism cannot be cultivated on any available medium\nคำอธิบาย: Pneumocystis jirovecii เป็น 'non-culture fungus' ไม่สามารถเพาะเลี้ยงบนอาหารเลี้ยงเชื้อมาตรฐานหรือ cell culture ได้ การวินิจฉัยจึงใช้ GMS stain, immunofluorescence หรือ PCR[cite: 5]"
         }
     ];
-
     // ==========================================
     // ฐานข้อมูลข้อสอบ บทที่ 3 (ครบ 50 ข้อ)
     // ==========================================
