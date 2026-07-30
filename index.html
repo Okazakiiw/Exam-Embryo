@@ -46,6 +46,7 @@
         <button class="btn-chapter" onclick="loadChapter(1)">บทที่ 27 </button>
         <button class="btn-chapter" onclick="loadChapter(2)">บทที่ 26 </button>
         <button class="btn-chapter" onclick="loadChapter(3)">บทที่ 24-25 </button>
+        <button class="btn-chapter" onclick="loadChapter(4)">บทที่ 33 </button>
     </div>
 </div>
 
@@ -553,6 +554,129 @@
             explanation: "คำตอบ: B — The organism cannot be cultivated on any available medium\nคำอธิบาย: Pneumocystis jirovecii เป็น 'non-culture fungus' ไม่สามารถเพาะเลี้ยงบนอาหารเลี้ยงเชื้อมาตรฐานหรือ cell culture ได้ การวินิจฉัยจึงใช้ GMS stain, immunofluorescence หรือ PCR[cite: 5]"
         }
     ];
+          
+        const chapter3Data = [
+            {
+            question: "1. A 7-year-old girl is prescribed amoxicillin for acute otitis media. Her father wants a probiotic that survives antibacterial exposure. Which organism should be recommended?",
+            options: [
+                "A. Lactobacillus rhamnosus GG",
+                "B. Bifidobacterium longum",
+                "C. Saccharomyces boulardii",
+                "D. Escherichia coli Nissle",
+                "E. Streptococcus thermophilus"
+            ],
+            correctAnswer: 2, // C
+            explanation: "เฉลย: C\nคำอธิบาย: Saccharomyces boulardii เป็นยีสต์ ไม่ใช่แบคทีเรีย จึงไม่ถูกทำลายโดยยาปฏิชีวนะ (antibacterial) เหมาะสำหรับผู้ป่วยที่กำลังได้รับยาปฏิชีวนะอยู่ ตัวเลือกอื่นเป็นแบคทีเรียทั้งหมดซึ่งเสี่ยงถูกยาฆ่าไปด้วย"
+        },
+        {
+            question: "2. A supplement contains only fructo-oligosaccharides and inulin, with no living organisms present in the formulation. This product is best classified as which of the following?",
+            options: [
+                "A. Probiotic",
+                "B. Prebiotic",
+                "C. Postbiotic",
+                "D. Synbiotic",
+                "E. Adjuvant"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: B\nคำอธิบาย: Fructo-oligosaccharides และ inulin เป็นสารที่ย่อยไม่ได้ซึ่งเป็นอาหารของจุลินทรีย์ดีในลำไส้ ไม่มีสิ่งมีชีวิตในผลิตภัณฑ์ จึงจัดเป็น prebiotic ไม่ใช่ probiotic (ต้องมีชีวิต) หรือ synbiotic (ต้องมีทั้งสองอย่างรวมกัน)"
+        },
+        {
+            question: "3. An adenoviral vaccine platform uses a chimpanzee-derived adenovirus instead of a human serotype. This design choice mainly addresses which limitation?",
+            options: [
+                "A. Insufficient antigen expression in host cells",
+                "B. Pre-existing immunity against the vector in the population",
+                "C. Inability of adenovirus to enter human cells",
+                "D. Risk of vector integration into host DNA",
+                "E. Failure to activate CD8 T-cell responses"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: B\nคำอธิบาย: คนส่วนใหญ่เคยสัมผัส human adenovirus มาก่อนจึงมีภูมิคุ้มกันต่อ vector อยู่แล้ว ทำให้ vector ถูกกำจัดก่อนส่ง antigen ได้เต็มที่ การใช้ chimpanzee adenovirus (ChAdOx1) จึงเลี่ยงปัญหาภูมิคุ้มกันเดิมนี้"
+        },
+        {
+            question: "4. Ervebo (rVSV-ZEBOV) holds a specific historical distinction among vaccine platforms. Which statement correctly describes it?",
+            options: [
+                "A. First mRNA vaccine to receive approval",
+                "B. First inactivated vaccine used against a hemorrhagic fever virus",
+                "C. First licensed viral-vector vaccine",
+                "D. First vaccine to use an adenovirus vector",
+                "E. First vaccine requiring cold-chain storage"
+            ],
+            correctAnswer: 2, // C
+            explanation: "เฉลย: C\nคำอธิบาย: rVSV-ZEBOV (Ervebo) คือวัคซีนชนิด viral-vector ตัวแรกที่ได้รับการอนุมัติใช้ทางคลินิก สำหรับโรค Ebola virus disease"
+        },
+        {
+            question: "5. An infant with spinal muscular atrophy receives a single infusion of a gene therapy product using an AAV9 vector. Which vector property explains its suitability for treating non-dividing neurons?",
+            options: [
+                "A. Random integration throughout the host genome",
+                "B. Persistence as an episomal element with low immunogenicity",
+                "C. Preferential infection of rapidly dividing cells",
+                "D. Requirement for ex vivo cell manipulation before delivery",
+                "E. Large packaging capacity exceeding 30 kb"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: B\nคำอธิบาย: AAV ไม่ integrate เข้า genome แต่คงอยู่แบบ episomal และมี immunogenicity ต่ำ ทำให้เหมาะกับเซลล์ที่ไม่แบ่งตัวอย่างเซลล์ประสาท เพราะยีนจะไม่ถูกเจือจางหายไปเมื่อเซลล์ไม่แบ่งตัว"
+        },
+        {
+            question: "6. A new therapy targets an overactive, misfolded plasma protein in transthyretin amyloidosis. Rather than supplying a new gene, the approach reduces expression of the existing harmful gene. This strategy is best described as which of the following?",
+            options: [
+                "A. Gene addition",
+                "B. Gene silencing",
+                "C. Gene editing",
+                "D. Oncolysis",
+                "E. Immune checkpoint blockade"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: B\nคำอธิบาย: เป้าหมายคือลดการแสดงออกของยีนที่สร้างโปรตีนผิดปกติ ไม่ใช่การเติมยีนใหม่หรือแก้ไขลำดับ DNA จึงจัดเป็น gene silencing (เช่น RNAi หรือ antisense oligonucleotide)"
+        },
+        {
+            question: "7. Investigators note that certain oncolytic viruses replicate freely within tumor cells but are cleared efficiently from healthy tissue. Which tumor cell property most directly accounts for this selectivity?",
+            options: [
+                "A. Overexpression of MHC class I molecules",
+                "B. Preserved type I interferon signaling",
+                "C. Impaired antiviral interferon signaling",
+                "D. Increased secretory IgA production",
+                "E. Formation of biofilm-like structures"
+            ],
+            correctAnswer: 2, // C
+            explanation: "เฉลย: C\nคำอธิบาย: เซลล์มะเร็งจำนวนมากมีความบกพร่องของระบบ interferon signaling ทำให้ไวรัสเพิ่มจำนวนได้อิสระในเซลล์มะเร็ง แต่ถูกกำจัดจากเซลล์ปกติที่ยังมีระบบป้องกันไวรัสทำงานสมบูรณ์"
+        },
+        {
+            question: "8. Following intralesional injection of an oncolytic herpesvirus into a cutaneous melanoma lesion, a separate untreated lesion at a distant site also regresses. Which mechanism most likely explains regression at the untreated site?",
+            options: [
+                "A. Direct viral spread through the lymphatic system to the second lesion",
+                "B. Systemic antitumor immune priming triggered by antigen release at the injected site",
+                "C. Cross-reactivity of anti-vector antibodies with tumor antigens",
+                "D. Depletion of regulatory T cells at the injected site only",
+                "E. Loss of blood supply to the untreated lesion"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: B\nคำอธิบาย: การถดถอยของก้อนที่ไม่ได้ฉีดเกิดจากกลไก in-situ vaccination คือเซลล์มะเร็งที่ตายจากการติดเชื้อไวรัสปล่อย tumor antigen และ danger signal ออกมา กระตุ้นให้ระบบภูมิคุ้มกันสร้างการตอบสนองต้านมะเร็งแบบทั่วร่างกาย ไม่ใช่การแพร่กระจายของไวรัสไปยังก้อนที่สอง"
+        },
+        {
+            question: "9. A patient with a multidrug-resistant bacterial infection is treated with a bacteriophage preparation. The clinical team specifically selects phages that undergo only the lytic cycle. What is the main reason for avoiding phages capable of the lysogenic cycle?",
+            options: [
+                "A. Lysogenic phages replicate too slowly to be clinically useful",
+                "B. Lysogenic phages can transfer resistance or virulence genes between bacteria",
+                "C. Lysogenic phages are toxic to human cells directly",
+                "D. Lytic phages cannot be produced in sufficient quantity",
+                "E. Lysogenic phages provoke a stronger human immune response"
+            ],
+            correctAnswer: 1, // B
+            explanation: "เฉลย: B\nคำอธิบาย: Phage ที่เข้าสู่ lysogenic cycle สามารถแทรก DNA เข้า genome ของแบคทีเรียและอาจนำพายีนดื้อยาหรือยีนก่อโรคไปถ่ายทอดให้แบคทีเรียตัวอื่นได้ (transduction) จึงเลือกใช้เฉพาะ lytic phage ในการรักษา"
+        },
+        {
+            question: "10. Three days after infusion of a CD19-directed CAR-T product, a patient develops fever, hypotension, and hypoxia, with a markedly elevated serum IL-6 level. Which intervention specifically targets the pathway responsible for this presentation?",
+            options: [
+                "A. Corticosteroids as first-line therapy in all cases",
+                "B. Broad-spectrum antibiotics without further workup",
+                "C. An antibody blocking the interleukin-6 receptor",
+                "D. Allopurinol to prevent uric acid nephropathy",
+                "E. Intravenous immunoglobulin replacement"
+            ],
+            correctAnswer: 2, // C
+            explanation: "เฉลย: C\nคำอธิบาย: ภาพทางคลินิกนี้คือ cytokine release syndrome ซึ่งมี IL-6 เป็นตัวกลางสำคัญ การรักษาจำเพาะคือยาต้านตัวรับ interleukin-6 (tocilizumab) ซึ่งออกฤทธิ์ตรงจุดต้นตอของกลไกนี้"
+        }
+    ];
     // ==========================================
     // ฐานข้อมูลข้อสอบ บทที่ 3 (ครบ 50 ข้อ)
     // ==========================================
@@ -575,13 +699,16 @@
         let titleText = "";
         if (chapterNum === 1) {
             currentQuizData = chapter1Data;
-            titleText = "บทที่ 1: Cell Injury, Cell Death, and Adaptations";
+            titleText = "บทที่ 27";
         } else if (chapterNum === 2) {
             currentQuizData = chapter2Data;
-            titleText = "บทที่ 2: Acute and Chronic Inflammation";
+            titleText = "บทที่ 26:";
         } else if (chapterNum === 3) {
             currentQuizData = chapter3Data;
-            titleText = "บทที่ 3: Tissue Renewal, Regeneration, and Repair";
+            titleText = "24-25";
+        } else if (chapterNum === 4) {
+            currentQuizData = chapter3Data;
+            titleText = "33";
         }
         
         document.getElementById('chapter-title').innerText = titleText;
