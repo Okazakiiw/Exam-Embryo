@@ -486,12 +486,13 @@ button{font-family:inherit;cursor:pointer;}
     <span class="brand-label">แบบฝึกหัดทบทวน · Dermatology Series</span>
   </div>
   <h1 class="cover-title display">Dermato<em>logy</em><br>Review</h1>
-  <p class="cover-sub">ทบทวนความรู้ผิวหนังแบ่งเป็น 2 พาร์ท — พาร์ท 1 เน้นพยาธิวิทยา (dermatopathology) และพาร์ท 2 "อาจารย์ละ"
-  เน้นสรีรวิทยา พัฒนาการ และการวินิจฉัยทางคลินิก พร้อมเฉลยและคำอธิบายภาษาไทยทีละข้อ</p>
+  <p class="cover-sub">ทบทวนความรู้ผิวหนังแบ่งเป็น 3 พาร์ท — พาร์ท 1 เน้นพยาธิวิทยา (dermatopathology), พาร์ท 2 "อาจารย์ละ"
+  เน้นสรีรวิทยา พัฒนาการ และการวินิจฉัยทางคลินิก, และพาร์ท 3 "CBD" เน้นเวชศาสตร์คลินิกแบบ USMLE จาก 6 เคสการติดเชื้อผิวหนัง
+  พร้อมเฉลยและคำอธิบายภาษาไทยทีละข้อ</p>
 
   <div class="stat-row">
-    <div class="stat-chip"><div class="stat-num">64</div><div class="stat-lab">ข้อสอบทั้งหมด</div></div>
-    <div class="stat-chip"><div class="stat-num">2</div><div class="stat-lab">พาร์ท</div></div>
+    <div class="stat-chip"><div class="stat-num">124</div><div class="stat-lab">ข้อสอบทั้งหมด</div></div>
+    <div class="stat-chip"><div class="stat-num">3</div><div class="stat-lab">พาร์ท</div></div>
     <div class="stat-chip"><div class="stat-num">A–E</div><div class="stat-lab">เลือกตอบ 5 ตัวเลือก</div></div>
   </div>
 
@@ -899,10 +900,324 @@ a:"B",
 e:"หิด (scabies) มีระยะฟักตัวได้นาน 2–6 สัปดาห์ก่อนเริ่มมีอาการคัน ผู้สัมผัสใกล้ชิดที่ยังไม่มีอาการ (asymptomatic ในช่วง incubation) สามารถมีตัวไรอยู่บนผิวหนังและแพร่เชื้อต่อได้แล้ว การรักษาเฉพาะผู้ที่มีอาการจึงไม่เพียงพอ ต้อง<b>รักษาผู้สัมผัสใกล้ชิดทุกคนพร้อมกัน (simultaneous treatment)</b> เพื่อป้องกันการติดเชื้อกลับไปกลับมา (ping-pong transmission) ตัวเลือกอื่นเป็นข้อความที่ไม่ถูกต้องตามหลักระบาดวิทยาของหิด"},
 ];
 
+/* ================= PART 3: CBD (Common Skin Infections) ================= */
+const topics3 = [
+  {name:"Case 1: Impetigo and SSSS", range:[1,10]},
+  {name:"Case 2: Necrotizing Fasciitis", range:[11,20]},
+  {name:"Case 3: Tinea Cruris and Tinea Incognito", range:[21,30]},
+  {name:"Case 4: Eczema Herpeticum", range:[31,40]},
+  {name:"Case 5: Measles", range:[41,50]},
+  {name:"Case 6: Scabies", range:[51,60]},
+];
+
+const Q3 = [
+{q:"A 5-year-old boy presents with honey-colored crusted erosions around his nose and mouth. He is afebrile and otherwise well. Which of the following is the most likely diagnosis?",
+o:{A:"Non-bullous impetigo",B:"Erysipelas",C:"Eczema herpeticum",D:"Tinea faciei",E:"Contact dermatitis"},
+a:"A",
+e:"แผลตื้นมีสะเก็ดสีเหลืองน้ำผึ้ง (honey-colored crust) รอบจมูก/ปาก ในเด็กที่สบายดีไม่มีไข้ เป็นลักษณะคลาสสิกของ <b>Non-bullous impetigo</b> ส่วน erysipelas (B) มีขอบยกนูนชัดเจนและมักมีไข้ร่วมด้วย, eczema herpeticum (C) เป็นตุ่มน้ำ punched-out เจ็บและมีไข้สูง, tinea faciei (D) เป็นวงแหวนมีขอบนูนลอก, contact dermatitis (E) มักมีประวัติสัมผัสสารระคายเคืองและไม่มีสะเก็ดสีน้ำผึ้ง"},
+
+{q:"In a patient with bullous impetigo, the flaccid bullae are primarily caused by which of the following mechanisms?",
+o:{A:"Autoantibodies targeting hemidesmosomes",B:"Exfoliative toxin acting as a serine protease to cleave desmoglein-1",C:"Cytotoxic T-cell mediated apoptosis of basal keratinocytes",D:"Viral cytopathic effect leading to ballooning degeneration",E:"Type IV hypersensitivity reaction"},
+a:"B",
+e:"Bullous impetigo เกิดจากเชื้อ S. aureus ที่สร้าง <b>exfoliative toxin ซึ่งทำหน้าที่เป็น serine protease ไปสลาย desmoglein-1</b> ทำให้เซลล์ในชั้นตื้นของหนังกำพร้าแยกออกจากกัน เกิดตุ่มพองตื้นและแตกง่าย ต่างจาก autoantibody ต่อ hemidesmosome (A, พบใน bullous pemphigoid), CTL apoptosis (C, พบในผื่นจากไวรัส/ยา), viral cytopathic effect (D, พบในการติดเชื้อไวรัส), และ type IV hypersensitivity (E, พบใน contact dermatitis)"},
+
+{q:"A 1-year-old child presents with widespread tender erythema, superficial peeling of skin in large sheets, and a positive Nikolsky sign. What is the source of the causative toxin?",
+o:{A:"The blister fluid itself",B:"A remote, often occult focus of infection (e.g., conjunctiva, nares, umbilicus)",C:"Ingestion of contaminated food",D:"Fungal autoinoculation",E:"Reactivation of a latent virus"},
+a:"B",
+e:"ใน SSSS สารพิษ exfoliative toxin ถูกสร้างจาก <b>จุดติดเชื้อที่ซ่อนอยู่ห่างจากผิวหนังที่มีอาการ (remote/occult focus)</b> เช่น เยื่อบุตา โพรงจมูก หรือสะดือ แล้วแพร่กระจายทางกระแสเลือดไปออกฤทธิ์ทั่วผิวหนัง ตุ่มพองในผู้ป่วยจึงเป็น sterile bullae ไม่ได้เกิดจากเชื้อในตุ่มพองโดยตรง (A ผิด) ไม่ใช่ toxin จากอาหาร (C), เชื้อรา (D), หรือไวรัสแฝง (E)"},
+
+{q:"Which of the following features best differentiates Staphylococcal Scalded Skin Syndrome (SSSS) from Toxic Epidermal Necrolysis (TEN)?",
+o:{A:"SSSS frequently involves multiple mucous membranes",B:"SSSS features full-thickness epidermal necrosis",C:"SSSS is primarily triggered by medications",D:"SSSS features a superficial cleavage plane at the granular layer",E:"SSSS is mediated by cytotoxic T-cells"},
+a:"D",
+e:"จุดแยกสำคัญคือ <b>SSSS มีการแยกชั้นตื้นที่ระดับ stratum granulosum</b> จากฤทธิ์ของ exfoliative toxin โดยไม่ทำลายเซลล์เต็มความหนา ต่างจาก TEN ที่มี full-thickness epidermal necrosis จากการถูกทำลายด้วย cytotoxic T-cell (B, E เป็นลักษณะของ TEN) และ TEN มักมีเยื่อบุหลายตำแหน่งถูกทำลายและสัมพันธ์กับยา (A, C เป็นลักษณะของ TEN ไม่ใช่ SSSS)"},
+
+{q:"The 5-year-old with impetigo is at risk for developing Post-Streptococcal Glomerulonephritis (PSGN). Can proper antibiotic therapy for his skin infection prevent the onset of PSGN?",
+o:{A:"Yes, if initiated within 48 hours",B:"Yes, by permanently eliminating the nephritogenic strain",C:"No, antibiotic therapy does not alter the risk of developing PSGN",D:"No, because PSGN only follows streptococcal pharyngitis",E:"Yes, but only with intravenous antibiotics"},
+a:"C",
+e:"PSGN เกิดจากปฏิกิริยาภูมิคุ้มกัน (immune complex) ต่อเชื้อสเตรปโตคอคคัสสายพันธุ์ nephritogenic ซึ่ง<b>การรักษาด้วยยาปฏิชีวนะไม่ได้ช่วยลดความเสี่ยงของการเกิด PSGN</b> ไม่ว่าจะให้เร็วแค่ไหนหรือให้ทางหลอดเลือดดำ (A, B, E จึงผิด) และ PSGN สามารถตามหลังการติดเชื้อทั้งที่ผิวหนังและคอหอยได้ ไม่ใช่เฉพาะคอหอยอย่างเดียว (D ผิด)"},
+
+{q:"Is the 5-year-old boy with impetigo at significant risk for developing acute rheumatic fever as a complication of this specific infection?",
+o:{A:"Yes, because both skin and throat infections lead to rheumatic fever",B:"No, acute rheumatic fever exclusively follows streptococcal pharyngitis, not skin infections",C:"Yes, if left completely untreated for more than a week",D:"No, the strains causing impetigo are exclusively viral",E:"Yes, due to the high systemic absorption of the toxin"},
+a:"B",
+e:"<b>Acute rheumatic fever เกิดตามหลังการติดเชื้อสเตรปโตคอคคัสที่คอหอยเท่านั้น ไม่ใช่การติดเชื้อที่ผิวหนัง</b> ต่างจาก PSGN ที่ตามหลังได้ทั้งการติดเชื้อผิวหนังและคอหอย ตัวเลือก A และ C จึงผิด, D ผิดเพราะ impetigo เกิดจากเชื้อแบคทีเรีย (Staph/Strep) ไม่ใช่ไวรัส, E ไม่ใช่กลไกที่เกี่ยวข้องกับ rheumatic fever"},
+
+{q:"What is the most appropriate topical treatment for localized, limited non-bullous impetigo?",
+o:{A:"Hydrocortisone 1% cream",B:"Ketoconazole 2% cream",C:"Mupirocin or fusidic acid ointment",D:"Acyclovir 5% cream",E:"Permethrin 5% cream"},
+a:"C",
+e:"สำหรับ non-bullous impetigo ที่เป็นเฉพาะที่และไม่กว้างขวาง การรักษามาตรฐานคือยาฆ่าเชื้อแบคทีเรียเฉพาะที่ เช่น <b>mupirocin หรือ fusidic acid ointment</b> ส่วน hydrocortisone (A) เป็นสเตียรอยด์ไม่ฆ่าเชื้อ (อาจทำให้แย่ลง), ketoconazole (B) เป็นยาต้านเชื้อรา, acyclovir (D) เป็นยาต้านไวรัส, permethrin (E) เป็นยาฆ่าไรหิด ไม่ใช่ข้อบ่งชี้ในโรคนี้"},
+
+{q:"Why are infants and young children (like the 1-year-old patient) more susceptible to SSSS compared to adults?",
+o:{A:"Decreased renal clearance of the toxin and lack of neutralizing antibodies",B:"Higher density of desmoglein-3 in their epidermis",C:"Increased susceptibility to medication allergies",D:"A naturally Th2-skewed immune system",E:"Lack of functional T-cells"},
+a:"A",
+e:"เด็กเล็กและทารกมีความเสี่ยงต่อ SSSS สูงกว่าผู้ใหญ่เพราะ <b>ไตยังกำจัดสารพิษ (exfoliative toxin) ได้ไม่ดีเท่าผู้ใหญ่ และยังไม่มีแอนติบอดีที่สามารถทำลายฤทธิ์ของสารพิษ (neutralizing antibody)</b> ซึ่งผู้ใหญ่ส่วนใหญ่สร้างขึ้นมาแล้วจากการสัมผัสเชื้อในอดีต desmoglein-3 (B) เป็นเป้าหมายของ pemphigus vulgaris ไม่เกี่ยวกับ SSSS ตัวเลือก C, D, E ไม่ใช่กลไกที่อธิบายความเสี่ยงนี้"},
+
+{q:"If a fluid sample is aspirated from an intact blister in the 1-year-old with SSSS and sent for bacterial culture, what is the most likely result?",
+o:{A:"Heavy growth of Staphylococcus aureus",B:"Heavy growth of Streptococcus pyogenes",C:"Sterile (no bacterial growth)",D:"Growth of Vibrio vulnificus",E:"Growth of Pseudomonas aeruginosa"},
+a:"C",
+e:"เนื่องจาก SSSS เกิดจากสารพิษที่แพร่กระจายทางกระแสเลือดจากจุดติดเชื้อที่อยู่ห่างออกไป (remote focus) ตัวตุ่มพองบนผิวหนังจึง<b>ไม่มีเชื้อแบคทีเรียอยู่ (sterile)</b> ตัวโรคเกิดจากฤทธิ์ของสารพิษเอง ไม่ใช่การติดเชื้อเฉพาะที่ ตัวเลือก A, B, D, E ล้วนสื่อว่ามีเชื้อเติบโตในตุ่มพอง ซึ่งไม่ตรงกับพยาธิสรีรวิทยาของโรคนี้"},
+
+{q:"The exfoliative toxins (ETA and ETB) responsible for SSSS target which specific epidermal layer?",
+o:{A:"Stratum basale",B:"Stratum spinosum",C:"Stratum granulosum",D:"Stratum lucidum",E:"Stratum corneum"},
+a:"C",
+e:"Exfoliative toxin A และ B ออกฤทธิ์ที่ <b>stratum granulosum</b> โดยไปสลาย desmoglein-1 ที่ยึดเซลล์ในชั้นนี้ ทำให้เกิดการแยกชั้นตื้น ๆ ใต้ stratum corneum เล็กน้อย ต่างจาก pemphigus vulgaris ที่แอนติบอดีต่อ desmoglein-3 ทำให้แยกชั้นลึกกว่าที่ suprabasal layer"},
+
+{q:"A 60-year-old diabetic fisherman presents with a rapidly spreading, painful, swollen, red right lower leg after cutting his shin in warm coastal water. He has crepitus and a dusky violaceous patch with a hemorrhagic blister. What is the most likely causative organism?",
+o:{A:"Staphylococcus aureus",B:"Vibrio vulnificus",C:"Aeromonas hydrophila",D:"Streptococcus pyogenes",E:"Pseudomonas aeruginosa"},
+a:"B",
+e:"ประวัติบาดแผลจากน้ำทะเลอุ่นชายฝั่งในผู้ป่วยเบาหวาน ร่วมกับผิวหนังบวมแดงลามเร็ว มี crepitus และตุ่มเลือดออก (hemorrhagic bullae) เป็นลักษณะจำเพาะของการติดเชื้อ <b>Vibrio vulnificus</b> ซึ่งพบในน้ำทะเลอุ่นและอาหารทะเล โดยเฉพาะในผู้ที่มีโรคตับหรือเบาหวานร่วมด้วย ต่างจาก Aeromonas hydrophila (C) ที่สัมพันธ์กับน้ำจืด"},
+
+{q:"The patient's physical exam reveals \"crepitus\" upon palpation of the skin. This finding strongly suggests the presence of:",
+o:{A:"Subcutaneous gas produced by bacteria",B:"Severe deep venous thrombosis",C:"Fractured bone fragments",D:"Ruptured muscle tendons",E:"Fluid accumulation in the joint space"},
+a:"A",
+e:"Crepitus ที่คลำได้ใต้ผิวหนัง เกิดจาก<b>ก๊าซที่สร้างจากเชื้อแบคทีเรีย (gas-forming organisms)</b> ที่สะสมอยู่ในเนื้อเยื่อใต้ผิวหนัง ซึ่งเป็นสัญญาณเตือนสำคัญของการติดเชื้อรุนแรงแบบ necrotizing infection ไม่ใช่จากลิ่มเลือด กระดูกหัก เอ็นฉีกขาด หรือของเหลวในข้อ"},
+
+{q:"The patient's pain is described as being \"out of proportion\" to the physical appearance of the limb. This is a classic \"red flag\" symptom for which condition?",
+o:{A:"Simple cellulitis",B:"Necrotizing fasciitis",C:"Stasis dermatitis",D:"Deep vein thrombosis",E:"Gouty arthritis"},
+a:"B",
+e:"อาการปวดรุนแรงเกินกว่าลักษณะภายนอกของแผลที่เห็น (pain out of proportion) เป็นสัญญาณเตือนคลาสสิกของ <b>necrotizing fasciitis</b> เนื่องจากการอักเสบและการทำลายเนื้อเยื่อลึกลงไปในชั้น fascia มากกว่าที่ตาเห็นบนผิวหนัง ต่างจาก cellulitis ทั่วไป (A) ที่ความปวดมักสอดคล้องกับลักษณะภายนอก"},
+
+{q:"What is the most critical and immediate next step in the definitive management of this patient's necrotizing fasciitis?",
+o:{A:"Obtain an MRI of the lower extremity to confirm the extent of infection",B:"Immediate surgical consultation for extensive debridement",C:"Await final blood culture results before starting therapy",D:"Apply potent topical corticosteroids",E:"Perform a bedside incision and drainage of the hemorrhagic blister only"},
+a:"B",
+e:"Necrotizing fasciitis เป็นภาวะฉุกเฉินทางศัลยกรรมที่ต้อง<b>ปรึกษาศัลยแพทย์เพื่อผ่าตัดขจัดเนื้อตายอย่างกว้างขวาง (extensive debridement) ทันที</b> การรอผล MRI (A) หรือผลเพาะเชื้อ (C) จะทำให้การรักษาล่าช้าซึ่งเป็นอันตรายถึงชีวิต การให้สเตียรอยด์ (D) หรือเพียงกรีดระบายตุ่มเลือด (E) ไม่เพียงพอต่อการควบคุมการติดเชื้อที่ลุกลามลึก"},
+
+{q:"The patient is found to have scaling and fissuring between his toes (tinea pedis). In the context of severe skin and soft tissue infections, what role does tinea pedis commonly play?",
+o:{A:"It is the primary cause of the crepitus",B:"It serves as a portal of entry for secondary bacterial infections",C:"It indicates a systemic immunocompromised state",D:"It produces an exfoliative toxin",E:"It provides cross-immunity against streptococcal infections"},
+a:"B",
+e:"Tinea pedis ทำให้ผิวหนังระหว่างนิ้วเท้าแตกและถลอก กลายเป็น<b>ช่องทางเข้า (portal of entry) ให้แบคทีเรียแทรกซึมเข้าสู่ชั้นผิวหนังที่ลึกขึ้น</b> ซึ่งเป็นปัจจัยเสี่ยงสำคัญของ cellulitis และ necrotizing fasciitis ไม่ได้เป็นสาเหตุของ crepitus โดยตรง ไม่ได้บ่งชี้ภาวะภูมิคุ้มกันบกพร่องเสมอไป ไม่สร้างสารพิษ และไม่ได้ให้ภูมิคุ้มกันข้ามสายพันธุ์แต่อย่างใด"},
+
+{q:"Why are patients with poorly controlled diabetes mellitus at exceptionally high risk for rapid progression of necrotizing fasciitis?",
+o:{A:"Neutrophil dysfunction and poor microcirculation",B:"Overproduction of endogenous corticosteroids",C:"Hypersensitivity to bacterial toxins",D:"Increased density of skin flora",E:"Decreased sweat production"},
+a:"A",
+e:"ผู้ป่วยเบาหวานที่ควบคุมน้ำตาลได้ไม่ดี มี<b>การทำงานของนิวโทรฟิลบกพร่อง (neutrophil dysfunction) และระบบไหลเวียนเลือดฝอยเสื่อม (poor microcirculation)</b> ทำให้ร่างกายกำจัดเชื้อแบคทีเรียได้ไม่ดี เชื้อจึงลุกลามอย่างรวดเร็ว ไม่ได้เกี่ยวข้องกับการสร้างสเตียรอยด์เกิน ภาวะไวเกินต่อสารพิษ ความหนาแน่นของเชื้อประจำถิ่นบนผิวหนัง หรือการหลั่งเหงื่อที่ลดลง"},
+
+{q:"In the empiric intravenous antibiotic regimen for necrotizing fasciitis, clindamycin is often included. What is the primary rationale for this addition?",
+o:{A:"It provides the best coverage for MRSA",B:"It inhibits bacterial ribosomal protein synthesis, rapidly suppressing toxin production",C:"It has excellent central nervous system penetration",D:"It provides antifungal coverage for the underlying tinea pedis",E:"It is the only antibiotic effective against Vibrio vulnificus"},
+a:"B",
+e:"Clindamycin ถูกเพิ่มเข้าไปในสูตรยาเพราะ<b>ยับยั้งการสังเคราะห์โปรตีนที่ไรโบโซมของแบคทีเรีย ซึ่งช่วยลดการสร้างสารพิษ (toxin) และ exotoxin ของเชื้อได้อย่างรวดเร็ว</b> ซึ่งสำคัญมากในการติดเชื้อที่มีสารพิษเป็นตัวขับเคลื่อนพยาธิสภาพ ไม่ใช่เพราะครอบคลุม MRSA ได้ดีที่สุด แทรกซึมสมองได้ดี ครอบคลุมเชื้อรา หรือเป็นยาเดียวที่ใช้กับ Vibrio"},
+
+{q:"If the physician delays surgical intervention to wait for a CT scan, what is the most likely consequence?",
+o:{A:"Improved localization leading to a more tissue-sparing surgery",B:"Markedly increased rates of amputation and mortality",C:"Decreased need for postoperative antibiotics",D:"Spontaneous resolution of the fascial infection",E:"Prevention of unnecessary surgical complications"},
+a:"B",
+e:"Necrotizing fasciitis เป็นภาวะที่ลุกลามเป็นชั่วโมง การรอถ่ายภาพ CT ก่อนผ่าตัดทำให้เสียเวลาทองในการควบคุมการติดเชื้อ ส่งผลให้<b>อัตราการถูกตัดแขนขาและอัตราการเสียชีวิตเพิ่มขึ้นอย่างชัดเจน</b> ไม่ได้ช่วยให้ผ่าตัดแม่นยำขึ้นหรือเนื้อเยื่อหายเองได้"},
+
+{q:"The patient also has a separate, tender, fluctuant swelling nearby. What does this \"fluctuant\" mass most likely represent?",
+o:{A:"A solid tumor",B:"An abscess containing purulent material",C:"A thrombosed vein",D:"A benign lipoma",E:"An enlarged lymph node"},
+a:"B",
+e:"ก้อนที่คลำได้นุ่มยวบ (fluctuant) และกดเจ็บ บ่งชี้ถึง<b>ฝีหนอง (abscess) ที่มีหนองสะสมอยู่ภายใน</b> ต่างจากก้อนเนื้องอกแข็ง (A), เส้นเลือดอุดตัน (C), ไขมันใต้ผิวหนัง (D) ซึ่งมักไม่นุ่มยวบแบบนี้ และต่อมน้ำเหลืองโต (E) ที่มักไม่มีลักษณะ fluctuant ชัดเจนเท่าฝี"},
+
+{q:"Vibrio vulnificus is best characterized microbiologically as a:",
+o:{A:"Gram-positive coccus in clusters",B:"Gram-negative curved, halophilic rod",C:"Acid-fast bacillus",D:"Gram-negative diplococcus",E:"Dimorphic fungus"},
+a:"B",
+e:"Vibrio vulnificus เป็น<b>แบคทีเรียแกรมลบ รูปร่างโค้งคล้ายจุลภาค (curved rod) และชอบเกลือ (halophilic)</b> พบในน้ำทะเลอุ่นและอาหารทะเล ต่างจาก Staphylococcus ที่เป็นแกรมบวกรูปกลมเรียงกลุ่ม (A), Mycobacterium ที่เป็น acid-fast (C), Neisseria ที่เป็นแกรมลบรูปกลมคู่ (D) และเชื้อรา dimorphic (E)"},
+
+{q:"A 35-year-old rubber tapper developed an itchy groin rash and applied a \"strong cream\" from a local pharmacy. The rash briefly stopped itching but then grew larger, lost its scaling, and its borders became indistinct. What is the most likely diagnosis?",
+o:{A:"Contact dermatitis",B:"Tinea incognito",C:"Inverse psoriasis",D:"Erythrasma",E:"Candidiasis"},
+a:"B",
+e:"ประวัติผื่นเชื้อราที่ขาหนีบ ทายาแรง (มักเป็นสเตียรอยด์) แล้วผื่นดูดีขึ้นชั่วคราวแต่กลับลามใหญ่ขึ้น ขอบเขตไม่ชัดเจน และสะเก็ดหายไป เป็นลักษณะคลาสสิกของ <b>Tinea incognito</b> ซึ่งคือเชื้อราที่ถูกกดการอักเสบด้วยสเตียรอยด์ทำให้ลักษณะทางคลินิกผิดเพี้ยนไปจากเดิม ต่างจาก contact dermatitis (A) ที่มักดีขึ้นถาวรเมื่อทาสเตียรอยด์ ไม่ใช่แย่ลง"},
+
+{q:"The \"strong cream\" purchased by the patient most likely contained which of the following active ingredients?",
+o:{A:"Terbinafine",B:"Clotrimazole",C:"A potent topical corticosteroid",D:"Mupirocin",E:"Tacrolimus"},
+a:"C",
+e:"การที่ผื่นดีขึ้นชั่วคราว (คันลดลง) แต่แล้วลามใหญ่ขึ้นและขอบเขตไม่ชัดเจน บ่งบอกว่ายาที่ทาคือ<b>ยาสเตียรอยด์ชนิดแรง (potent topical corticosteroid)</b> ซึ่งกดการอักเสบแต่ไม่ได้ฆ่าเชื้อรา ทำให้เชื้อราลุกลามต่อโดยไม่มีปฏิกิริยาอักเสบตามปกติมาบอกขอบเขต ต่างจากยาต้านเชื้อรา (A, B) ที่ควรทำให้ผื่นหายขาด หรือยาปฏิชีวนะ/ยากดภูมิเฉพาะที่ชนิดอื่น (D, E)"},
+
+{q:"A KOH preparation from the advancing edge of the rash demonstrates long, branching, septate hyphae. This finding is characteristic of which group of organisms?",
+o:{A:"Dermatophytes",B:"Candida species",C:"Malassezia species",D:"Human papillomavirus",E:"Staphylococci"},
+a:"A",
+e:"เส้นใยยาวแตกกิ่งก้านมีผนังกั้น (septate hyphae) ที่พบใน KOH prep เป็นลักษณะจำเพาะของ <b>dermatophytes</b> ต่างจาก Candida (B) ที่มักพบยีสต์แตกหน่อร่วมกับ pseudohyphae, Malassezia (C) ที่พบทั้งยีสต์กลมและเส้นใยสั้นแบบ \"spaghetti and meatballs\", ส่วน HPV (D) และ Staphylococci (E) ไม่ปรากฏเป็นเส้นใยใน KOH"},
+
+{q:"Why do dermatophytes selectively infect the stratum corneum, hair, and nails rather than invading deeper viable tissues?",
+o:{A:"They are obligate anaerobes",B:"They require cooler temperatures found only on the surface",C:"They are keratinophilic and produce keratinase to digest dead keratin",D:"They are rapidly destroyed by UV light",E:"They rely on sebum for lipid metabolism"},
+a:"C",
+e:"Dermatophytes เป็นเชื้อรา<b>keratinophilic ที่สร้างเอนไซม์ keratinase</b> เพื่อย่อยสลายเคราตินที่ตายแล้วในชั้น stratum corneum เส้นผม และเล็บเป็นแหล่งอาหาร จึงจำกัดอยู่เฉพาะเนื้อเยื่อที่ตายแล้วเหล่านี้ ไม่รุกรานเข้าสู่เนื้อเยื่อที่มีเลือดไปเลี้ยง ไม่ได้เกี่ยวข้องกับการไม่ใช้ออกซิเจน อุณหภูมิเย็น แสง UV หรือการพึ่งพาไขมันจากต่อมไขมันเป็นหลัก (ซึ่งเป็นลักษณะของ Malassezia มากกว่า)"},
+
+{q:"What is the most likely source of the groin infection (tinea cruris) in this patient?",
+o:{A:"Airborne transmission from the rubber plantation",B:"Autoinoculation from concurrent tinea pedis (athlete's foot)",C:"Bloodborne spread from a pulmonary focus",D:"Fecal-oral transmission",E:"Close contact with domestic animals"},
+a:"B",
+e:"Tinea cruris ที่ขาหนีบมักมีต้นตอมาจาก <b>การนำเชื้อจากเท้าที่เป็นเชื้อราอยู่แล้ว (tinea pedis) มาติดที่ขาหนีบเอง (autoinoculation)</b> ผ่านมือ ผ้าเช็ดตัว หรือกางเกงชั้นในที่สัมผัสทั้งสองบริเวณ ไม่ได้แพร่ทางอากาศ ทางเลือด ทางอุจจาระ-ปาก หรือจากสัตว์เลี้ยงโดยตรงตามที่ตัวเลือกอื่นระบุ"},
+
+{q:"When evaluating a KOH prep, how does the appearance of Candida albicans differ from dermatophytes?",
+o:{A:"Candida shows short, stubby hyphae with round yeast clusters",B:"Candida shows budding yeast (blastoconidia) and pseudohyphae",C:"Candida shows multinucleated giant cells",D:"Candida shows arthroconidia solely",E:"Candida shows no structures visible on KOH"},
+a:"B",
+e:"Candida albicans ใน KOH prep จะเห็นเป็น<b>ยีสต์แตกหน่อ (budding yeast/blastoconidia) ร่วมกับ pseudohyphae</b> ซึ่งต่างจาก dermatophytes ที่เห็นเป็นเส้นใยแตกกิ่งมีผนังกั้น (septate hyphae) โดยไม่มียีสต์ multinucleated giant cells (C) เป็นลักษณะที่พบใน Tzanck smear ของการติดเชื้อไวรัสเริม ไม่ใช่เชื้อรา"},
+
+{q:"Under what circumstance is oral antifungal therapy (e.g., terbinafine) indicated instead of topical therapy?",
+o:{A:"For a small, localized patch of tinea corporis",B:"For mild interdigital tinea pedis",C:"For tinea incognito with extensive spread, or when hair/nails are involved",D:"For pityriasis versicolor",E:"As first-line prophylaxis for all manual laborers"},
+a:"C",
+e:"ยาต้านเชื้อราชนิดรับประทานมีข้อบ่งชี้เมื่อรอยโรคกว้างขวางเกินกว่ายาทาจะครอบคลุมได้ทั่วถึง เช่น <b>tinea incognito ที่ลุกลามเป็นบริเวณกว้าง หรือมีการติดเชื้อที่เส้นผมหรือเล็บซึ่งยาทาซึมเข้าไม่ถึง</b> ส่วนรอยโรคเฉพาะที่ขนาดเล็ก (A) หรือเชื้อราซอกนิ้วเท้าเล็กน้อย (B) รักษาด้วยยาทาได้เพียงพอ, pityriasis versicolor (D) มักรักษาด้วยยาทาหรือแชมพูก่อน ไม่ใช่ยากินเป็นอันดับแรก และไม่มีข้อบ่งชี้ให้ใช้เป็นยาป้องกันในคนงานทุกคน (E)"},
+
+{q:"Which occupational/environmental factor contributed most to the pathogenesis of this patient's initial fungal infection?",
+o:{A:"High carbohydrate intake",B:"Excessive UV radiation exposure",C:"Occlusive rubber boots causing heat, moisture, and maceration",D:"Exposure to raw latex",E:"Heavy lifting"},
+a:"C",
+e:"อาชีพกรีดยางที่ต้องใส่<b>รองเท้าบู๊ตยางที่ปิดมิดชิด ทำให้เท้าอับชื้น ร้อน และผิวหนังเปื่อยยุ่ย (occlusion, heat, moisture, maceration)</b> เป็นสภาวะที่เหมาะสมต่อการเจริญเติบโตของเชื้อรา dermatophyte อย่างมาก ไม่เกี่ยวข้องกับปริมาณคาร์โบไฮเดรตในอาหาร แสงแดด การสัมผัสน้ำยางดิบ หรือการยกของหนัก"},
+
+{q:"To prevent recurrence of the groin rash in this patient, which of the following interventions is essential?",
+o:{A:"Daily application of topical steroids",B:"Treating the concurrent tinea pedis and drying between the toes",C:"Oral antibiotics for 6 months",D:"Avoiding all contact with water",E:"Applying heavy moisturizing ointments to the groin"},
+a:"B",
+e:"เนื่องจากต้นตอของ tinea cruris มักมาจากเชื้อราที่เท้า การป้องกันการกลับเป็นซ้ำที่สำคัญที่สุดคือ<b>การรักษาเชื้อราที่เท้า (tinea pedis) ให้หายขาดร่วมกับการเช็ดซอกนิ้วเท้าให้แห้งอยู่เสมอ</b> เพื่อตัดวงจร autoinoculation สเตียรอยด์ (A) จะยิ่งทำให้เชื้อราลุกลาม ยาปฏิชีวนะ (C) ไม่ครอบคลุมเชื้อรา การหลีกเลี่ยงน้ำทั้งหมด (D) ทำไม่ได้จริงและไม่จำเป็น และครีมให้ความชุ่มชื้นหนา (E) อาจยิ่งเพิ่มความอับชื้น"},
+
+{q:"How does a potassium hydroxide (KOH) preparation work to facilitate microscopic diagnosis?",
+o:{A:"It selectively stains fungal cell walls blue",B:"It dissolves keratinocytes and debris, leaving the alkali-resistant fungal structures intact",C:"It stimulates fungal elements to become motile",D:"It provides an energy source for rapid fungal growth",E:"It fixes the slide to prevent bacterial contamination"},
+a:"B",
+e:"สาร KOH ออกฤทธิ์<b>ละลายผนังเซลล์ของเคราติโนไซต์และเศษเนื้อเยื่อ (keratin) ออกไป โดยไม่ทำลายโครงสร้างผนังเซลล์เชื้อรา (chitin) ที่ทนต่อด่าง</b> ทำให้มองเห็นเส้นใยหรือยีสต์ของเชื้อราได้ชัดเจนขึ้นภายใต้กล้องจุลทรรศน์ ไม่ใช่การย้อมสี ไม่ได้กระตุ้นให้เชื้อเคลื่อนที่ ไม่ได้เป็นแหล่งพลังงาน และไม่ได้ทำหน้าที่ fix สไลด์"},
+
+{q:"A 20-year-old with atopic dermatitis develops a sudden eruption of painful, monomorphic, \"punched-out\" erosions and umbilicated vesicles over her face and neck. She has fever and lymphadenopathy. What is the most likely diagnosis?",
+o:{A:"Impetigo contagiosa",B:"Eczema herpeticum (Kaposi varicelliform eruption)",C:"Varicella (Chickenpox)",D:"Psoriasis flare",E:"Scabies"},
+a:"B",
+e:"ผู้ป่วยผื่นภูมิแพ้ผิวหนัง (atopic dermatitis) ที่เกิดตุ่มน้ำ/แผลกลมขอบชัด (punched-out) แบบเดียวกันทั่วบริเวณ พร้อมไข้และต่อมน้ำเหลืองโต เป็นภาพคลาสสิกของ <b>Eczema herpeticum (Kaposi varicelliform eruption)</b> ซึ่งเกิดจากการติดเชื้อ HSV แพร่กระจายบนผิวหนังที่มีเกราะป้องกันบกพร่องอยู่แล้ว ต่างจาก impetigo (A) ที่มักมีสะเก็ดสีน้ำผึ้งมากกว่าตุ่มพอง, varicella (C) ที่ผื่นกระจายทั่วตัวเป็นระยะต่าง ๆ ไม่จำกัดที่ผิวหนังอักเสบเดิม"},
+
+{q:"The primary causative agent of this patient's acute eruption is most commonly:",
+o:{A:"Varicella-Zoster Virus (VZV)",B:"Herpes Simplex Virus (HSV)",C:"Staphylococcus aureus",D:"Human Papillomavirus (HPV)",E:"Poxvirus (Molluscum contagiosum)"},
+a:"B",
+e:"สาเหตุที่พบบ่อยที่สุดของ eczema herpeticum คือ <b>Herpes Simplex Virus (HSV)</b> โดยเฉพาะ HSV-1 ที่แพร่กระจายอย่างรวดเร็วบนผิวหนังที่มีเกราะป้องกันบกพร่องจากโรคภูมิแพ้ผิวหนัง แม้ VZV (A) จะทำให้เกิดภาวะคล้ายกันได้บ้างแต่พบน้อยกว่ามาก ส่วน Staph (C), HPV (D), และ poxvirus (E) ทำให้เกิดโรคผิวหนังคนละแบบ"},
+
+{q:"A Tzanck smear is taken from the base of a freshly unroofed vesicle. What classic finding would support the suspected diagnosis?",
+o:{A:"Septate hyphae",B:"Acantholytic cells",C:"Multinucleated giant cells and ballooning degeneration",D:"Eosinophils",E:"Gram-positive cocci in clusters"},
+a:"C",
+e:"Tzanck smear ในผู้ป่วยติดเชื้อ HSV จะพบ <b>multinucleated giant cells ร่วมกับ ballooning degeneration</b> ของเคราติโนไซต์ ซึ่งเป็นลักษณะคลาสสิกของการติดเชื้อไวรัสกลุ่ม herpes ต่างจาก septate hyphae (A, พบในเชื้อรา), acantholytic cells (B, พบใน pemphigus), eosinophils (D, พบในผื่นภูมิแพ้/ยา), และ gram-positive cocci (E, พบในการติดเชื้อแบคทีเรีย)"},
+
+{q:"Which of the following is considered the most sensitive and specific confirmatory test for this viral infection?",
+o:{A:"Viral culture",B:"Tzanck smear",C:"Polymerase Chain Reaction (PCR) for viral DNA",D:"Skin biopsy for H&E staining",E:"Serologic testing for IgM"},
+a:"C",
+e:"แม้ Tzanck smear (B) จะช่วยวินิจฉัยได้รวดเร็วแต่ไม่จำเพาะต่อชนิดไวรัส (แยก HSV จาก VZV ไม่ได้) และ viral culture (A) ใช้เวลานานความไวต่ำกว่า การตรวจที่<b>ไวและจำเพาะที่สุดคือ PCR ตรวจหา viral DNA</b> ซึ่งสามารถระบุชนิดไวรัสได้แม่นยำและรวดเร็วกว่าวิธีอื่น ส่วน biopsy (D) และ serology IgM (E) ไม่ใช่วิธีมาตรฐานอันดับแรกสำหรับการวินิจฉัยเฉียบพลัน"},
+
+{q:"Why do patients with atopic dermatitis exhibit such rapid and widespread dissemination of this virus compared to individuals with normal skin?",
+o:{A:"They have an overactive Th1 immune response",B:"They have defective skin barrier function (e.g., filaggrin mutations) and reduced antimicrobial peptides",C:"They produce excessive amounts of sebum that fuel viral replication",D:"They lack melanocytes in the affected areas",E:"Their epidermal transit time is significantly prolonged"},
+a:"B",
+e:"ผู้ป่วยผื่นภูมิแพ้ผิวหนังมี <b>เกราะป้องกันผิวหนังบกพร่อง (เช่น จากการกลายพันธุ์ของยีน filaggrin) และมีสารต้านจุลชีพตามธรรมชาติ (antimicrobial peptides เช่น LL-37, defensins) ลดลง</b> ทำให้ไวรัสแพร่กระจายเข้าสู่ผิวหนังและลุกลามได้ง่ายและรวดเร็วกว่าคนผิวปกติ ไม่เกี่ยวข้องกับการตอบสนองแบบ Th1 ที่มากเกิน (ในความเป็นจริง atopic dermatitis มักมี Th2 เด่น), ปริมาณไขมัน sebum, เมลาโนไซต์ หรือเวลาผลัดเซลล์ผิวหนัง"},
+
+{q:"Which of the following represents a severe, potentially vision-threatening complication of this patient's condition that requires immediate specialist consultation?",
+o:{A:"Post-herpetic neuralgia",B:"Herpetic keratitis",C:"Squamous cell carcinoma",D:"Cataract formation",E:"Retinal detachment"},
+a:"B",
+e:"หากรอยโรค eczema herpeticum ลามไปถึงบริเวณรอบดวงตา มีความเสี่ยงต่อ <b>herpetic keratitis (กระจกตาอักเสบจากเชื้อ HSV)</b> ซึ่งอาจทำให้สูญเสียการมองเห็นได้หากไม่ได้รับการรักษาอย่างเร่งด่วนจากจักษุแพทย์ ส่วน post-herpetic neuralgia (A) เป็นภาวะแทรกซ้อนของ VZV ไม่ใช่ HSV, cataract (D) และ retinal detachment (E) ไม่ใช่ภาวะแทรกซ้อนโดยตรงของการติดเชื้อ HSV บริเวณผิวหนัง"},
+
+{q:"The patient is treated with acyclovir. What is its mechanism of action?",
+o:{A:"It prevents viral attachment to host cell receptors",B:"It inhibits viral uncoating in the cytoplasm",C:"It is phosphorylated by viral thymidine kinase and inhibits viral DNA polymerase",D:"It acts as a protease inhibitor",E:"It blocks the release of newly formed virions"},
+a:"C",
+e:"Acyclovir เป็น prodrug ที่<b>ถูกฟอสโฟรีเลตโดยเอนไซม์ viral thymidine kinase ก่อน แล้วจึงไปยับยั้งการทำงานของ viral DNA polymerase</b> ทำให้ไวรัสไม่สามารถจำลอง DNA ต่อได้ กลไกนี้ทำให้ acyclovir จำเพาะต่อเซลล์ที่ติดเชื้อไวรัสเท่านั้น (เพราะเซลล์ปกติไม่มี viral thymidine kinase) ไม่ได้ออกฤทธิ์ยับยั้งการเกาะติดเซลล์ การแกะเปลือกไวรัส เป็นสารยับยั้งโปรตีเอส หรือยับยั้งการปล่อยไวรัสตัวใหม่"},
+
+{q:"Does treatment with acyclovir permanently eradicate the virus from the patient's body?",
+o:{A:"Yes, if given intravenously",B:"Yes, if treated within the first 48 hours of symptoms",C:"No, acyclovir only halts active replication; the virus remains latent in the ganglia",D:"No, it only treats the secondary bacterial infection",E:"Yes, when combined with topical steroids"},
+a:"C",
+e:"Acyclovir สามารถยับยั้งการแบ่งตัวของไวรัสในระยะที่มีการติดเชื้อเฉียบพลันได้เท่านั้น แต่<b>ไม่สามารถกำจัดไวรัสที่หลบซ่อนอยู่ในสภาวะแฝง (latent) ที่ปมประสาทออกจากร่างกายได้อย่างถาวร</b> ไวรัสจึงยังคงอยู่และสามารถกลับมาเป็นซ้ำได้อีกในอนาคต ไม่ว่าจะให้ยาทางหลอดเลือดดำหรือให้เร็วเพียงใดก็ตาม (A, B ผิด) และไม่เกี่ยวข้องกับการรักษาการติดเชื้อแบคทีเรียซ้อนหรือสเตียรอยด์ (D, E)"},
+
+{q:"Where does this virus establish lifelong latency in the human body?",
+o:{A:"Dorsal root or trigeminal sensory ganglia",B:"Memory B lymphocytes",C:"Epidermal basal cells",D:"Hepatocytes",E:"CD4+ T-cells"},
+a:"A",
+e:"HSV เข้าสู่สภาวะแฝงตลอดชีวิตที่<b>ปมประสาทรับความรู้สึก (dorsal root ganglia หรือ trigeminal ganglion)</b> โดยไวรัสจะเดินทางไปตามเส้นประสาทรับความรู้สึกจากผิวหนังที่ติดเชื้อครั้งแรก ต่างจากไวรัสอื่นที่แฝงตัวในตำแหน่งต่างกัน เช่น EBV ในเซลล์ B lymphocyte (B) หรือ HIV ใน CD4+ T-cell (E)"},
+
+{q:"Why is neonatal HSV infection considered highly dangerous and a medical emergency?",
+o:{A:"Neonates have immature immunity, leading to a high risk of disseminated disease and severe encephalitis",B:"The virus causes severe congenital limb deformities if acquired during delivery",C:"Neonates are entirely resistant to acyclovir therapy",D:"It rapidly evolves into Staphylococcal Scalded Skin Syndrome",E:"It prevents the infant from receiving future vaccinations"},
+a:"A",
+e:"ทารกแรกเกิดมี<b>ระบบภูมิคุ้มกันที่ยังไม่พัฒนาเต็มที่ (immature immunity)</b> ทำให้เสี่ยงสูงต่อการติดเชื้อ HSV แบบแพร่กระจายทั่วร่างกาย (disseminated disease) และสมองอักเสบรุนแรง (encephalitis) ซึ่งอาจถึงแก่ชีวิตหรือพิการถาวรได้ ต่างจากตัวเลือกอื่นที่ไม่ตรงกับกลไกอันตรายของโรคนี้ (ไม่ได้ทำให้แขนขาพิการแต่กำเนิด ไม่ได้ดื้อยาโดยสมบูรณ์ ไม่กลายเป็น SSSS และไม่ได้ห้ามฉีดวัคซีนในอนาคต)"},
+
+{q:"A 3-year-old unvaccinated child presents with 4 days of high fever, cough, coryza, and conjunctivitis, followed by a maculopapular rash starting on the face and spreading downwards. What is the most likely diagnosis?",
+o:{A:"Rubella",B:"Measles (Rubeola)",C:"Roseola infantum",D:"Erythema infectiosum",E:"Scarlet fever"},
+a:"B",
+e:"อาการไข้สูงนำมาก่อนผื่น ร่วมกับ 3 Cs (Cough, Coryza, Conjunctivitis) แล้วตามด้วยผื่นแดงนูนเริ่มที่หน้าและลามลงล่าง เป็นภาพคลาสสิกของ <b>Measles (Rubeola)</b> ต่างจาก Rubella (A) ที่อาการทั่วไปมักไม่รุนแรงเท่าและไม่มี 3 Cs เด่นชัด, Roseola (C) ที่ไข้สูงลอยแล้วผื่นขึ้นตอนไข้ลด, erythema infectiosum (D) ที่มีผื่นแก้มแดง (slapped cheek), และ scarlet fever (E) ที่ผื่นสากคล้ายกระดาษทรายร่วมกับคออักเสบ"},
+
+{q:"Examination of the child's buccal mucosa reveals tiny bluish-white spots. These pathognomonic lesions are called:",
+o:{A:"Forchheimer spots",B:"Koplik spots",C:"Strawberry tongue",D:"Aphthous ulcers",E:"Oral thrush"},
+a:"B",
+e:"จุดสีขาวอมฟ้าเล็ก ๆ บนเยื่อบุกระพุ้งแก้มที่จำเพาะต่อโรคหัด เรียกว่า <b>Koplik spots</b> ซึ่งมักปรากฏก่อนผื่นที่ผิวหนัง 1-2 วัน ช่วยในการวินิจฉัยโรคได้ตั้งแต่ระยะแรก ต่างจาก Forchheimer spots (A) ที่พบใน rubella, strawberry tongue (C) ที่พบใน scarlet fever/Kawasaki, aphthous ulcers (D) เป็นแผลร้อนใน, และ oral thrush (E) เป็นการติดเชื้อราแคนดิดา"},
+
+{q:"What is the most common cause of mortality associated with this viral infection in children?",
+o:{A:"Acute encephalitis",B:"Secondary bacterial pneumonia",C:"Severe otitis media",D:"Dehydration from diarrhea",E:"Myocarditis"},
+a:"B",
+e:"แม้โรคหัดจะทำให้เกิดภาวะแทรกซ้อนได้หลายอย่าง แต่สาเหตุการเสียชีวิตที่พบบ่อยที่สุดคือ <b>ปอดอักเสบจากการติดเชื้อแบคทีเรียซ้อน (secondary bacterial pneumonia)</b> ซึ่งเกิดจากไวรัสหัดไปกดภูมิคุ้มกันชั่วคราวทำให้ติดเชื้อแบคทีเรียแทรกซ้อนได้ง่าย ส่วน encephalitis (A) เป็นภาวะแทรกซ้อนที่รุนแรงแต่พบน้อยกว่าในแง่จำนวนผู้เสียชีวิตโดยรวม"},
+
+{q:"The child was in close contact with a relative who is 10 weeks pregnant. If the relative actually contracted Rubella (instead of measles), the fetus would be at high risk for Congenital Rubella Syndrome (CRS). Which of the following is the classic triad of CRS?",
+o:{A:"Cataracts, sensorineural deafness, and congenital heart defects (e.g., PDA)",B:"Hydrocephalus, chorioretinitis, and intracranial calcifications",C:"Microcephaly, jaundice, and hepatosplenomegaly",D:"Rhinitis, saddle nose, and saber shins",E:"Limb hypoplasia, cutaneous scars, and cataracts"},
+a:"A",
+e:"Congenital Rubella Syndrome มี classic triad คือ <b>ต้อกระจก (cataracts), หูหนวกจากประสาทรับเสียงเสีย (sensorineural deafness), และหัวใจพิการแต่กำเนิด (เช่น patent ductus arteriosus)</b> ส่วนตัวเลือก B เป็นลักษณะของ congenital toxoplasmosis, C เป็นลักษณะทั่วไปของการติดเชื้อในครรภ์หลายชนิด, D เป็นลักษณะของ congenital syphilis, และ E เป็นลักษณะของ congenital varicella syndrome"},
+
+{q:"What type of vaccine is the MMR (Measles, Mumps, Rubella) vaccine?",
+o:{A:"Inactivated viral vaccine",B:"Toxoid vaccine",C:"Live attenuated viral vaccine",D:"Recombinant surface protein vaccine",E:"mRNA vaccine"},
+a:"C",
+e:"วัคซีน MMR เป็น <b>วัคซีนเชื้อเป็นอ่อนฤทธิ์ (live attenuated viral vaccine)</b> ซึ่งกระตุ้นภูมิคุ้มกันได้ดีและยาวนาน แต่ด้วยความที่เป็นเชื้อเป็น จึงมีข้อห้ามในผู้ที่มีภูมิคุ้มกันบกพร่องรุนแรงและหญิงตั้งครรภ์ ต่างจากวัคซีนชนิดเชื้อตาย (A), ท็อกซอยด์ (B), โปรตีนรีคอมบิแนนท์ (D), หรือ mRNA (E) ซึ่งไม่ใช่ชนิดของวัคซีน MMR"},
+
+{q:"Can the MMR vaccine be safely administered to the pregnant relative to provide post-exposure prophylaxis?",
+o:{A:"Yes, it is safe in the first trimester",B:"Yes, but only the rubella component should be given",C:"No, because live attenuated vaccines are absolutely contraindicated during pregnancy",D:"No, because it requires multiple doses to be effective",E:"Yes, if administered alongside immunoglobulin"},
+a:"C",
+e:"เนื่องจาก MMR เป็นวัคซีนเชื้อเป็นอ่อนฤทธิ์ จึง<b>ห้ามใช้ในหญิงตั้งครรภ์โดยเด็ดขาด</b> เพราะมีความเสี่ยงทางทฤษฎีที่เชื้อวัคซีนอาจส่งผลกระทบต่อทารกในครรภ์ได้ ไม่สามารถแยกให้เฉพาะส่วนประกอบ rubella ได้ (B ผิด เพราะเป็นวัคซีนรวมและหลักการเดียวกันคือเชื้อเป็น) และไม่เกี่ยวข้องกับจำนวนโดสหรือการให้ร่วมกับอิมมูโนโกลบูลิน"},
+
+{q:"What specific micronutrient supplementation is recommended by the WHO for children diagnosed with measles to reduce morbidity and mortality?",
+o:{A:"Vitamin C",B:"Vitamin A",C:"Zinc",D:"Iron",E:"Calcium"},
+a:"B",
+e:"องค์การอนามัยโลก (WHO) แนะนำให้เสริม <b>วิตามินเอ (Vitamin A)</b> ในเด็กที่ป่วยเป็นโรคหัด เนื่องจากช่วยลดความรุนแรงของโรคและลดอัตราการเสียชีวิต โดยเฉพาะในพื้นที่ที่มีภาวะขาดวิตามินเอชุกชุม ไม่ใช่วิตามินซี สังกะสี ธาตุเหล็ก หรือแคลเซียมตามที่ระบุในตัวเลือกอื่น"},
+
+{q:"What type of isolation precautions must be strictly implemented for this patient in a healthcare setting?",
+o:{A:"Standard precautions only",B:"Contact precautions",C:"Droplet precautions",D:"Airborne precautions (e.g., negative pressure room)",E:"Reverse isolation"},
+a:"D",
+e:"โรคหัดแพร่กระจายผ่านละอองฝอยขนาดเล็กที่ลอยอยู่ในอากาศได้นาน (airborne transmission) จึงต้องใช้ <b>airborne precautions รวมถึงห้องความดันลบ (negative pressure room)</b> เพื่อป้องกันการแพร่กระจายในสถานพยาบาล ต่างจาก droplet precautions (C) ที่ใช้กับเชื้อที่แพร่ทางละอองฝอยขนาดใหญ่ระยะใกล้ เช่น ไข้หวัดใหญ่ และ contact precautions (B) ที่ใช้กับเชื้อที่แพร่ทางการสัมผัส"},
+
+{q:"The causative agent of measles belongs to which viral family?",
+o:{A:"Togaviridae",B:"Paramyxoviridae",C:"Herpesviridae",D:"Picornaviridae",E:"Flaviviridae"},
+a:"B",
+e:"ไวรัสหัด (Measles virus) จัดอยู่ในตระกูล <b>Paramyxoviridae</b> เช่นเดียวกับไวรัสคางทูมและไวรัส RSV ต่างจาก Rubella virus ที่อยู่ในตระกูล Togaviridae (A), ไวรัสเริม/อีสุกอีใสที่อยู่ในตระกูล Herpesviridae (C), และไวรัสตับอักเสบเอ/โปลิโอที่อยู่ในตระกูล Picornaviridae (D)"},
+
+{q:"The 10-week pregnant relative has no immunity to measles. What is the most appropriate post-exposure prophylaxis for her?",
+o:{A:"Immediate MMR vaccination",B:"Intravenous acyclovir",C:"Human normal immunoglobulin administered within 6 days of exposure",D:"Oral ribavirin",E:"Observation and reassurance only"},
+a:"C",
+e:"ในหญิงตั้งครรภ์ที่ไม่มีภูมิคุ้มกันต่อหัดและสัมผัสผู้ป่วย ไม่สามารถให้วัคซีนเชื้อเป็น MMR ได้ (A ผิด) การป้องกันหลังสัมผัสเชื้อที่เหมาะสมคือการให้ <b>immunoglobulin (human normal immunoglobulin) ภายใน 6 วันหลังสัมผัสเชื้อ</b> เพื่อลดความรุนแรงของโรคโดยไม่ใช้เชื้อเป็น ไม่ใช่ acyclovir (B, ใช้กับ HSV/VZV) หรือ ribavirin (D, ใช้กับไวรัสอื่น) และไม่ควรเพียงเฝ้าสังเกตเฉย ๆ (E) เพราะมีความเสี่ยงสูงต่อทารกในครรภ์"},
+
+{q:"Over a two-week period, multiple students in a crowded boarding school develop intensely itchy rashes that are noticeably worse at night. Examination reveals thread-like tracks in the finger web-spaces. What is the most likely diagnosis?",
+o:{A:"Pediculosis corporis",B:"Scabies",C:"Bed bug bites",D:"Flea bites",E:"Atopic dermatitis"},
+a:"B",
+e:"ผื่นคันมากโดยเฉพาะตอนกลางคืน พบในหลายคนที่อยู่ร่วมกันในสถานที่แออัด ร่วมกับพบเส้นทางเดินคล้ายเส้นด้าย (burrow) ที่ซอกนิ้วมือ เป็นลักษณะจำเพาะของ <b>Scabies</b> ต่างจาก pediculosis corporis (A) ที่พบตัวเหาตามตะเข็บเสื้อผ้าไม่ใช่ burrow ที่ผิวหนัง, bed bug bites (C) และ flea bites (D) มักเป็นตุ่มแดงกระจายไม่เป็นเส้น, atopic dermatitis (E) มักมีประวัติเป็นเรื้อรังมาก่อนไม่ใช่ระบาดพร้อมกันเป็นกลุ่ม"},
+
+{q:"What is the specific causative organism of this infestation?",
+o:{A:"Pthirus pubis",B:"Sarcoptes scabiei var. hominis",C:"Pediculus humanus capitis",D:"Cimex lectularius",E:"Demodex folliculorum"},
+a:"B",
+e:"เชื้อก่อโรคหิดคือไรตัวจิ๋ว <b>Sarcoptes scabiei var. hominis</b> ที่ขุดโพรงอยู่ในชั้น stratum corneum ต่างจาก Pthirus pubis (A, เหาบริเวณขนหัวหน่าว), Pediculus humanus capitis (C, เหาที่ศีรษะ), Cimex lectularius (D, ตัวเรือด), และ Demodex folliculorum (E, ไรที่อาศัยในรูขุมขนซึ่งปกติไม่ก่อโรค)"},
+
+{q:"An individual infected with this organism for the very first time typically does not experience pruritus for 4 to 6 weeks. What is the pathophysiologic reason for this delay?",
+o:{A:"The mites replicate extremely slowly",B:"The itch is caused by a delayed type IV hypersensitivity reaction to the mites, eggs, and feces, requiring sensitization",C:"The mites must penetrate past the dermal-epidermal junction to cause symptoms",D:"Symptoms only occur after secondary bacterial infection sets in",E:"Mites only feed once a month"},
+a:"B",
+e:"อาการคันในหิดเกิดจาก<b>ปฏิกิริยาภูมิแพ้ชนิดล่าช้า (delayed type IV hypersensitivity) ต่อตัวไร ไข่ และมูลของไร</b> ซึ่งต้องใช้เวลาสร้างความไวต่อสารก่อภูมิแพ้เหล่านี้ก่อน (sensitization) จึงทำให้ผู้ที่ติดเชื้อครั้งแรกไม่มีอาการคันจนกว่าจะผ่านไป 4-6 สัปดาห์ ในขณะที่ผู้ที่เคยเป็นมาก่อนจะมีอาการคันเร็วขึ้นมากภายใน 1-2 วันเมื่อติดซ้ำ ไม่ได้เกี่ยวข้องกับความเร็วในการแบ่งตัวของไร การบุกรุกลึกถึงหนังแท้ หรือการติดเชื้อแบคทีเรียซ้อน"},
+
+{q:"An elderly teacher living in the same dormitory takes long-term oral steroids. He has thick, scaly, hyperkeratotic plaques over his hands and body but reports very little itch. What is the most accurate diagnosis?",
+o:{A:"Severe plaque psoriasis",B:"Crusted (Norwegian) scabies",C:"Tinea corporis",D:"Seborrheic dermatitis",E:"Ichthyosis vulgaris"},
+a:"B",
+e:"ผู้สูงอายุที่ใช้สเตียรอยด์ระยะยาว (ภูมิคุ้มกันถูกกด) มีคราบหนาเป็นสะเก็ดหนามาก (hyperkeratotic plaques) ทั่วตัวแต่กลับคันน้อยผิดปกติ เป็นภาพคลาสสิกของ <b>Crusted (Norwegian) scabies</b> ซึ่งเกิดจากภูมิคุ้มกันที่บกพร่องทำให้ไรเพิ่มจำนวนมหาศาลโดยไม่กระตุ้นปฏิกิริยาภูมิแพ้ที่ทำให้คันตามปกติ ต่างจาก psoriasis (A) ที่มักมีลักษณะ plaque ขอบชัดสีเงินไม่ใช่จากการติดเชื้อ และไม่ระบาดพร้อมกันเป็นกลุ่มแบบนี้"},
+
+{q:"Why is the condition seen in the elderly teacher considered a critical public health issue within the boarding school?",
+o:{A:"It has a high mortality rate due to sepsis",B:"The patient harbors a massive mite burden, making him highly contagious and a source for an outbreak",C:"It is completely resistant to all known anti-parasitic drugs",D:"It requires extensive surgical excision",E:"It can transmit systemic viral infections"},
+a:"B",
+e:"ผู้ป่วย crusted scabies มี<b>จำนวนตัวไรสะสมอยู่บนผิวหนังมหาศาล (มากกว่าหิดทั่วไปนับพันถึงล้านตัว) ทำให้แพร่เชื้อได้ง่ายมากแม้เพียงสัมผัสระยะสั้นหรือผ่านสิ่งของ</b> จึงเป็นแหล่งแพร่ระบาดสำคัญในสถานที่แออัดเช่นหอพัก ไม่ได้มีอัตราตายสูงจากภาวะติดเชื้อในกระแสเลือดโดยตรง ไม่ได้ดื้อยาทุกชนิด ไม่ต้องผ่าตัด และไม่ได้แพร่เชื้อไวรัสระบบใด ๆ"},
+
+{q:"To effectively control the outbreak in the boarding school, which of the following is the most appropriate management strategy?",
+o:{A:"Treat only the students who actively complain of itching",B:"Treat all residents, staff, and close contacts simultaneously (mass treatment), regardless of symptoms",C:"Close the school for a month",D:"Administer prophylactic antibiotics to all students",E:"Treat only the elderly teacher, as he is the primary source"},
+a:"B",
+e:"เนื่องจากผู้สัมผัสที่ยังไม่มีอาการอาจมีไรอยู่แล้วและแพร่เชื้อต่อได้ การควบคุมการระบาดที่ได้ผลคือ<b>รักษาผู้อยู่อาศัย บุคลากร และผู้สัมผัสใกล้ชิดทุกคนพร้อมกัน (mass treatment) โดยไม่ต้องรอให้มีอาการ</b> การรักษาเฉพาะผู้มีอาการ (A) หรือเฉพาะผู้ป่วยรายเดียว (E) จะทำให้เกิดการติดเชื้อกลับไปกลับมา การปิดโรงเรียน (C) ไม่ได้กำจัดไรบนตัวคน และยาปฏิชีวนะ (D) ไม่มีฤทธิ์ต่อไรหิด"},
+
+{q:"Which of the following is a classic anatomic distribution for the pathognomonic \"burrows\" in this condition?",
+o:{A:"Face and scalp",B:"Finger web-spaces, flexor surfaces of the wrists, and the waistline",C:"Palms and soles exclusively",D:"Upper back and chest",E:"Anterior shins"},
+a:"B",
+e:"ตำแหน่งคลาสสิกของ burrow ในหิดคือ <b>ซอกนิ้วมือ ด้านงอของข้อมือ และรอบเอว</b> รวมถึงบริเวณอื่นที่ผิวหนังบางเช่นรักแร้และอวัยวะเพศ โดยมักไม่พบที่ใบหน้าและศีรษะในผู้ใหญ่ (A ผิด ยกเว้นในทารก) ไม่ใช่ฝ่ามือฝ่าเท้าเท่านั้น (C) และไม่ใช่บริเวณหลังส่วนบนหรือหน้าแข้งเป็นหลัก (D, E)"},
+
+{q:"What is the most appropriate treatment regimen for the elderly teacher with the hyperkeratotic variant of this disease?",
+o:{A:"A single application of topical permethrin 5% cream",B:"Multiple doses of oral ivermectin combined with topical permethrin and keratolytics",C:"High-potency topical corticosteroids",D:"Ultraviolet light therapy (NB-UVB)",E:"Oral antihistamines alone"},
+a:"B",
+e:"Crusted scabies มีจำนวนไรมหาศาลและสะเก็ดหนาที่ยาทาซึมเข้าไปไม่ทั่วถึง การรักษาที่เหมาะสมคือ<b>การให้ยา oral ivermectin หลายโดสร่วมกับยาทา permethrin และยาลอกสะเก็ด (keratolytics)</b> เพื่อกำจัดไรให้หมดและลดความหนาของสะเก็ดที่เป็นแหล่งซ่อนตัวของไร การใช้ permethrin ทาเพียงครั้งเดียว (A) ไม่เพียงพอสำหรับ crusted scabies สเตียรอยด์ (C) จะยิ่งกดภูมิคุ้มกันทำให้แย่ลง UVB (D) และยาแก้แพ้อย่างเดียว (E) ไม่ได้ฆ่าไร"},
+
+{q:"How does the pathophysiology and anatomical location of a scabies infestation classically differ from pediculosis (lice)?",
+o:{A:"Scabies mites burrow into the stratum corneum; lice inhabit the hair shafts and clothing seams",B:"Scabies mites live in hair follicles; lice burrow into the dermis",C:"Both organisms burrow deeply into the dermis",D:"Scabies is transmitted via airborne droplets; lice are transmitted by blood",E:"Scabies strictly prefers the scalp; lice strictly prefer the genital region"},
+a:"A",
+e:"ไรหิด <b>Sarcoptes scabiei ขุดโพรงอาศัยอยู่ในชั้น stratum corneum</b> ของผิวหนัง ในขณะที่<b>เหา (Pediculus/Pthirus) อาศัยอยู่ตามเส้นผมหรือตะเข็บเสื้อผ้า</b> โดยไม่ขุดเข้าไปในผิวหนัง ทั้งสองชนิดไม่ได้บุกรุกลึกถึงชั้นหนังแท้ (C ผิด) ไม่ได้แพร่ทางอากาศหรือทางเลือด (D ผิด) และไม่ได้จำกัดตำแหน่งอย่างเคร่งครัดตามที่ระบุใน E"},
+
+{q:"Why is the pruritus associated with this condition characteristically most severe at night?",
+o:{A:"Endogenous cortisol levels drop to zero at night",B:"Mite activity and movement increase due to the warmth of bedding",C:"Melatonin directly induces histamine release in the skin",D:"The parasympathetic nervous system dominates at night, enhancing itch perception",E:"Patients have fewer psychological distractions at night"},
+a:"B",
+e:"อาการคันในหิดมักรุนแรงขึ้นตอนกลางคืนเพราะ <b>ความอบอุ่นจากผ้าห่มและเตียงกระตุ้นให้ไรเคลื่อนไหวและขุดโพรงเพิ่มมากขึ้น</b> ทำให้ปล่อยสารก่อภูมิแพ้มากขึ้นและกระตุ้นอาการคัน แม้ระดับคอร์ติซอลภายในร่างกายจะลดลงตอนกลางคืนตามจังหวะปกติ (ไม่ได้ลดเหลือศูนย์) ซึ่งอาจมีส่วนเสริมเล็กน้อย แต่กลไกหลักคือกิจกรรมของไรที่เพิ่มขึ้น ไม่ใช่จาก melatonin กระตุ้น histamine โดยตรง ระบบประสาทพาราซิมพาเทติก หรือเพียงเพราะไม่มีสิ่งเบี่ยงเบนความสนใจ"},
+];
+
 const parts = [
   {label:"พาร์ท 1", title:"Dermatopathology", subtitle:"แบบฝึกหัดทบทวน · Histopathology Series", topics:topics1, questions:Q1},
   {label:"พาร์ท 2", title:"อาจารย์ละ", subtitle:"Skin Physiology, Development & Clinical Diagnostics", topics:topics2, questions:Q2},
+  {label:"พาร์ท 3", title:"CBD", subtitle:"Common Skin Infections · 6 Clinical Cases (USMLE-style)", topics:topics3, questions:Q3},
 ];
+
 
 /* ================= STATE ================= */
 let currentPart = 0;
