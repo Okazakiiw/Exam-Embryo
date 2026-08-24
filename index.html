@@ -1,812 +1,940 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>แบบฝึกหัดทบทวนก่อนสอบ: Pathology</title>
-    <style>
-        body { font-family: 'Sarabun', sans-serif; background-color: #f4f7f6; color: #333; line-height: 1.6; padding: 20px; }
-        .container { max-width: 900px; margin: auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h1, h2 { text-align: center; color: #2c3e50; }
-        
-        /* Menu Styles */
-        .menu-box { text-align: center; margin-top: 30px; padding-bottom: 20px; }
-        .btn-chapter { display: block; width: 100%; max-width: 500px; margin: 15px auto; padding: 18px; font-size: 1.15em; background: #3498db; color: #fff; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; font-weight: bold; box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3); }
-        .btn-chapter:hover { background: #2980b9; transform: translateY(-2px); }
-        .btn-back { background: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 20px; display: inline-block; font-size: 1em; font-weight: bold; }
-        .btn-back:hover { background: #c0392b; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dermatopathology Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slide-bg:#1b1523;
+  --slide-bg-2:#221a2c;
+  --tissue:#2a2136;
+  --tissue-2:#332841;
+  --hema:#8b7cd6;
+  --hema-deep:#5c4f9e;
+  --eosin:#e2688a;
+  --eosin-deep:#c14b6c;
+  --correct:#4fb894;
+  --correct-deep:#357a63;
+  --paper-ink:#f1ecf7;
+  --ink-dim:#b9aecb;
+  --ink-faint:#7c7091;
+  --border:#3d3049;
+  --gold:#d8b46a;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(ellipse at 20% -10%, rgba(139,124,214,0.18), transparent 45%),
+    radial-gradient(ellipse at 90% 10%, rgba(226,104,138,0.12), transparent 40%),
+    var(--slide-bg);
+  color:var(--paper-ink);
+  font-family:'Source Sans 3', -apple-system, sans-serif;
+  min-height:100vh;
+}
+.display{font-family:'Lora', Georgia, serif;}
 
-        /* Quiz Styles */
-        .question-box { margin-bottom: 25px; padding: 20px; border: 2px solid #e0e0e0; border-radius: 8px; background: #fafafa; transition: 0.3s; }
-        .question-text { font-weight: bold; margin-bottom: 15px; font-size: 1.1em; color: #2c3e50; }
-        .options { list-style-type: none; padding: 0; }
-        .options li { margin-bottom: 10px; }
-        .options label { display: block; padding: 12px; background: #fff; border: 1px solid #ccc; border-radius: 5px; cursor: pointer; transition: 0.2s; }
-        .options label:hover:not(.disabled) { background: #e9ecef; }
-        .options label.disabled { cursor: not-allowed; }
-        input[type="radio"] { margin-right: 10px; cursor: inherit; }
-        
-        .explanation { display: none; margin-top: 15px; padding: 15px; border-radius: 5px; font-size: 0.95em; }
-        .correct-box { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
-        .incorrect-box { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
-        
-        .label-correct { background-color: #d4edda !important; border-color: #28a745 !important; font-weight: bold; color: #155724; }
-        .label-incorrect { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; text-decoration: line-through; }
+/* ---------- utility ---------- */
+.hidden{display:none !important;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--eosin);color:#1b1523;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:var(--slide-bg-2);}
+::-webkit-scrollbar-thumb{background:var(--tissue-2);border-radius:6px;}
 
-        .progress-bar { position: sticky; top: 0; background: #fff; padding: 15px; border-bottom: 2px solid #eee; margin-bottom: 20px; z-index: 100; font-weight: bold; font-size: 1.2em; text-align: center; color: #3498db; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .result-summary { font-size: 1.5em; text-align: center; font-weight: bold; margin-top: 30px; display: none; padding: 20px; background: #d1ecf1; border-radius: 8px; border: 1px solid #bee5eb; color: #0c5460; }
-    </style>
+/* ================= COVER PAGE ================= */
+#cover{
+  max-width:920px;
+  margin:0 auto;
+  padding:64px 24px 80px;
+}
+.brand-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:36px;
+}
+.brand-dot{
+  width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--eosin), var(--eosin-deep));
+  box-shadow:0 0 0 5px rgba(226,104,138,0.12);
+}
+.brand-label{
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-size:12px;
+  color:var(--ink-faint);
+  font-weight:600;
+}
+.cover-title{
+  font-size:clamp(38px,6vw,58px);
+  line-height:1.08;
+  margin:0 0 10px;
+  font-weight:700;
+  color:var(--paper-ink);
+}
+.cover-title em{
+  font-style:italic;
+  color:var(--hema);
+}
+.cover-sub{
+  font-size:16px;
+  color:var(--ink-dim);
+  max-width:560px;
+  line-height:1.7;
+  margin:0 0 40px;
+}
+.stat-row{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.stat-chip{
+  background:var(--tissue);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 22px;
+  min-width:120px;
+}
+.stat-num{
+  font-family:'Lora',serif;
+  font-size:28px;
+  font-weight:700;
+  color:var(--gold);
+}
+.stat-lab{
+  font-size:12px;
+  color:var(--ink-faint);
+  margin-top:2px;
+}
+.start-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(135deg, var(--eosin), var(--eosin-deep));
+  color:#20121a;
+  font-weight:700;
+  font-size:16px;
+  border:none;
+  padding:16px 28px;
+  border-radius:12px;
+  box-shadow:0 10px 30px -10px rgba(226,104,138,0.55);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(226,104,138,0.7);}
+.start-btn:active{transform:translateY(0);}
+
+.section-label{
+  margin:56px 0 18px;
+  font-size:13px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.section-label::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--border);
+}
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:12px;
+}
+.topic-card{
+  text-align:left;
+  background:var(--tissue);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px 18px;
+  color:var(--paper-ink);
+  position:relative;
+  overflow:hidden;
+  transition:border-color .15s ease, background .15s ease;
+}
+.topic-card:hover{border-color:var(--hema);background:var(--tissue-2);}
+.topic-card .tnum{
+  font-family:'Lora',serif;
+  font-size:13px;
+  color:var(--hema);
+  font-weight:600;
+  margin-bottom:6px;
+  display:block;
+}
+.topic-card .tname{
+  font-size:15px;
+  font-weight:600;
+  line-height:1.35;
+}
+.topic-card .trange{
+  margin-top:8px;
+  font-size:12px;
+  color:var(--ink-faint);
+}
+.cover-footer{
+  margin-top:60px;
+  font-size:13px;
+  color:var(--ink-faint);
+  line-height:1.7;
+  border-top:1px solid var(--border);
+  padding-top:22px;
+}
+
+/* ================= EXAM PAGE ================= */
+#exam{
+  display:none;
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px 20px 60px;
+}
+.exam-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.back-link{
+  background:none;
+  border:1px solid var(--border);
+  color:var(--ink-dim);
+  padding:9px 14px;
+  border-radius:9px;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.back-link:hover{border-color:var(--hema);color:var(--paper-ink);}
+.progress-wrap{
+  flex:1;
+  min-width:200px;
+  max-width:360px;
+}
+.progress-track{
+  height:7px;
+  border-radius:6px;
+  background:var(--tissue);
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--hema), var(--eosin));
+  width:0%;
+  transition:width .25s ease;
+}
+.progress-txt{
+  font-size:12px;
+  color:var(--ink-faint);
+  margin-top:6px;
+}
+.score-chip{
+  font-size:13px;
+  color:var(--ink-dim);
+  background:var(--tissue);
+  border:1px solid var(--border);
+  padding:9px 14px;
+  border-radius:9px;
+}
+.score-chip b{color:var(--correct);}
+.score-chip .wrong-n{color:var(--eosin);}
+
+.exam-layout{
+  display:grid;
+  grid-template-columns:250px 1fr;
+  gap:22px;
+  align-items:start;
+}
+@media (max-width:840px){
+  .exam-layout{grid-template-columns:1fr;}
+  .qnav{order:2;}
+  .qmain{order:1;}
+}
+
+.qnav{
+  background:var(--tissue);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  position:sticky;
+  top:16px;
+}
+.qnav-title{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--ink-faint);
+  margin-bottom:12px;
+  font-weight:600;
+}
+.qnav-legend{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:11px;
+  color:var(--ink-faint);
+  margin-bottom:14px;
+}
+.leg-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+.qgrid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:7px;
+  max-height:420px;
+  overflow-y:auto;
+  padding-right:2px;
+}
+@media (max-width:840px){
+  .qgrid{grid-template-columns:repeat(10,1fr);max-height:none;}
+}
+.qbtn{
+  aspect-ratio:1/1;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--slide-bg-2);
+  color:var(--ink-dim);
+  font-size:12px;
+  font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.qbtn.current{outline:2px solid var(--gold);outline-offset:1px;}
+.qbtn.answered-correct{background:rgba(79,184,148,0.18);border-color:var(--correct);color:var(--correct);}
+.qbtn.answered-wrong{background:rgba(226,104,138,0.18);border-color:var(--eosin);color:var(--eosin);}
+.qbtn:hover{border-color:var(--hema);}
+
+.qmain{
+  background:var(--tissue);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px 32px 32px;
+  min-height:420px;
+}
+@media (max-width:600px){.qmain{padding:22px 18px 26px;}}
+.qmain-topic{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--hema);
+  font-weight:700;
+  margin-bottom:10px;
+}
+.qmain-num{
+  font-family:'Lora',serif;
+  font-size:15px;
+  color:var(--ink-faint);
+  margin-bottom:4px;
+}
+.qmain-text{
+  font-size:17px;
+  line-height:1.65;
+  color:var(--paper-ink);
+  margin-bottom:22px;
+  white-space:pre-line;
+}
+.opt{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  width:100%;
+  text-align:left;
+  background:var(--slide-bg-2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:13px 16px;
+  margin-bottom:10px;
+  color:var(--paper-ink);
+  font-size:14.5px;
+  line-height:1.5;
+  transition:border-color .15s ease, background .15s ease;
+}
+.opt:hover:not(.locked){border-color:var(--hema);background:var(--tissue-2);}
+.opt .optkey{
+  flex:0 0 auto;
+  width:24px;height:24px;
+  border-radius:50%;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--ink-faint);
+}
+.opt.selected .optkey{border-color:var(--hema);color:var(--hema);}
+.opt.correct-opt{border-color:var(--correct);background:rgba(79,184,148,0.13);}
+.opt.correct-opt .optkey{background:var(--correct);border-color:var(--correct);color:#0f2a20;}
+.opt.wrong-opt{border-color:var(--eosin);background:rgba(226,104,138,0.13);}
+.opt.wrong-opt .optkey{background:var(--eosin);border-color:var(--eosin);color:#3a0f1c;}
+
+.submit-row{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:none;
+  border-radius:10px;
+  padding:12px 20px;
+  font-size:14px;
+  font-weight:600;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--hema), var(--hema-deep));
+  color:#fff;
+}
+.btn-primary:disabled{opacity:.4;cursor:default;}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--ink-dim);
+}
+.btn-ghost:hover{border-color:var(--hema);color:var(--paper-ink);}
+
+.explain-box{
+  margin-top:20px;
+  border-radius:14px;
+  padding:18px 20px;
+  border:1px solid var(--border);
+  background:var(--slide-bg-2);
+  display:none;
+}
+.explain-box.show{display:block;}
+.explain-verdict{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-weight:700;
+  font-size:13px;
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:12px;
+}
+.explain-verdict.ok{background:rgba(79,184,148,0.18);color:var(--correct);}
+.explain-verdict.no{background:rgba(226,104,138,0.18);color:var(--eosin);}
+.explain-body{
+  font-size:14.5px;
+  line-height:1.85;
+  color:var(--paper-ink);
+}
+.explain-body b{color:var(--gold);}
+
+.nav-row{
+  display:flex;
+  justify-content:space-between;
+  margin-top:26px;
+  gap:10px;
+}
+</style>
 </head>
 <body>
 
-<div id="menu-section" class="container">
-    <h1>📝 แบบฝึกหัดทบทวนก่อนสอบ</h1>
-    <h2>วิชาพยาธิวิทยา (Pathology)</h2>
-    <div class="menu-box">
-        <button class="btn-chapter" onclick="loadChapter(1)">บทที่ 27 </button>
-        <button class="btn-chapter" onclick="loadChapter(2)">บทที่ 26 </button>
-        <button class="btn-chapter" onclick="loadChapter(3)">บทที่ 24-25 </button>
-        <button class="btn-chapter" onclick="loadChapter(4)">บทที่ 33 </button>
-    </div>
+<!-- ============ PAGE 1: COVER / MENU ============ -->
+<div id="cover">
+  <div class="brand-row">
+    <span class="brand-dot"></span>
+    <span class="brand-label">แบบฝึกหัดทบทวน · Histopathology Series</span>
+  </div>
+  <h1 class="cover-title display">Dermato<em>pathology</em><br>Review</h1>
+  <p class="cover-sub">ทบทวนพยาธิวิทยาของผิวหนัง 50 ข้อ ครอบคลุม 10 หัวข้อหลัก ตั้งแต่ความผิดปกติของการเจริญของหนังกำพร้า
+  ไปจนถึงเนื้องอกร้ายของหนังกำพร้า พร้อมเฉลยและคำอธิบายภาษาไทยทีละข้อ</p>
+
+  <div class="stat-row">
+    <div class="stat-chip"><div class="stat-num">50</div><div class="stat-lab">ข้อสอบทั้งหมด</div></div>
+    <div class="stat-chip"><div class="stat-num">10</div><div class="stat-lab">หัวข้อ</div></div>
+    <div class="stat-chip"><div class="stat-num">A–E</div><div class="stat-lab">เลือกตอบ 5 ตัวเลือก</div></div>
+  </div>
+
+  <button class="start-btn" onclick="startExam(0)">
+    เริ่มทำข้อสอบทั้งหมด →
+  </button>
+
+  <div class="section-label">เลือกทำเป็นหัวข้อ</div>
+  <div class="topic-grid" id="topicGrid"></div>
+
+  <div class="cover-footer">
+    กดที่หัวข้อใดก็ได้เพื่อเริ่มทำจากข้อแรกของหัวข้อนั้น หรือกด "เริ่มทำข้อสอบทั้งหมด" เพื่อเริ่มจากข้อ 1 —
+    เมื่อเข้าสู่หน้าข้อสอบแล้ว สามารถกดเลือกทำข้อไหนก่อนก็ได้จากแผงหมายเลขข้อด้านซ้าย
+  </div>
 </div>
 
-<div id="quiz-section" class="container" style="display: none;">
-    <button class="btn-back" onclick="backToMenu()">⬅ กลับไปหน้าเลือกบท</button>
-    <h2 id="chapter-title" style="color:#2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px;"></h2>
-    
-    <div class="progress-bar" id="score-tracker"></div>
+<!-- ============ PAGE 2: EXAM ============ -->
+<div id="exam">
+  <div class="exam-top">
+    <button class="back-link" onclick="goCover()">← กลับหน้าเมนู</button>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-txt" id="progressTxt">ทำแล้ว 0 / 50 ข้อ</div>
+    </div>
+    <div class="score-chip">ถูก <b id="correctCount">0</b> · ผิด <span class="wrong-n" id="wrongCount">0</span></div>
+  </div>
 
-    <div id="quiz-container"></div>
-    <div class="result-summary" id="result-summary"></div>
+  <div class="exam-layout">
+    <div class="qnav">
+      <div class="qnav-title">ข้อสอบ (เลือกทำข้อใดก่อนก็ได้)</div>
+      <div class="qnav-legend">
+        <span><span class="leg-dot" style="background:var(--correct)"></span>ถูก</span>
+        <span><span class="leg-dot" style="background:var(--eosin)"></span>ผิด</span>
+        <span><span class="leg-dot" style="background:var(--slide-bg-2);border:1px solid var(--border)"></span>ยังไม่ทำ</span>
+      </div>
+      <div class="qgrid" id="qgrid"></div>
+    </div>
+
+    <div class="qmain">
+      <div class="qmain-topic" id="qTopic"></div>
+      <div class="qmain-num display" id="qNum"></div>
+      <div class="qmain-text" id="qText"></div>
+      <div id="optList"></div>
+
+      <div class="submit-row">
+        <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()" disabled>ตรวจคำตอบ</button>
+        <button class="btn btn-ghost" onclick="clearAnswer()">ล้างคำตอบ</button>
+      </div>
+
+      <div class="explain-box" id="explainBox">
+        <div class="explain-verdict" id="explainVerdict"></div>
+        <div class="explain-body" id="explainBody"></div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevQ()">← ข้อก่อนหน้า</button>
+        <button class="btn btn-ghost" onclick="nextQ()">ข้อถัดไป →</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
-    // ==========================================
-    // ฐานข้อมูลข้อสอบ บทที่ 1
-    // ==========================================
-    const chapter1Data = [
-        {
-            question: "1. A 34-year-old man is brought to the emergency department with hydrophobia, agitation, and difficulty swallowing three weeks after being bitten by a stray dog. He dies shortly after admission. On histopathologic examination of the brain, which finding is most characteristic of his infection?[cite: 3]",
-            options: [
-                "(A) Intracytoplasmic inclusions within neurons",
-                "(B) Intranuclear inclusions within neurons",
-                "(C) Intracytoplasmic inclusions within astrocytes",
-                "(D) Intranuclear inclusions within endothelium",
-                "(E) Intracytoplasmic inclusions within microglia"
-            ],
-            correctAnswer: 0, // A
-            explanation: "เฉลย: ตอบ (A)\nคำอธิบาย: โจทย์คือ rabies (โดนหมากัด + hydrophobia + encephalitis) พยาธิสภาพเฉพาะคือ 'Negri bodies' = inclusion body ทรงกลม/รี อยู่ใน 'cytoplasm ของ neuron' → intracytoplasmic ในเซลล์ประสาท จำกฎ: rabies = intraCYTOplasmic, ในเซลล์ NEURON[cite: 3]"
-        },
-        {
-            question: "2. In a plaque assay, 0.1 mL of a virus stock diluted to ten to the negative sixth is added to a cell monolayer, and 25 distinct plaques are counted after staining. What is the titer of the original undiluted stock?[cite: 3]",
-            options: [
-                "(A) 2.5 x 10^6 PFU/mL",
-                "(B) 2.5 x 10^7 PFU/mL",
-                "(C) 2.5 x 10^9 PFU/mL",
-                "(D) 2.5 x 10^8 PFU/mL",
-                "(E) 2.5 x 10^5 PFU/mL"
-            ],
-            correctAnswer: 3, // D
-            explanation: "เฉลย: ตอบ (D)\nคำอธิบาย: สูตร PFU/mL = (จำนวน plaque x dilution factor) / ปริมาตร inoculum = (25 x 10^6) / 0.1 mL = 25 x 10^7 = 2.5 x 10^8 PFU/mL[cite: 3]"
-        },
-        {
-            question: "3. A virology laboratory needs a cell line that is immortalized and can be passaged indefinitely for continuous propagation of a virus. Which of the following cell preparations is most appropriate for this purpose?[cite: 3]",
-            options: [
-                "(A) Primary rhesus monkey kidney cells",
-                "(B) Human embryonic skin fibroblast cells",
-                "(C) Freshly isolated human amnion cells",
-                "(D) Human diploid embryonic lung cells",
-                "(E) HeLa human cervical carcinoma cells"
-            ],
-            correctAnswer: 4, // E
-            explanation: "เฉลย: ตอบ (E)\nคำอธิบาย: 'immortalized + passage ได้ไม่จำกัด' = Continuous cell line มาจาก tumor cell → HeLa, Vero, Hep-2, LLC-MK2 ดังนั้น HeLa (cervical carcinoma) จึงตรงที่สุด[cite: 3]"
-        },
-        {
-            question: "4. In a hemagglutination inhibition assay for influenza, patient serum is mixed with virus and red blood cells in a microtiter well. The red cells settle into a compact button at the bottom of the well. Which interpretation of this well is correct?[cite: 3]",
-            options: [
-                "(A) The virus lacks a functional hemagglutinin",
-                "(B) The red blood cells have completely lysed",
-                "(C) The serum contains antibody against the virus",
-                "(D) The antigen and the antibody are both absent",
-                "(E) The virus is present without any antibody"
-            ],
-            correctAnswer: 2, // C
-            explanation: "เฉลย: ตอบ (C)\nคำอธิบาย: RBC จมเป็น 'button' = Inhibition = มี antibody เพราะ Ab ในซีรัมไปบล็อกไวรัสไว้ ไวรัสเลยจับ RBC ไม่ได้ → RBC ไม่กระจาย จมรวมเป็นจุด[cite: 3]"
-        },
-        {
-            question: "5. A laboratory propagates influenza virus in embryonated chicken eggs to obtain a high yield of virus for vaccine production. Into which site should the virus be inoculated to achieve maximal propagation for this purpose?[cite: 3]",
-            options: [
-                "(A) Inoculation into the yolk sac",
-                "(B) Inoculation into the allantoic cavity",
-                "(C) Inoculation onto the chorioallantoic membrane",
-                "(D) Inoculation into the amniotic cavity",
-                "(E) Inoculation into the embryo body"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: ตอบ (B)\nคำอธิบาย: Influenza เลี้ยงในไข่ได้ 2 ที่ คือ amniotic และ allantoic 'Amniotic' = ใช้แยกเชื้อครั้งแรก, 'Allantoic' = ใช้ผลิตไวรัสปริมาณมาก (vaccine / high-yield) โจทย์เน้น high yield เพื่อผลิตวัคซีน → ตอบ allantoic cavity[cite: 3]"
-        },
-        {
-            question: "6. A laboratory develops a molecular assay to detect dengue virus, an RNA virus, from patient serum. A reverse transcription step must be performed before the amplification cycles. What is the reason this preliminary step is required?[cite: 3]",
-            options: [
-                "(A) The DNA polymerase acts only on a DNA template",
-                "(B) The primers cannot bind single stranded viral RNA",
-                "(C) The viral RNA is destroyed by the heating cycles",
-                "(D) The fluorescent probe detects only DNA molecules",
-                "(E) The RNA genome cannot be separated into two strands"
-            ],
-            correctAnswer: 0, // A
-            explanation: "เฉลย: ตอบ (A)\nคำอธิบาย: Taq DNA polymerase ทำงานได้เฉพาะกับ 'DNA template' ดังนั้น RNA virus ต้องแปลง RNA -> cDNA ด้วย reverse transcriptase ก่อน แล้วจึงเข้าสู่ PCR ปกติ = RT-PCR[cite: 3]"
-        },
-        {
-            question: "7. A patient presents with an acute febrile illness. An acute-phase serum and a convalescent-phase serum collected two weeks apart are tested, and the antibody titer rises from 1:16 to 1:64. Which conclusion is best supported by this result?[cite: 3]",
-            options: [
-                "(A) The patient was vaccinated in the distant past",
-                "(B) The antibody is nonspecific and cross reacting",
-                "(C) The patient has immunity from a remote infection",
-                "(D) The patient has a recent infection by the agent",
-                "(E) The result reflects maternally derived antibody"
-            ],
-            correctAnswer: 3, // D
-            explanation: "เฉลย: ตอบ (D)\nคำอธิบาย: Titer เพิ่ม 1:16 -> 1:64 = เพิ่มขึ้น 4 เท่า (4-fold rising) ใน paired serum = หลักฐานของ 'การติดเชื้อเฉียบพลัน/เร็วๆ นี้'[cite: 3]"
-        },
-        {
-            question: "8. A respiratory specimen is inoculated onto a cell monolayer. Several days later, guinea pig red blood cells are added to the culture and are observed to adhere to the surface of the cultured cells. What does this finding most likely indicate?[cite: 3]",
-            options: [
-                "(A) The cell monolayer has been completely lysed",
-                "(B) Interferon has blocked further viral spread",
-                "(C) Infected cells express surface viral hemagglutinin",
-                "(D) Antibody has neutralized the free viral particles",
-                "(E) Viral plaques have formed within the monolayer"
-            ],
-            correctAnswer: 2, // C
-            explanation: "เฉลย: ตอบ (C)\nคำอธิบาย: RBC มาเกาะผิวเซลล์เพาะเลี้ยง = Hemadsorption เกิดเพราะเซลล์ติดเชื้อสร้าง hemagglutinin โผล่ที่ผิวเซลล์ พบใน Orthomyxovirus (influenza) และ Paramyxovirus[cite: 3]"
-        },
-        {
-            question: "9. A patient with an acute dengue infection has serum tested by capture ELISA, and the ratio of IgM to IgG is calculated to be 0.8. Which interpretation of this laboratory result is correct?[cite: 3]",
-            options: [
-                "(A) This indicates a primary dengue virus infection",
-                "(B) This indicates prior vaccination against dengue",
-                "(C) This indicates the absence of dengue infection",
-                "(D) This indicates an acute chikungunya coinfection",
-                "(E) This indicates a secondary dengue virus infection"
-            ],
-            correctAnswer: 4, // E
-            explanation: "เฉลย: ตอบ (E)\nคำอธิบาย: เกณฑ์ IgM/IgG ratio ของ dengue: ratio >= 1.2 = Primary infection, ratio < 1.2 = Secondary infection โจทย์ ratio = 0.8 (< 1.2) -> Secondary dengue[cite: 3]"
-        },
-        {
-            question: "10. A screening enzyme immunoassay for HIV is repeatedly reactive in a blood donor. According to the classic diagnostic algorithm, which method confirms the result by detecting antibodies against individual viral proteins?[cite: 3]",
-            options: [
-                "(A) Nucleic acid hybridization on a blot",
-                "(B) Western blot immunoblotting technique",
-                "(C) Latex particle agglutination testing",
-                "(D) Hemagglutination inhibition testing",
-                "(E) Neutralization assay in cell culture"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: ตอบ (B)\nคำอธิบาย: ตามอัลกอริทึมคลาสสิกในเลคเชอร์: screening EIA reactive -> ยืนยันด้วย 'Western blot' โดยดู band ของโปรตีนจำเพาะ HIV เช่น gp160, gp120, p24 (ตรวจ antibody ต่อโปรตีนแต่ละตัว)[cite: 3]"
-        }
-    ];
-
-    // ==========================================
-    // ฐานข้อมูลข้อสอบ บทที่ 2
-    // ==========================================
-    const chapter2Data = [
-       {
-        question: "1. A 3-year-old boy develops acute watery diarrhea and vomiting. Stool electron microscopy reveals a naked virus with a wheel-like appearance and a segmented double-stranded RNA genome. Purified genome from this virus, when introduced into cells alone, fails to produce new virions. Which single feature best explains why the naked genome is not infectious on its own?[cite: 4]",
-        options: [
-            "A. The genome must first integrate into the host chromosome",
-            "B. The virion carries its own polymerase needed to begin synthesis",
-            "C. The genome is identical in sense to host messenger RNA",
-            "D. The genome is translated directly by host ribosomes",
-            "E. The virus depends on a helper virus to complete replication"
-        ],
-        correctAnswer: 1, // B
-        explanation: "เฉลย: ตอบ B\nคำอธิบาย: ไวรัสในเคสคือ Rotavirus (naked, wheel-like, dsRNA แบบท่อน) จีโนม dsRNA ไม่สามารถให้ ribosome ของคนอ่านได้โดยตรง ต้องอาศัย viral RdRp สร้าง mRNA ก่อน ดังนั้นไวรัสต้อง 'พก' polymerase ติดมาในอนุภาคเอง จีโนมเปล่าๆ จึงไม่ติดเชื้อ[cite: 4]"
-    },
-    {
-        question: "2. A researcher compares two respiratory viruses. Virus X can be translated immediately upon entry, and its isolated genome alone is infectious. Virus Y is not infectious as naked genome and its genome serves as a template first. Which pairing correctly classifies these two viruses by Baltimore group?[cite: 4]",
-        options: [
-            "A. Virus X is negative-sense RNA, Virus Y is positive-sense RNA",
-            "B. Virus X is double-stranded DNA, Virus Y is single-stranded DNA",
-            "C. Virus X is positive-sense RNA, Virus Y is negative-sense RNA",
-            "D. Virus X is double-stranded RNA, Virus Y is positive-sense RNA",
-            "E. Virus X is single-stranded DNA, Virus Y is double-stranded DNA"
-        ],
-        correctAnswer: 2, // C
-        explanation: "เฉลย: ตอบ C\nคำอธิบาย: Virus X แปลได้ทันทีและจีโนมเปล่าติดเชื้อได้ = positive-sense ssRNA (จีโนมทำหน้าที่เป็น mRNA เลย) ส่วน Virus Y ต้องใช้จีโนมเป็น template ก่อน = negative-sense ssRNA (ต้องสร้างสาย + ก่อนด้วย RdRp)[cite: 4]"
-    },
-    {
-        question: "3. A 45-year-old man is diagnosed with chronic hepatitis B. Laboratory studies show the virus has a partially double-stranded DNA genome yet uses reverse transcriptase during its life cycle. Which statement about the replication of this virus is most accurate?[cite: 4]",
-        options: [
-            "A. Its RNA genome is copied into DNA by an enzyme called integrase",
-            "B. Its DNA is transcribed into an RNA intermediate reverse-copied to DNA",
-            "C. Its genome is directly translated without any RNA intermediate",
-            "D. Its replication occurs entirely by semiconservative DNA copying",
-            "E. Its capsid enzyme transcribes viral DNA within the cytoplasm only"
-        ],
-        correctAnswer: 1, // B
-        explanation: "เฉลย: ตอบ B\nคำอธิบาย: Hepadnavirus (HBV): DNA ถูก transcribe เป็น RNA intermediate (pgRNA) แล้ว reverse transcriptase คัดลอกกลับเป็น DNA[cite: 4]"
-    },
-    {
-        question: "4. During an influenza pandemic, a novel strain arises after avian and human viruses co-infect a single pig cell, producing progeny carrying gene segments from both parental viruses. Which property of the viral genome is the essential prerequisite for this mechanism?[cite: 4]",
-        options: [
-            "A. The genome exists as multiple separate segments",
-            "B. The genome is a continuous single-stranded molecule",
-            "C. The genome undergoes reverse transcription each cycle",
-            "D. The genome integrates permanently into host chromosomes",
-            "E. The genome is protected by a rigid complex-symmetry capsid"
-        ],
-        correctAnswer: 0, // A
-        explanation: "เฉลย: ตอบ A\nคำอธิบาย: การที่ยีนจากไวรัส 2 ตัวมารวมกันได้ (reassortment → antigenic shift) เกิดได้เพราะจีโนมของ influenza เป็น 'ท่อนแยกหลายท่อน' (segmented) ท่อนจึงสลับข้ามสายพันธุ์ได้[cite: 4]"
-    },
-    {
-        question: "5. A newborn presents with jaundice, hepatosplenomegaly, and periventricular calcifications. Histology of infected cells shows large basophilic intranuclear inclusions resembling an owl's eye. The mother had no symptoms during pregnancy. Which route of transmission most likely delivered this pathogen to the infant?[cite: 4]",
-        options: [
-            "A. Fecal-oral ingestion of contaminated water after birth",
-            "B. Direct inoculation across the placenta before birth",
-            "C. Respiratory droplet inhalation in the nursery ward",
-            "D. An arthropod bite transmitting the agent to the infant",
-            "E. Sexual contact serving as the source of the infection"
-        ],
-        correctAnswer: 1, // B
-        explanation: "เฉลย: ตอบ B\nคำอธิบาย: Owl's eye inclusion = Cytomegalovirus (CMV) เป็นสาเหตุ congenital infection ที่พบบ่อย แพร่แบบ vertical ผ่านรก (transplacental) ก่อนคลอด[cite: 4]"
-    },
-    {
-        question: "6. A virologist studies a candidate drug that selectively inhibits RNA-dependent RNA polymerase. The compound shows low toxicity to human cells in culture. Which statement best explains the low host toxicity, and which viral group would this drug fail to inhibit?[cite: 4]",
-        options: [
-            "A. Humans lack this enzyme, so it spares double-stranded DNA viruses",
-            "B. Humans have abundant enzyme, so it spares positive-sense viruses",
-            "C. This enzyme mirrors a human enzyme, so all viruses are inhibited",
-            "D. This enzyme performs reverse transcription, so it spares retroviruses",
-            "E. Humans lack this enzyme, so it fails against positive-sense viruses"
-        ],
-        correctAnswer: 0, // A
-        explanation: "เฉลย: ตอบ A\nคำอธิบาย: คนไม่มี RdRp ยาที่ยับยั้ง RdRp จึงจำเพาะต่อไวรัสและพิษต่อเซลล์คนต่ำ (selective toxicity) และยาจะ 'ไม่ออกฤทธิ์' ต่อไวรัสที่ไม่ใช้ RdRp เช่น dsDNA virus[cite: 4]"
-    },
-    {
-        question: "7. A 20-year-old woman has a painful vesicular rash on her lip that recurs several times per year, especially during stress. Plotting virus production over time would show recurring peaks separated by periods of no detectable virus. Which pattern of infection does this represent, and which virus shares the same pattern?[cite: 4]",
-        options: [
-            "A. Slow infection that shares its pattern with the AIDS virus",
-            "B. Latent-reactivating infection sharing its pattern with chickenpox virus",
-            "C. Acute infection that shares its pattern with the rotavirus",
-            "D. Chronic infection that shares its pattern with hepatitis C virus",
-            "E. Persistent infection sharing its pattern with the measles virus"
-        ],
-        correctAnswer: 1, // B
-        explanation: "เฉลย: ตอบ B\nคำอธิบาย: รอยโรคเริมที่ปากกลับเป็นซ้ำเวลาเครียด = HSV รูปแบบ latent-reactivating (กราฟ peak ซ้ำเป็นระลอก คั่นด้วยช่วงตรวจไม่พบไวรัส) ไวรัสที่อยู่กลุ่มเดียวกันคือ VZV (chickenpox/shingles)[cite: 4]"
-    },
-    {
-        question: "8. An experiment tracks a bacteriophage after it injects DNA into a bacterium. Instead of immediately producing new phages, the phage DNA becomes inserted into the bacterial chromosome and is copied along with it through many rounds of binary fission. Which term best describes this phase of the phage life cycle?[cite: 4]",
-        options: [
-            "A. The lytic cycle driven by an aggressively virulent phage",
-            "B. The lysogenic cycle established by an integrated temperate phage",
-            "C. The eclipse phase during which no genome has yet entered",
-            "D. The maturation phase producing fully infectious particles",
-            "E. The budding release that spares the host from destruction"
-        ],
-        correctAnswer: 1, // B
-        explanation: "เฉลย: ตอบ B\nคำอธิบาย: phage DNA แทรกเข้า chromosome ของแบคทีเรียแล้วถูกคัดลอกไปพร้อมการแบ่งตัว = lysogenic cycle โดย temperate phage (DNA ที่แทรกเรียก prophage)[cite: 4]"
-    },
-    {
-        question: "9. A patient acquires a fatal progressive neurologic disease. Brain biopsy shows spongiform change with no inflammatory infiltrate, and no nucleic acid is recovered from the infectious material despite extensive testing. The agent resists treatments that normally destroy nucleic acids. Which description best fits the responsible agent?[cite: 4]",
-        options: [
-            "A. A small circular RNA molecule that replicates in plant hosts",
-            "B. A misfolded proteinaceous particle lacking any nucleic acid",
-            "C. A defective virus that requires a helper virus to replicate",
-            "D. An enveloped virus released slowly by continuous budding",
-            "E. A naked virus that persists silently as a nuclear episome"
-        ],
-        correctAnswer: 1, // B
-        explanation: "เฉลย: ตอบ B\nคำอธิบาย: โรคสมองเสื่อมแบบ spongiform ไม่มี inflammation ตรวจไม่พบกรดนิวคลีอิก และทนต่อการทำลาย nucleic acid = Prion (โปรตีนก่อโรคที่ไม่มีกรดนิวคลีอิก) เช่น CJD, BSE[cite: 4]"
-    },
-    {
-        question: "10. A study measures the growth of a virus in a single infection cycle. Early after entry, no infectious particles can be detected inside the cell even though the virus is present. The investigator labels this the period before any infectious virions have yet been assembled. Which term correctly names this specific interval?[cite: 4]",
-        options: [
-            "A. The latent period ending when progeny are released outside",
-            "B. The rise period during which extracellular titers climb",
-            "C. The eclipse period before infectious particles are detectable",
-            "D. The maturation period converting particles to infectious form",
-            "E. The adsorption period when virions first attach to receptors"
-        ],
-        correctAnswer: 2, // C
-        explanation: "เฉลย: ตอบ C\nคำอธิบาย: ช่วงที่ไวรัสเข้าเซลล์แล้วแต่ยังตรวจไม่พบอนุภาคติดเชื้อ = eclipse period ต้องแยกจาก latent period ซึ่งนับตั้งแต่ไวรัสเข้าจน progeny ตัวแรกถูกปล่อยออกนอกเซลล์ Eclipse สั้นกว่าและอยู่ภายใน latent period[cite: 4]"
-    }
+/* ================= DATA ================= */
+const topics = [
+  {name:"Disorders of Epidermal Maturation", range:[1,2]},
+  {name:"Acute Inflammatory Dermatoses", range:[3,7]},
+  {name:"Chronic Inflammatory Dermatoses", range:[8,13]},
+  {name:"Blistering (Bullous) Diseases", range:[14,19]},
+  {name:"Disorders of Epidermal Appendages", range:[20,23]},
+  {name:"Panniculitis", range:[24,26]},
+  {name:"Infections", range:[27,32]},
+  {name:"Disorders of Pigmentation and Melanocytes", range:[33,40]},
+  {name:"Benign Epithelial Tumors", range:[41,45]},
+  {name:"Premalignant and Malignant Epidermal Tumors", range:[46,50]},
 ];
-    const chapter3Data = [
-           {
-            question: "1. A 45-year-old man with poorly controlled diabetes presents with progressive facial pain, periorbital swelling, and black necrotic eschar on his hard palate. CT scan reveals erosion into the maxillary sinus. Biopsy shows broad, ribbon-like, pauciseptate hyphae with irregular branching at wide angles. Which of the following organisms is most likely responsible?[cite: 5]",
-            options: [
-                "A. Aspergillus fumigatus",
-                "B. Fusarium solani",
-                "C. Rhizopus oryzae",
-                "D. Scedosporium apiospermum",
-                "E. Cladophialophora bantiana"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Rhizopus oryzae\nคำอธิบาย: ผู้ป่วยเบาหวานที่มี rhinocerebral mucormycosis เป็นลักษณะเฉพาะของเชื้อรากลุ่ม Mucorales โดยเฉพาะ Rhizopus spp. ลักษณะทาง histology คือ hyphae แบบ non-septate (coenocytic/pauciseptate), กว้าง, ribbon-like, แตกกิ่งแบบมุมกว้าง (wide-angle branching) ต่างจาก Aspergillus ที่มี septate hyphae แตกกิ่งแบบ dichotomous 45 องศา Risk factor สำคัญ: DM, immunosuppression, neutropenia[cite: 5]"
-        },
-        {
-            question: "2. A 32-year-old HIV-positive man from northern Thailand with a CD4 count of 35 cells/mm3 presents with fever, weight loss, and multiple umbilicated papules resembling molluscum contagiosum on his face and trunk. Touch preparation from a skin lesion reveals intracellular organisms that reproduce by binary fission with a central septum. Which organism is most likely responsible for this clinical presentation?[cite: 5]",
-            options: [
-                "A. Histoplasma capsulatum",
-                "B. Cryptococcus neoformans",
-                "C. Talaromyces marneffei",
-                "D. Sporothrix schenckii",
-                "E. Blastomyces dermatitidis"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Talaromyces marneffei\nคำอธิบาย: ผู้ป่วย HIV ที่ CD4 ต่ำมาก จากภาคเหนือของไทย มีตุ่มคล้าย molluscum contagiosum เป็นลักษณะเฉพาะของ talaromycosis จุดสำคัญ: T. marneffei เป็น dimorphic fungus ตัวเดียวที่สืบพันธุ์แบบ binary fission (fission yeast) มี central septum ไม่ใช่ budding[cite: 5]"
-        },
-        {
-            question: "3. A 28-year-old gardener presents with a painless nodule on his right index finger that developed two weeks after a thorn prick. Over the next month, similar nodules appeared along the lymphatic drainage of the arm. Tissue culture at 37 degrees Celsius shows cigar-shaped budding yeast cells. Which of the following best describes the mold-phase morphology of this organism in the environment at 25 degrees Celsius?[cite: 5]",
-            options: [
-                "A. Tuberculate macroconidia on hyphae",
-                "B. Arthroconidia alternating with empty cells",
-                "C. Conidia arranged in a daisy-wheel pattern",
-                "D. Broad-based budding yeast with thick walls",
-                "E. Spherules containing endospores inside them"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Conidia arranged in a daisy-wheel pattern\nคำอธิบาย: Sporothrix schenckii: yeast phase (37°C) = cigar-shaped budding yeast, mold phase (25°C) = conidia เรียงเป็น daisy-wheel/rosette pattern บน conidiophore[cite: 5]"
-        },
-        {
-            question: "4. A 60-year-old man with AIDS and a CD4 count of 80 cells/mm3 presents with severe headache, fever, and neck stiffness. Lumbar puncture yields cloudy cerebrospinal fluid. India ink preparation reveals round, encapsulated budding yeast cells. Which virulence factor is most directly responsible for inhibiting phagocytosis by this organism?[cite: 5]",
-            options: [
-                "A. Melanin pigment deposited in the cell wall",
-                "B. Polysaccharide capsule of glucuronoxylomannan",
-                "C. Secreted aspartic protease enzyme activity",
-                "D. Phospholipase released during tissue invasion",
-                "E. Beta-glucan polymer within the cell wall"
-            ],
-            correctAnswer: 1, // B
-            explanation: "คำตอบ: B — Polysaccharide capsule of glucuronoxylomannan\nคำอธิบาย: Capsule ของ Cryptococcus neoformans ประกอบด้วย glucuronoxylomannan (GXM) ทำหน้าที่หลักในการ anti-phagocytosis เป็น virulence factor ที่สำคัญที่สุด[cite: 5]"
-        },
-        {
-            question: "5. A 22-year-old woman presents with hypopigmented and hyperpigmented macules on her upper trunk that fluoresce yellow-green under Wood lamp examination. KOH preparation of skin scrapings reveals short, fragmented hyphae mixed with round, thick-walled yeast cells. This microscopic pattern is classically described as which of the following appearances?[cite: 5]",
-            options: [
-                "A. Medusa head arrangement of tangled filaments",
-                "B. Spaghetti and meatballs mixed morphology",
-                "C. Rosette pattern of conidia along the hyphae",
-                "D. Broad-based budding with double refractile wall",
-                "E. Septate hyphae with acute-angle dichotomous branching"
-            ],
-            correctAnswer: 1, // B
-            explanation: "คำตอบ: B — Spaghetti and meatballs mixed morphology\nคำอธิบาย: Malassezia furfur ใน KOH prep จะเห็น fragmented hyphae (spaghetti) ร่วมกับ round, thick-walled yeast cells (meatballs) เป็นลักษณะเฉพาะเรียกว่า 'spaghetti and meatballs' พบในผู้ป่วย pityriasis versicolor[cite: 5]"
-        },
-        {
-            question: "6. A 50-year-old cave explorer from Thailand presents with fever, cough, and bilateral reticulonodular infiltrates on chest X-ray that mimic pulmonary tuberculosis. The organism was isolated from soil enriched with bat excreta in the cave. In tissue sections, the yeast form is found inside macrophages as small intracellular budding yeast. Which organism is the most likely cause of this infection?[cite: 5]",
-            options: [
-                "A. Talaromyces marneffei",
-                "B. Coccidioides immitis",
-                "C. Histoplasma capsulatum",
-                "D. Cryptococcus neoformans",
-                "E. Blastomyces dermatitidis"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Histoplasma capsulatum\nคำอธิบาย: Histoplasma capsulatum พบในดินที่มีมูลค้างคาว/นก ลักษณะเด่น: intracellular budding yeast ภายใน macrophage, mold phase สร้าง tuberculate macroconidia[cite: 5]"
-        },
-        {
-            question: "7. A 40-year-old immunocompromised patient develops a urinary tract infection. Urine culture on CHROMagar Candida medium grows green-colored colonies. The isolate produces germ tubes when incubated in serum at 37 degrees Celsius for 2 hours and forms chlamydospores on cornmeal agar. Which species is this?[cite: 5]",
-            options: [
-                "A. Candida tropicalis",
-                "B. Candida glabrata",
-                "C. Candida albicans",
-                "D. Candida parapsilosis",
-                "E. Candida krusei"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Candida albicans\nคำอธิบาย: C. albicans มีคุณสมบัติเฉพาะ 2 อย่างที่ใช้ในการ identify: 1) สร้าง germ tube ใน serum ที่ 37°C ภายใน 2 ชม. 2) สร้าง chlamydospores บน cornmeal agar และบน CHROMagar ขึ้นเป็นสีเขียว (green colonies)[cite: 5]"
-        },
-        {
-            question: "8. A medical student is studying fungal morphology. She learns that one group of fungi can exist as yeast at body temperature and as mold in the environment. This phenomenon is termed thermal dimorphism. Which of the following organisms does NOT exhibit thermal dimorphism?[cite: 5]",
-            options: [
-                "A. Talaromyces marneffei",
-                "B. Histoplasma capsulatum",
-                "C. Aspergillus fumigatus",
-                "D. Sporothrix schenckii",
-                "E. Coccidioides immitis"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Aspergillus fumigatus\nคำอธิบาย: Aspergillus เป็น mold เสมอ ทั้งในร่างกายและสิ่งแวดล้อม ไม่ใช่ dimorphic fungus[cite: 5]"
-        },
-        {
-            question: "9. A dermatologist performs a KOH preparation on nail clippings from a patient with thickened, discolored toenails. After adding 10-40% KOH, the preparation is placed at room temperature for 15 to 20 minutes before microscopic examination. What is the primary purpose of the waiting period?[cite: 5]",
-            options: [
-                "A. To allow fungal spores to germinate and become visible",
-                "B. To fix the specimen and prevent artifact formation",
-                "C. To dissolve keratin and cellular debris for clarity",
-                "D. To stain the fungal cell walls with potassium hydroxide",
-                "E. To kill contaminating bacteria in the clinical sample"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — To dissolve keratin and cellular debris for clarity\nคำอธิบาย: KOH preparation ใช้เวลา 15-20 นาทีที่อุณหภูมิห้อง เพื่อให้ KOH ละลาย keratin และ cellular debris ทำให้ suspension ใสขึ้น ตรวจหาโครงสร้างเชื้อราได้ง่ายขึ้น[cite: 5]"
-        },
-        {
-            question: "10. A 55-year-old woman on immunosuppressive therapy after a renal transplant presents with hemoptysis and a chest X-ray showing an intracavitary mass with an air crescent sign. Sputum culture grows a mold with septate hyphae that branch dichotomously at 45-degree angles. LPCB staining shows conidiophores ending in a vesicle bearing phialides and chains of conidia. Which structure is the specialized stalk that elevates the vesicle above the hyphae?[cite: 5]",
-            options: [
-                "A. Metulae",
-                "B. Phialides",
-                "C. Conidiophore",
-                "D. Sporangiophore",
-                "E. Rhizoid"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Conidiophore\nคำอธิบาย: Conidiophore = ก้านสร้างสปอร์ ทำหน้าที่ชูส่วนสร้างสปอร์ให้ยื่นออกจาก hyphae ลำดับโครงสร้างจากล่างขึ้นบน: hyphae → conidiophore → vesicle → metulae → phialides → conidia[cite: 5]"
-        },
-        {
-            question: "11. A child presents with a circular, erythematous, scaly patch on the scalp with broken-off hairs. Wood lamp examination reveals bright green fluorescence of the affected hairs. KOH preparation shows long septate hyphae and arthroconidia around the hair shaft. The dermatophyte most commonly associated with positive Wood lamp fluorescence in tinea capitis is transmitted from which reservoir?[cite: 5]",
-            options: [
-                "A. Contaminated soil in tropical regions",
-                "B. Infected cats and dogs in households",
-                "C. Person-to-person contact in dormitories",
-                "D. Swimming pool surfaces in public facilities",
-                "E. Contaminated fomites in barber shops"
-            ],
-            correctAnswer: 1, // B
-            explanation: "คำตอบ: B — Infected cats and dogs in households\nคำอธิบาย: Microsporum canis เป็น dermatophyte ที่พบบ่อยที่สุดที่ทำให้เกิด tinea capitis ที่ fluoresce สีเขียว เชื้อนี้เป็น zoophilic dermatophyte ติดต่อจากสัตว์เลี้ยง (แมว, สุนัข)[cite: 5]"
-        },
-        {
-            question: "12. A 38-year-old farmer presents with verrucous, cauliflower-like lesions on his lower extremity that have slowly enlarged over 2 years. Biopsy of the lesion reveals granulomatous inflammation with round, dark brown, thick-walled cells showing cross-septation inside multinucleated giant cells. These cells are called muriform cells. Which organism is most likely the cause of this subcutaneous mycosis?[cite: 5]",
-            options: [
-                "A. Sporothrix schenckii",
-                "B. Cladophialophora bantiana",
-                "C. Fonsecaea pedrosoi",
-                "D. Exophiala jeanselmei",
-                "E. Basidiobolus ranarum"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Fonsecaea pedrosoi\nคำอธิบาย: Chromoblastomycosis เกิดจาก dematiaceous fungi โดย F. pedrosoi เป็นสาเหตุที่พบบ่อยที่สุด ลักษณะเด่น: muriform cells (sclerotic bodies/copper pennies) ภายใน multinucleated giant cells[cite: 5]"
-        },
-        {
-            question: "13. An HIV-positive patient presents with white, adherent plaques on the buccal mucosa that bleed when scraped. In the pathogenesis of Candida tissue invasion, the organism first adheres to epithelial cells, then undergoes morphological transition from yeast to hyphae, and ultimately penetrates tissue. Which adhesin molecule plays a critical role in the initial attachment step of this sequence?[cite: 5]",
-            options: [
-                "A. Glucuronoxylomannan capsular antigen",
-                "B. Hwp1 surface adhesion protein",
-                "C. Melanin deposited in the cell wall",
-                "D. Keratinase enzyme secreted by hyphae",
-                "E. Galactomannan released from cell wall"
-            ],
-            correctAnswer: 1, // B
-            explanation: "คำตอบ: B — Hwp1 surface adhesion protein\nคำอธิบาย: ขั้นตอนแรกของการก่อโรคของ Candida คือ adhesion and colonization โดยใช้ adhesin proteins สำคัญ ได้แก่ Hwp1 (Hyphal wall protein 1) และ Als3 ในการยึดเกาะกับ epithelial cells[cite: 5]"
-        },
-        {
-            question: "14. A 65-year-old diabetic man from the southwestern United States presents with chronic pneumonia unresponsive to antibiotics. Sputum culture at 25 degrees Celsius reveals arthroconidia separated by empty disjunctor cells. In tissue biopsy, large spherules filled with endospores are observed. Which organism is responsible for this presentation?[cite: 5]",
-            options: [
-                "A. Histoplasma capsulatum",
-                "B. Blastomyces dermatitidis",
-                "C. Coccidioides immitis",
-                "D. Talaromyces marneffei",
-                "E. Sporothrix schenckii"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Coccidioides immitis\nคำอธิบาย: C. immitis พบใน southwestern US/Mexico Mold phase (25°C) สร้าง arthroconidia ที่มี empty disjunctor cells คั่น Tissue phase: spherules ขนาดใหญ่ที่มี endospores ข้างใน[cite: 5]"
-        },
-        {
-            question: "15. A microbiologist observes a mold culture using LPCB stain. At 25 degrees Celsius, the organism grows with brush-like conidiophores bearing metulae, phialides, and chains of conidia. At 37 degrees Celsius on BHI agar, the same organism grows as yeast cells dividing by binary fission. The colony produces a distinctive red, diffusible pigment on SDA. Which organism demonstrates this combination of features?[cite: 5]",
-            options: [
-                "A. Histoplasma capsulatum",
-                "B. Blastomyces dermatitidis",
-                "C. Talaromyces marneffei",
-                "D. Sporothrix schenckii",
-                "E. Coccidioides immitis"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Talaromyces marneffei\nคำอธิบาย: T. marneffei เป็น dimorphic fungus ตัวเดียวที่สร้าง red diffusible pigment บน SDA ที่ 25°C และ Yeast phase (37°C) เป็น fission yeast ที่แบ่งตัวด้วย central septum[cite: 5]"
-        },
-        {
-            question: "16. A patient with AIDS develops cryptococcal meningitis. The laboratory performs a latex agglutination test on cerebrospinal fluid to confirm the diagnosis. This test specifically detects which molecular component of the causative organism?[cite: 5]",
-            options: [
-                "A. Beta-glucan polysaccharide from fungal cell wall",
-                "B. Galactomannan antigen released from cell surface",
-                "C. Glucuronoxylomannan capsular polysaccharide antigen",
-                "D. Mannoprotein actively released during active infection",
-                "E. Chitin fragments shed during active fungal growth"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Glucuronoxylomannan capsular polysaccharide antigen\nคำอธิบาย: CALAT (Cryptococcal Antigen Latex Agglutination Test) ตรวจหา GXM (glucuronoxylomannan) ซึ่งเป็น capsular polysaccharide antigen ของ Cryptococcus[cite: 5]"
-        },
-        {
-            question: "17. A 48-year-old man with acute myeloid leukemia undergoing chemotherapy develops sinusitis with black eschar on the nasal mucosa. Tissue biopsy shows angioinvasive, broad, ribbon-like hyphae that lack septa and branch at irregular wide angles. Which classification best describes these hyphae?[cite: 5]",
-            options: [
-                "A. Narrow septate hyphae with V-shaped branching",
-                "B. Pseudohyphae with constrictions at each septum",
-                "C. Coenocytic hyphae with wide-angle irregular branching",
-                "D. Dematiaceous septate hyphae with melanin pigmentation",
-                "E. Hyaline septate hyphae with parallel smooth cell walls"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Coenocytic hyphae with wide-angle irregular branching\nคำอธิบาย: เชื้อ Mucorales (Rhizopus, Mucor) มี hyphae แบบ coenocytic (non-septate/pauciseptate), กว้าง, ribbon-like, แตกกิ่งมุมกว้าง (wide-angle) อย่างไม่สม่ำเสมอ[cite: 5]"
-        },
-        {
-            question: "18. A neonatal ICU patient develops candidemia with blood cultures growing Candida albicans. The clinician considers the pathogenesis of invasive candidiasis. Which morphological transition is most critical for this organism to penetrate host tissue and cause invasive disease?[cite: 5]",
-            options: [
-                "A. Transition from mold form to yeast form at body temperature",
-                "B. Formation of thick-walled chlamydospores within tissue",
-                "C. Transition from yeast form to hyphal form within tissue",
-                "D. Production of arthroconidia by fragmentation of hyphae",
-                "E. Development of a polysaccharide capsule around the yeast"
-            ],
-            correctAnswer: 2, // C
-            explanation: "คำตอบ: C — Transition from yeast form to hyphal form within tissue\nคำอธิบาย: Morphological transition จาก yeast เป็น hyphae เป็นขั้นตอนที่สำคัญที่สุดในการ tissue invasion ของ C. albicans โดย Hyphae สามารถ penetrate เข้าเนื้อเยื่อได้ดีกว่า yeast form[cite: 5]"
-        },
-        {
-            question: "19. A patient with suspected invasive fungal infection undergoes lung biopsy. The pathologist uses GMS stain in addition to routine H&E staining. Which statement correctly describes the advantage of GMS over H&E for detecting fungal elements in tissue sections?[cite: 5]",
-            options: [
-                "A. GMS stains fungal nuclei while H&E stain does not",
-                "B. GMS highlights fungal cell walls with dark contrast",
-                "C. GMS distinguishes bacterial from fungal infections",
-                "D. GMS allows identification of the exact fungal species",
-                "E. GMS stains only viable fungi and ignores dead ones"
-            ],
-            correctAnswer: 1, // B
-            explanation: "คำตอบ: B — GMS highlights fungal cell walls with dark contrast\nคำอธิบาย: GMS (Grocott-Gomori Methenamine Silver) stain ย้อม cell wall ของเชื้อราให้เป็นสีน้ำตาลดำ-ดำ ตัดกับพื้นหลังสีเขียว ทำให้เห็นโครงสร้างเชื้อราชัดเจนกว่า H&E[cite: 5]"
-        },
-        {
-            question: "20. A 56-year-old immunocompromised patient develops Pneumocystis jirovecii pneumonia. The infectious disease team notes that this organism requires special diagnostic methods because it cannot be grown on standard fungal culture media. Which of the following best explains why routine culture fails for this organism?[cite: 5]",
-            options: [
-                "A. The organism requires strict anaerobic growth conditions",
-                "B. The organism cannot be cultivated on any available medium",
-                "C. The organism only grows at temperatures below 25 degrees",
-                "D. The organism is killed by antifungal agents present in agar",
-                "E. The organism requires viral co-infection to replicate"
-            ],
-            correctAnswer: 1, // B
-            explanation: "คำตอบ: B — The organism cannot be cultivated on any available medium\nคำอธิบาย: Pneumocystis jirovecii เป็น 'non-culture fungus' ไม่สามารถเพาะเลี้ยงบนอาหารเลี้ยงเชื้อมาตรฐานหรือ cell culture ได้ การวินิจฉัยจึงใช้ GMS stain, immunofluorescence หรือ PCR[cite: 5]"
-        }
-    ];
-          
-        const chapter4Data = [
-            {
-            question: "1. A 7-year-old girl is prescribed amoxicillin for acute otitis media. Her father wants a probiotic that survives antibacterial exposure. Which organism should be recommended?",
-            options: [
-                "A. Lactobacillus rhamnosus GG",
-                "B. Bifidobacterium longum",
-                "C. Saccharomyces boulardii",
-                "D. Escherichia coli Nissle",
-                "E. Streptococcus thermophilus"
-            ],
-            correctAnswer: 2, // C
-            explanation: "เฉลย: C\nคำอธิบาย: Saccharomyces boulardii เป็นยีสต์ ไม่ใช่แบคทีเรีย จึงไม่ถูกทำลายโดยยาปฏิชีวนะ (antibacterial) เหมาะสำหรับผู้ป่วยที่กำลังได้รับยาปฏิชีวนะอยู่ ตัวเลือกอื่นเป็นแบคทีเรียทั้งหมดซึ่งเสี่ยงถูกยาฆ่าไปด้วย"
-        },
-        {
-            question: "2. A supplement contains only fructo-oligosaccharides and inulin, with no living organisms present in the formulation. This product is best classified as which of the following?",
-            options: [
-                "A. Probiotic",
-                "B. Prebiotic",
-                "C. Postbiotic",
-                "D. Synbiotic",
-                "E. Adjuvant"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: B\nคำอธิบาย: Fructo-oligosaccharides และ inulin เป็นสารที่ย่อยไม่ได้ซึ่งเป็นอาหารของจุลินทรีย์ดีในลำไส้ ไม่มีสิ่งมีชีวิตในผลิตภัณฑ์ จึงจัดเป็น prebiotic ไม่ใช่ probiotic (ต้องมีชีวิต) หรือ synbiotic (ต้องมีทั้งสองอย่างรวมกัน)"
-        },
-        {
-            question: "3. An adenoviral vaccine platform uses a chimpanzee-derived adenovirus instead of a human serotype. This design choice mainly addresses which limitation?",
-            options: [
-                "A. Insufficient antigen expression in host cells",
-                "B. Pre-existing immunity against the vector in the population",
-                "C. Inability of adenovirus to enter human cells",
-                "D. Risk of vector integration into host DNA",
-                "E. Failure to activate CD8 T-cell responses"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: B\nคำอธิบาย: คนส่วนใหญ่เคยสัมผัส human adenovirus มาก่อนจึงมีภูมิคุ้มกันต่อ vector อยู่แล้ว ทำให้ vector ถูกกำจัดก่อนส่ง antigen ได้เต็มที่ การใช้ chimpanzee adenovirus (ChAdOx1) จึงเลี่ยงปัญหาภูมิคุ้มกันเดิมนี้"
-        },
-        {
-            question: "4. Ervebo (rVSV-ZEBOV) holds a specific historical distinction among vaccine platforms. Which statement correctly describes it?",
-            options: [
-                "A. First mRNA vaccine to receive approval",
-                "B. First inactivated vaccine used against a hemorrhagic fever virus",
-                "C. First licensed viral-vector vaccine",
-                "D. First vaccine to use an adenovirus vector",
-                "E. First vaccine requiring cold-chain storage"
-            ],
-            correctAnswer: 2, // C
-            explanation: "เฉลย: C\nคำอธิบาย: rVSV-ZEBOV (Ervebo) คือวัคซีนชนิด viral-vector ตัวแรกที่ได้รับการอนุมัติใช้ทางคลินิก สำหรับโรค Ebola virus disease"
-        },
-        {
-            question: "5. An infant with spinal muscular atrophy receives a single infusion of a gene therapy product using an AAV9 vector. Which vector property explains its suitability for treating non-dividing neurons?",
-            options: [
-                "A. Random integration throughout the host genome",
-                "B. Persistence as an episomal element with low immunogenicity",
-                "C. Preferential infection of rapidly dividing cells",
-                "D. Requirement for ex vivo cell manipulation before delivery",
-                "E. Large packaging capacity exceeding 30 kb"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: B\nคำอธิบาย: AAV ไม่ integrate เข้า genome แต่คงอยู่แบบ episomal และมี immunogenicity ต่ำ ทำให้เหมาะกับเซลล์ที่ไม่แบ่งตัวอย่างเซลล์ประสาท เพราะยีนจะไม่ถูกเจือจางหายไปเมื่อเซลล์ไม่แบ่งตัว"
-        },
-        {
-            question: "6. A new therapy targets an overactive, misfolded plasma protein in transthyretin amyloidosis. Rather than supplying a new gene, the approach reduces expression of the existing harmful gene. This strategy is best described as which of the following?",
-            options: [
-                "A. Gene addition",
-                "B. Gene silencing",
-                "C. Gene editing",
-                "D. Oncolysis",
-                "E. Immune checkpoint blockade"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: B\nคำอธิบาย: เป้าหมายคือลดการแสดงออกของยีนที่สร้างโปรตีนผิดปกติ ไม่ใช่การเติมยีนใหม่หรือแก้ไขลำดับ DNA จึงจัดเป็น gene silencing (เช่น RNAi หรือ antisense oligonucleotide)"
-        },
-        {
-            question: "7. Investigators note that certain oncolytic viruses replicate freely within tumor cells but are cleared efficiently from healthy tissue. Which tumor cell property most directly accounts for this selectivity?",
-            options: [
-                "A. Overexpression of MHC class I molecules",
-                "B. Preserved type I interferon signaling",
-                "C. Impaired antiviral interferon signaling",
-                "D. Increased secretory IgA production",
-                "E. Formation of biofilm-like structures"
-            ],
-            correctAnswer: 2, // C
-            explanation: "เฉลย: C\nคำอธิบาย: เซลล์มะเร็งจำนวนมากมีความบกพร่องของระบบ interferon signaling ทำให้ไวรัสเพิ่มจำนวนได้อิสระในเซลล์มะเร็ง แต่ถูกกำจัดจากเซลล์ปกติที่ยังมีระบบป้องกันไวรัสทำงานสมบูรณ์"
-        },
-        {
-            question: "8. Following intralesional injection of an oncolytic herpesvirus into a cutaneous melanoma lesion, a separate untreated lesion at a distant site also regresses. Which mechanism most likely explains regression at the untreated site?",
-            options: [
-                "A. Direct viral spread through the lymphatic system to the second lesion",
-                "B. Systemic antitumor immune priming triggered by antigen release at the injected site",
-                "C. Cross-reactivity of anti-vector antibodies with tumor antigens",
-                "D. Depletion of regulatory T cells at the injected site only",
-                "E. Loss of blood supply to the untreated lesion"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: B\nคำอธิบาย: การถดถอยของก้อนที่ไม่ได้ฉีดเกิดจากกลไก in-situ vaccination คือเซลล์มะเร็งที่ตายจากการติดเชื้อไวรัสปล่อย tumor antigen และ danger signal ออกมา กระตุ้นให้ระบบภูมิคุ้มกันสร้างการตอบสนองต้านมะเร็งแบบทั่วร่างกาย ไม่ใช่การแพร่กระจายของไวรัสไปยังก้อนที่สอง"
-        },
-        {
-            question: "9. A patient with a multidrug-resistant bacterial infection is treated with a bacteriophage preparation. The clinical team specifically selects phages that undergo only the lytic cycle. What is the main reason for avoiding phages capable of the lysogenic cycle?",
-            options: [
-                "A. Lysogenic phages replicate too slowly to be clinically useful",
-                "B. Lysogenic phages can transfer resistance or virulence genes between bacteria",
-                "C. Lysogenic phages are toxic to human cells directly",
-                "D. Lytic phages cannot be produced in sufficient quantity",
-                "E. Lysogenic phages provoke a stronger human immune response"
-            ],
-            correctAnswer: 1, // B
-            explanation: "เฉลย: B\nคำอธิบาย: Phage ที่เข้าสู่ lysogenic cycle สามารถแทรก DNA เข้า genome ของแบคทีเรียและอาจนำพายีนดื้อยาหรือยีนก่อโรคไปถ่ายทอดให้แบคทีเรียตัวอื่นได้ (transduction) จึงเลือกใช้เฉพาะ lytic phage ในการรักษา"
-        },
-        {
-            question: "10. Three days after infusion of a CD19-directed CAR-T product, a patient develops fever, hypotension, and hypoxia, with a markedly elevated serum IL-6 level. Which intervention specifically targets the pathway responsible for this presentation?",
-            options: [
-                "A. Corticosteroids as first-line therapy in all cases",
-                "B. Broad-spectrum antibiotics without further workup",
-                "C. An antibody blocking the interleukin-6 receptor",
-                "D. Allopurinol to prevent uric acid nephropathy",
-                "E. Intravenous immunoglobulin replacement"
-            ],
-            correctAnswer: 2, // C
-            explanation: "เฉลย: C\nคำอธิบาย: ภาพทางคลินิกนี้คือ cytokine release syndrome ซึ่งมี IL-6 เป็นตัวกลางสำคัญ การรักษาจำเพาะคือยาต้านตัวรับ interleukin-6 (tocilizumab) ซึ่งออกฤทธิ์ตรงจุดต้นตอของกลไกนี้"
-        }
-    ];
-    // ==========================================
-    // ฐานข้อมูลข้อสอบ บทที่ 3 (ครบ 50 ข้อ)
-    // ==========================================
-  
 
-    // ==========================================
-    // ตัวแปรและฟังก์ชันระบบหลัก
-    // ==========================================
-    let currentQuizData = [];
-    let score = 0;
-    let answeredCount = 0;
+// Each question: q, options[A-E], correct letter, explain (Thai HTML)
+const Q = [
+{q:"A newborn presents with diffuse, plate-like scales covering his entire body, giving the skin a dry, taut appearance. A skin biopsy shows marked thickening of the stratum corneum with loss of the normal basket-weave pattern. Which of the following pathogenic mechanisms is central to this condition?",
+o:{A:"Autoimmune destruction of basal keratinocytes",B:"Excessive keratinocyte hyperproliferation",C:"Defective desquamation of stratum corneum cells",D:"Intercellular edema within the epidermis (spongiosis)",E:"T-cell mediated injury to epidermal cells"},
+a:"C",
+e:"ภาพทางคลินิกคือ <b>Ichthyosis (collodion baby / ichthyosis vulgaris pattern)</b> ซึ่งพยาธิกำเนิดหลักคือความผิดปกติของการหลุดลอกของเซลล์ชั้นขี้ไคล (stratum corneum) กล่าวคือเซลล์ที่ตายแล้วไม่หลุดลอกออกตามปกติ (defective desquamation) จึงสะสมหนาตัวขึ้นเป็นสะเก็ด ไม่ใช่การแบ่งตัวเพิ่มขึ้นของเคราติโนไซต์ (B ซึ่งเป็นกลไกหลักของ psoriasis) และไม่ใช่กระบวนการภูมิคุ้มกันทำลายเซลล์ (A, E ที่พบใน autoimmune/interface dermatitis) หรือ spongiosis (D ที่พบใน eczema)"},
 
-    function loadChapter(chapterNum) {
-        // ซ่อนหน้าเมนู แสดงหน้าแบบทดสอบ
-        document.getElementById('menu-section').style.display = 'none';
-        document.getElementById('quiz-section').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+{q:"An 80-year-old man with no prior history of skin disease develops widespread, dry, fishlike scaling over his trunk and legs over the past six months. This sudden onset of acquired ichthyosis should raise the highest suspicion for which of the following?",
+o:{A:"A delayed-type hypersensitivity reaction",B:"An underlying visceral malignancy",C:"A primary autoimmune disorder of the skin",D:"A nutritional deficiency, such as vitamin A",E:"A chronic bacterial infection"},
+a:"B",
+e:"<b>Acquired ichthyosis</b> ที่เกิดขึ้นใหม่ในผู้สูงอายุที่ไม่เคยมีประวัติมาก่อน เป็นสัญญาณเตือน (paraneoplastic sign) ที่พบร่วมกับมะเร็งอวัยวะภายใน โดยเฉพาะ Hodgkin lymphoma จึงต้องตรวจหามะเร็งแฝงเสมอ ตัวเลือกอื่นเป็นสาเหตุของผิวแห้งลอกได้เช่นกันแต่ไม่ใช่ความสัมพันธ์คลาสสิกที่ต้องนึกถึงเป็นอันดับแรกในบริบทนี้"},
 
-        // กำหนดข้อมูลและชื่อบท
-        let titleText = "";
-        if (chapterNum === 1) {
-            currentQuizData = chapter1Data;
-            titleText = "บทที่ 27";
-        } else if (chapterNum === 2) {
-            currentQuizData = chapter2Data;
-            titleText = "บทที่ 26:";
-        } else if (chapterNum === 3) {
-            currentQuizData = chapter3Data;
-            titleText = "24-25";
-        } else if (chapterNum === 4) {
-            currentQuizData = chapter4Data;
-            titleText = "33";
-        }
-        
-        document.getElementById('chapter-title').innerText = titleText;
-        document.getElementById('result-summary').style.display = 'none';
-        
-        // รีเซ็ตค่าคะแนน
-        score = 0;
-        answeredCount = 0;
-        updateScoreTracker();
-        
-        // สร้างข้อสอบในหน้าเว็บ
-        renderQuiz();
+{q:"A 28-year-old man develops intensely pruritic, raised, erythematous plaques (wheals) over his body within 30 minutes of consuming shellfish. The lesions are transient, disappearing within a few hours. A biopsy of a lesion would most likely reveal which histopathologic finding?",
+o:{A:"Epidermal intercellular edema (spongiosis)",B:"A dense band-like lymphocytic infiltrate at the dermoepidermal junction",C:"Marked acanthosis with parakeratotic scale",D:"Superficial dermal edema with sparse perivenular infiltrate",E:"Neutrophilic microabscesses at the tips of dermal papillae"},
+a:"D",
+e:"อาการนี้คือ <b>Urticaria (ลมพิษ)</b> ซึ่งเกิดจากการบวมของชั้นหนังแท้ส่วนตื้น (superficial dermal edema) ร่วมกับเซลล์อักเสบชนิด perivascular ที่พบเบาบาง เนื่องจากผื่นเกิดขึ้นและหายไปเร็ว การอักเสบยังไม่ทันรุนแรง จึงต่างจาก spongiosis (A พบใน eczema), interface dermatitis (B พบใน lichen planus), psoriasiform hyperplasia (C พบใน psoriasis), และ papillary tip microabscess (E พบใน dermatitis herpetiformis)"},
+
+{q:"For the patient in the previous question, what is the most critical pathogenetic event responsible for the formation of the wheals?",
+o:{A:"CD8+ T-cell mediated destruction of basal keratinocytes",B:"Defective desquamation of the stratum corneum",C:"Mast cell degranulation leading to microvascular hyperpermeability",D:"Autoantibodies targeting desmoglein proteins",E:"Proliferation of keratinocytes stimulated by Th17 cytokines"},
+a:"C",
+e:"ลมพิษเกิดจากปฏิกิริยา <b>Type I hypersensitivity</b> ที่ IgE กระตุ้นให้ mast cell ปลดปล่อย histamine และสารสื่ออักเสบอื่น ทำให้หลอดเลือดฝอยขยายตัวและซึมผ่านได้มากขึ้น (increased vascular permeability) เกิดเป็นผื่นบวมนูน ตัวเลือกอื่นเป็นกลไกของโรคอื่น เช่น A/D เกี่ยวกับโรคภูมิคุ้มกันทำลายผิวหนัง B เกี่ยวกับ ichthyosis และ E เกี่ยวกับ psoriasis"},
+
+{q:"A patient develops pruritic, erythematous papules and vesicles in a linear pattern on his forearm after hiking in the woods. Histologic examination reveals intercellular edema within the epidermis. This specific finding is best termed:",
+o:{A:"Acantholysis",B:"Hyperkeratosis",C:"Parakeratosis",D:"Spongiosis",E:"Dyskeratosis"},
+a:"D",
+e:"ผื่นแนวเส้นหลังสัมผัสพืชในป่าเข้าได้กับ <b>allergic contact dermatitis (เช่น poison ivy)</b> ลักษณะทางพยาธิวิทยาคือของเหลวคั่งอยู่ระหว่างเซลล์เคราติโนไซต์ เรียกว่า <b>spongiosis</b> ส่วน acantholysis (A) คือการสูญเสียการยึดเกาะระหว่างเซลล์ (พบใน pemphigus), hyperkeratosis (B) คือชั้นขี้ไคลหนาตัวขึ้น, parakeratosis (C) คือมีนิวเคลียสค้างอยู่ในชั้นขี้ไคล, และ dyskeratosis (E) คือการตายผิดปกติของเคราติโนไซต์เดี่ยว ๆ"},
+
+{q:"A young adult develops multiple targetoid lesions on the palms and trunk following a recurrent Herpes simplex infection. A skin biopsy is performed. Which histopathologic pattern is most characteristic of this condition?",
+o:{A:"Subcorneal pustule formation with bacterial colonies",B:"Diffuse superficial dermal edema without epidermal changes",C:"Acanthosis with Munro microabscesses in the stratum corneum",D:"Epidermal hyperplasia with prominent horn cysts",E:"Interface dermatitis with vacuolization and necrotic keratinocytes"},
+a:"E",
+e:"ผื่นรูปเป้า (target lesion) หลังการติดเชื้อ HSV ซ้ำ คือ <b>Erythema Multiforme</b> ลักษณะทางพยาธิวิทยาคือ interface dermatitis ที่มี vacuolar change ที่ basal layer ร่วมกับเซลล์เคราติโนไซต์ตายเดี่ยว ๆ (necrotic/apoptotic keratinocytes) ต่างจาก psoriasis (C), impetigo (A), และ urticaria (B) ซึ่งมีลักษณะจำเพาะคนละแบบ"},
+
+{q:"Three patients present with acute skin rashes. Patient 1 has transient, edematous wheals. Patient 2 has oozing, papulovesicular lesions. Patient 3 has targetoid macules and papules. Which option correctly matches the clinical presentation to its key histopathologic feature?",
+o:{A:"Patient 1: Spongiosis; Patient 2: Dermal edema; Patient 3: Interface dermatitis",B:"Patient 1: Dermal edema; Patient 2: Spongiosis; Patient 3: Interface dermatitis",C:"Patient 1: Interface dermatitis; Patient 2: Dermal edema; Patient 3: Spongiosis",D:"Patient 1: Dermal edema; Patient 2: Interface dermatitis; Patient 3: Spongiosis",E:"Patient 1: Spongiosis; Patient 2: Interface dermatitis; Patient 3: Dermal edema"},
+a:"B",
+e:"ผู้ป่วย 1 (wheals ชั่วคราว) = urticaria → dermal edema, ผู้ป่วย 2 (ผื่นตุ่มน้ำเยิ้ม) = eczematous dermatitis → spongiosis, ผู้ป่วย 3 (ผื่นรูปเป้า) = erythema multiforme → interface dermatitis จึงตรงกับตัวเลือก B เพียงข้อเดียวที่จับคู่ถูกต้องครบทั้งสามคน"},
+
+{q:"A 45-year-old male presents with well-demarcated, erythematous plaques topped with a silver-white scale on his elbows and knees. Scraping the scale reveals pinpoint bleeding spots (Auspitz sign). Which of the following histopathologic findings is most specific for his condition?",
+o:{A:"Dense, band-like lymphocytic infiltrate",B:"Follicular lipping with parakeratosis",C:"Munro microabscesses",D:"Subepidermal blister with eosinophils",E:"Colloid bodies at the dermoepidermal junction"},
+a:"C",
+e:"ผื่นขอบชัดมีสะเก็ดสีเงินที่ข้อศอก/เข่า พร้อม Auspitz sign คือ <b>Psoriasis</b> ลักษณะจำเพาะที่สุดทางพยาธิวิทยาคือ <b>Munro microabscesses</b> ซึ่งเป็นกลุ่มนิวโทรฟิลสะสมอยู่ในชั้น stratum corneum ส่วน A/E เป็นลักษณะของ lichen planus, B เป็นของ seborrheic dermatitis, D เป็นของ bullous pemphigoid"},
+
+{q:"In the same patient with question 8, the clinically observed Auspitz sign is a direct consequence of which specific histologic feature?",
+o:{A:"Marked parakeratotic scale",B:"Suprapapillary thinning of the epidermis",C:"Regular, downward elongation of rete ridges",D:"Perivascular lymphocytic infiltrate",E:"The presence of Munro microabscesses"},
+a:"B",
+e:"Auspitz sign (จุดเลือดออกเล็ก ๆ เมื่อขูดสะเก็ดออก) เกิดจากหนังกำพร้าส่วนที่อยู่เหนือปุ่มหนังแท้ (suprapapillary plate) บางลงมาก ทำให้หลอดเลือดฝอยที่ขยายตัวอยู่ในปุ่มหนังแท้อยู่ใกล้ผิวมาก เมื่อขูดจึงฉีกขาดและมีเลือดออกง่าย แม้ rete ridge จะยาวลงและมี parakeratosis/Munro microabscess ร่วมด้วย แต่สิ่งที่อธิบาย Auspitz sign โดยตรงคือการบางตัวของชั้นหนังกำพร้าเหนือปุ่มหนังแท้"},
+
+{q:"A 50-year-old woman presents with intensely pruritic, purple, polygonal, planar papules on her wrists. Histopathology shows a dense, continuous infiltrate of lymphocytes along the dermoepidermal junction, causing the junction to appear jagged. This pattern is best described as:",
+o:{A:"Spongiotic dermatitis with eosinophils",B:"Psoriasiform hyperplasia with neutrophils",C:"Interface dermatitis with a sawtoothing pattern",D:"Subepidermal blistering dermatitis",E:"Suppurative folliculitis"},
+a:"C",
+e:"ตุ่มสีม่วง รูปหลายเหลี่ยม แบนราบ ที่ข้อมือ (4P: Pruritic, Purple, Polygonal, Planar) คือ <b>Lichen Planus</b> ลักษณะทางพยาธิวิทยาคือ interface dermatitis ที่มีเซลล์ลิมโฟไซต์เรียงตัวหนาแน่นติดกับรอยต่อหนังกำพร้า-หนังแท้ ทำให้ rete ridge มีรูปร่างเป็นฟันเลื่อย (sawtoothing) ซึ่งจำเพาะต่อโรคนี้ ต่างจาก spongiotic dermatitis (A), psoriasis (B), bullous disease (D) และการติดเชื้อของรูขุมขน (E)"},
+
+{q:"A biopsy from the patient in the question 10 is examined. Numerous anucleated, eosinophilic globules are seen at the dermoepidermal junction. These structures represent dead keratinocytes and are known as:",
+o:{A:"Molluscum bodies",B:"Munro microabscesses",C:"Koilocytes",D:"Colloid or Civatte bodies",E:"Horn cysts"},
+a:"D",
+e:"ก้อนกลมสีชมพู (eosinophilic) ที่ไม่มีนิวเคลียส ซึ่งเป็นเคราติโนไซต์ที่ตายแบบ apoptosis สะสมอยู่ที่รอยต่อหนังกำพร้า-หนังแท้ใน lichen planus เรียกว่า <b>colloid bodies หรือ Civatte bodies</b> ส่วน molluscum bodies (A) พบในการติดเชื้อไวรัส molluscum, Munro microabscesses (B) พบใน psoriasis, koilocytes (C) พบในหูดจาก HPV, horn cysts (E) พบใน seborrheic keratosis"},
+
+{q:"A patient presents with erythematous patches with greasy-looking scales in the nasolabial folds, eyebrows, and central chest. Histopathology shows features of both spongiosis and acanthosis. Which finding would be most helpful in confirming a diagnosis of Seborrheic Dermatitis?",
+o:{A:"Numerous eosinophils in the dermis",B:"Necrotic keratinocytes in the epidermis",C:"Follicular lipping",D:"Suprabasal acantholysis",E:"Peripheral palisading of basaloid cells"},
+a:"C",
+e:"ผื่นแดงมีสะเก็ดมันบริเวณร่องจมูก คิ้ว และหน้าอกกลาง เข้าได้กับ <b>Seborrheic Dermatitis</b> ลักษณะเสริมที่ช่วยยืนยันการวินิจฉัยคือ <b>follicular lipping</b> คือมี parakeratotic scale ล้อมรอบปากรูขุมขน ส่วน A/B/D/E เป็นลักษณะจำเพาะของโรคอื่น (eosinophils→bullous pemphigoid, necrotic keratinocytes→interface dermatitis, acantholysis→pemphigus, peripheral palisading→BCC)"},
+
+{q:"A pathologist is reviewing three skin biopsies. Biopsy A shows Munro microabscesses. Biopsy B shows a sawtoothing of the rete ridges. Biopsy C shows follicular lipping. Which is the correct diagnosis for each biopsy?",
+o:{A:"A: Psoriasis, B: Lichen Planus, C: Seborrheic Dermatitis",B:"A: Lichen Planus, B: Psoriasis, C: Seborrheic Dermatitis",C:"A: Seborrheic Dermatitis, B: Lichen Planus, C: Psoriasis",D:"A: Psoriasis, B: Seborrheic Dermatitis, C: Lichen Planus",E:"A: Lichen Planus, B: Seborrheic Dermatitis, C: Psoriasis"},
+a:"A",
+e:"Munro microabscesses เป็นลักษณะจำเพาะของ <b>Psoriasis</b> (A), sawtoothing ของ rete ridge เป็นลักษณะจำเพาะของ <b>Lichen Planus</b> (B), และ follicular lipping เป็นลักษณะของ <b>Seborrheic Dermatitis</b> (C) จึงตรงกับตัวเลือก A ที่จับคู่ถูกต้องทั้งสามข้อ"},
+
+{q:"A 50-year-old woman presents with a history of painful oral erosions for several months, followed by the development of flaccid, easily ruptured bullae on her trunk. A skin biopsy is taken from the edge of a blister. The separation of the epidermis would most likely be observed at which level?",
+o:{A:"Subcorneal",B:"Suprabasal",C:"Subepidermal",D:"Intradermal",E:"Subcutaneous"},
+a:"B",
+e:"แผลในปากเรื้อรังตามด้วยตุ่มน้ำพองที่แตกง่าย (flaccid bullae) เข้าได้กับ <b>Pemphigus Vulgaris</b> ซึ่งแอนติบอดีต่อ desmoglein 3 ทำให้เซลล์ในชั้นเหนือ basal layer แยกออกจากกัน เกิดการแยกชั้นแบบ <b>suprabasal (intraepidermal, เหนือชั้น basal cell)</b> ต่างจาก bullous pemphigoid ที่แยกชั้นแบบ subepidermal (C)"},
+
+{q:"In the same patient in question 14, what is the fundamental histopathologic process responsible for the formation of the blisters?",
+o:{A:"Spongiosis",B:"Hydropic swelling",C:"Acantholysis",D:"Apoptosis of basal cells",E:"Liquefactive degeneration"},
+a:"C",
+e:"กลไกพื้นฐานของ Pemphigus Vulgaris คือ <b>acantholysis</b> คือการสูญเสียการยึดเกาะระหว่างเซลล์เคราติโนไซต์ (loss of desmosomal adhesion) จากแอนติบอดีต่อ desmoglein ทำให้เซลล์แยกตัวออกจากกันและเกิดช่องว่างเป็นตุ่มน้ำ ต่างจาก spongiosis (A, บวมน้ำระหว่างเซลล์แต่เซลล์ยังยึดติดกัน) และ interface change (D, E ที่พบในโรคกลุ่มอื่น)"},
+
+{q:"An 85-year-old male develops large, tense bullae on his limbs and abdomen. The bullae do not rupture easily, and his oral mucosa is spared. A biopsy would most likely show a blister at which level?",
+o:{A:"Subcorneal",B:"Suprabasal",C:"Subepidermal",D:"Intragranular",E:"Mid-epidermal"},
+a:"C",
+e:"ตุ่มน้ำพองตึง (tense bullae) ที่ไม่แตกง่าย และไม่มีรอยโรคในช่องปาก เป็นลักษณะคลาสสิกของ <b>Bullous Pemphigoid</b> ซึ่งแอนติบอดีต่อ hemidesmosome (BP180/BP230) ทำให้ทั้งชั้นหนังกำพร้าหลุดออกจากหนังแท้ทั้งชั้น เกิดเป็นการแยกชั้นแบบ <b>subepidermal</b> จึงเป็นตุ่มน้ำที่แข็งแรงกว่าและแตกยากกว่า pemphigus vulgaris ที่แยกชั้นแบบ suprabasal (B)"},
+
+{q:"Histologic examination of the blister fluid and underlying dermis in the patient with Bullous Pemphigoid would characteristically show a prominent infiltrate of which inflammatory cell type?",
+o:{A:"Neutrophils",B:"Lymphocytes",C:"Plasma cells",D:"Eosinophils",E:"Mast cells"},
+a:"D",
+e:"ใน Bullous Pemphigoid มักพบ <b>eosinophils</b> จำนวนมากทั้งในน้ำในตุ่มพองและในหนังแท้ชั้นตื้น ซึ่งเป็นลักษณะช่วยแยกจากโรคตุ่มน้ำอื่น เช่น dermatitis herpetiformis ที่เด่นด้วย neutrophils (A) ที่ปลายปุ่มหนังแท้"},
+
+{q:"A 30-year-old man with a history of chronic diarrhea and malabsorption presents with intensely pruritic, grouped vesicles on his elbows and knees. A skin biopsy is most likely to reveal which specific finding?",
+o:{A:"Suprabasal acantholysis",B:"Subepidermal split with numerous eosinophils",C:"Neutrophil microabscesses at the tips of dermal papillae",D:"A dense band-like lymphocytic infiltrate",E:"Spongiosis with intraepidermal vesicles"},
+a:"C",
+e:"ผู้ป่วยที่มีอาการทางลำไส้ (ท้องเสียเรื้อรัง malabsorption) ร่วมกับตุ่มน้ำใสคันมากเป็นกลุ่มที่ข้อศอก/เข่า เข้าได้กับ <b>Dermatitis Herpetiformis</b> ซึ่งสัมพันธ์กับ celiac disease ลักษณะทางพยาธิวิทยาที่จำเพาะคือมี <b>neutrophilic microabscesses ที่ปลายปุ่มหนังแท้ (dermal papillae tips)</b> ต่างจาก bullous pemphigoid ที่มี eosinophils เด่น (B)"},
+
+{q:"The patient with Dermatitis Herpetiformis is highly likely to have which of the following associated systemic diseases?",
+o:{A:"Systemic Lupus Erythematosus",B:"Crohn's Disease",C:"Sarcoidosis",D:"Celiac Disease",E:"Ulcerative Colitis"},
+a:"D",
+e:"Dermatitis Herpetiformis เกิดจาก IgA anti-tissue transglutaminase ที่สัมพันธ์โดยตรงกับ <b>Celiac Disease (gluten-sensitive enteropathy)</b> ผู้ป่วยเกือบทั้งหมดจะมีพยาธิสภาพของลำไส้เล็กแบบ celiac ร่วมด้วยแม้จะไม่มีอาการทางเดินอาหารชัดเจนก็ตาม"},
+
+{q:"A 17-year-old male presents with a mix of open and closed comedones, erythematous papules, and pustules on his face. Which of the following is one of the four key pathogenetic factors of his condition?",
+o:{A:"Autoantibodies against sebaceous glands",B:"Innate immune activation by cathelicidin",C:"Follicular keratinization and plugging",D:"Mast cell degranulation in the dermis",E:"CD8+ T-cell mediated injury"},
+a:"C",
+e:"<b>Acne Vulgaris</b> มีกลไกก่อโรคหลัก 4 ประการ ได้แก่ (1) follicular hyperkeratinization และการอุดตันของรูขุมขน (2) การผลิตไขมัน (sebum) เพิ่มขึ้น (3) การเพิ่มจำนวนของเชื้อ Cutibacterium acnes และ (4) การอักเสบ จึงตอบ <b>follicular keratinization and plugging</b> ส่วน cathelicidin (B) เป็นกลไกของ rosacea ไม่ใช่ acne"},
+
+{q:"A 45-year-old woman presents with facial erythema, papules, and pustules. A 15-year-old boy presents with similar inflammatory lesions on his face. The presence of which of the following lesions is the most crucial clinical feature for differentiating Acne Vulgaris from Rosacea?",
+o:{A:"Pustules",B:"Nodules",C:"Erythematous papules",D:"Comedones",E:"Telangiectasias"},
+a:"D",
+e:"ทั้ง acne และ rosacea สามารถมี papules, pustules, และ erythema ได้คล้ายกัน แต่จุดแยกที่สำคัญที่สุดคือ <b>comedones (สิวหัวขาว/หัวดำ)</b> ซึ่งพบใน acne vulgaris เท่านั้น เนื่องจาก rosacea ไม่มีพยาธิสภาพการอุดตันของรูขุมขนแบบเดียวกัน"},
+
+{q:"A 52-year-old woman is diagnosed with Rosacea. She exhibits persistent erythema and scattered papules and pustules on her central face. The pathogenesis of this condition is thought to involve a dysregulated innate immune response, characterized by elevated levels of which of the following?",
+o:{A:"Desmoglein 1",B:"IgE antibodies",C:"Gliadin antibodies",D:"Cathelicidin peptide",E:"Steroid sulfatase"},
+a:"D",
+e:"พยาธิกำเนิดของ <b>Rosacea</b> เกี่ยวข้องกับความผิดปกติของระบบภูมิคุ้มกันโดยกำเนิด (innate immunity) ที่มีการสร้าง <b>cathelicidin peptide (LL-37)</b> ผิดปกติมากเกินไป กระตุ้นการอักเสบและหลอดเลือดขยายตัว ต่างจาก desmoglein (A, pemphigus), IgE (B, urticaria/atopy), gliadin antibodies (C, celiac/dermatitis herpetiformis), steroid sulfatase (E, X-linked ichthyosis)"},
+
+{q:"A 60-year-old man has a long history of Rosacea. Over years, he develops marked thickening of the skin and sebaceous gland hyperplasia on his nose, leading to significant deformity. This late-stage manifestation is known as:",
+o:{A:"Rhinophyma",B:"Turban tumor",C:"Keratoacanthoma",D:"Lupus pernio",E:"Condyloma acuminatum"},
+a:"A",
+e:"ภาวะจมูกหนาบวมผิดรูปจาก sebaceous gland hyperplasia ในผู้ป่วย rosacea ระยะยาว เรียกว่า <b>Rhinophyma</b> ส่วน turban tumor (B) หมายถึง cylindroma ที่หนังศีรษะ, keratoacanthoma (C) เป็นเนื้องอกที่โตเร็วแล้วยุบเอง, lupus pernio (D) เป็นรอยโรค sarcoidosis ที่จมูก, condyloma acuminatum (E) คือหูดหงอนไก่บริเวณอวัยวะเพศ"},
+
+{q:"A 25-year-old woman develops tender, erythematous nodules on her anterior lower legs, two weeks after a streptococcal pharyngitis infection. A biopsy of a nodule would most likely show inflammation primarily located in which component of the subcutaneous fat?",
+o:{A:"Lobules with necrotizing vasculitis",B:"Lobules without vasculitis",C:"Septa with necrotizing vasculitis",D:"Septa without vasculitis",E:"Dermis and epidermis only"},
+a:"D",
+e:"ก้อนเจ็บที่หน้าแข้งหลังการติดเชื้อคออักเสบจากสเตรปโตคอคคัส เข้าได้กับ <b>Erythema Nodosum</b> ซึ่งเป็น panniculitis ชนิด <b>septal panniculitis ที่ไม่มี vasculitis</b> การอักเสบอยู่ที่ผนังกั้นระหว่างไขมัน (septa) ไม่ใช่ในตัวก้อนไขมัน (lobule) และไม่มีการอักเสบทำลายผนังหลอดเลือด"},
+
+{q:"A patient presents with tender, reddish-blue nodules on the posterior calves, some of which have ulcerated. A deep skin biopsy reveals a primarily lobular panniculitis with granulomatous inflammation, fat necrosis, and necrotizing vasculitis of small- to medium-sized vessels within the fat lobules. What is the most likely diagnosis?",
+o:{A:"Erythema Multiforme",B:"Erythema Nodosum",C:"Erythema Induratum",D:"Scleroderma",E:"Leukocytoclastic Vasculitis"},
+a:"C",
+e:"ก้อนสีแดงคล้ำ/ม่วง ที่น่อง (posterior calf) บางก้อนแตกเป็นแผล ร่วมกับ lobular panniculitis ที่มี granulomatous inflammation, fat necrosis และ vasculitis ในหลอดเลือดขนาดเล็ก-กลางภายในก้อนไขมัน เข้าได้กับ <b>Erythema Induratum (nodular vasculitis)</b> ซึ่งมักสัมพันธ์กับวัณโรค ต่างจาก erythema nodosum (B) ที่เป็น septal panniculitis โดยไม่มี vasculitis"},
+
+{q:"What is the single most important histopathologic feature used to distinguish Erythema Nodosum from Erythema Induratum?",
+o:{A:"The presence or absence of eosinophils",B:"The location of inflammation (septal vs. lobular) and the presence of vasculitis",C:"The type of lymphocyte (CD4+ vs. CD8+)",D:"The presence of Munro microabscesses",E:"The depth of the inflammatory infiltrate"},
+a:"B",
+e:"จุดแยกสำคัญที่สุดระหว่าง erythema nodosum และ erythema induratum คือ <b>ตำแหน่งของการอักเสบ (septal vs. lobular panniculitis) และการมีหรือไม่มี vasculitis</b> โดย erythema nodosum เป็น septal panniculitis ไม่มี vasculitis ส่วน erythema induratum เป็น lobular panniculitis ที่มี vasculitis ร่วมด้วย"},
+
+{q:"A 10-year-old child has several firm, hyperkeratotic papules with a pebble-like surface on the dorsum of his hands. A biopsy shows papillomatous epidermal hyperplasia. The pathognomonic finding for the causative viral infection would be:",
+o:{A:"Molluscum bodies",B:"Koilocytosis",C:"Subcorneal pustules",D:"Munro microabscesses",E:"Necrotic keratinocytes"},
+a:"B",
+e:"ตุ่มแข็งผิวขรุขระคล้ายก้อนกรวดที่หลังมือในเด็ก คือ <b>Verruca Vulgaris (หูดธรรมดา)</b> จากเชื้อ HPV ลักษณะจำเพาะทางพยาธิวิทยาคือ <b>koilocytosis</b> คือเซลล์เคราติโนไซต์ชั้นบนมีนิวเคลียสหดเหี่ยวล้อมรอบด้วยช่องว่างใส (perinuclear halo) จากผลของไวรัสต่อเซลล์ ส่วน molluscum bodies (A) เป็นของโรคอื่น (molluscum contagiosum)"},
+
+{q:"A 6-year-old child presents with multiple pink, dome-shaped papules, many of which have a central depression (umbilication). Microscopic examination of one of these papules would reveal large, ellipsoid cytoplasmic inclusions within the upper epidermal cells. These structures are known as:",
+o:{A:"Koilocytes",B:"Civatte bodies",C:"Molluscum bodies",D:"Russell bodies",E:"Asteroid bodies"},
+a:"C",
+e:"ตุ่มสีชมพูรูปโดม มีรอยบุ๋มตรงกลาง (central umbilication) คือ <b>Molluscum Contagiosum</b> จาก poxvirus ลักษณะจำเพาะคือมี eosinophilic cytoplasmic inclusion bodies ขนาดใหญ่ในเซลล์ชั้นบนของหนังกำพร้า เรียกว่า <b>molluscum bodies (Henderson-Patterson bodies)</b>"},
+
+{q:"A young child has superficial erosions on his face covered by a characteristic honey-colored crust. The pathogenesis involves a bacterial exotoxin that specifically targets and cleaves which of the following structures?",
+o:{A:"Hemidesmosomes",B:"Anchoring fibrils",C:"Desmoglein 1",D:"Type IV collagen",E:"Keratin filaments"},
+a:"C",
+e:"แผลตื้นมีสะเก็ดสีเหลืองน้ำผึ้ง (honey-colored crust) คือ <b>Impetigo</b> จากเชื้อ Staphylococcus aureus ที่สร้าง exfoliative toxin ซึ่งไปสลาย <b>desmoglein 1</b> ที่ยึดเซลล์ในชั้นตื้นของหนังกำพร้า ทำให้เกิดการแยกชั้นและตุ่มพองตื้น ๆ กลไกนี้คล้ายกับที่พบใน pemphigus foliaceus ที่มีแอนติบอดีต่อ desmoglein 1 เช่นกัน"},
+
+{q:"A skin biopsy from the patient with impetigo is performed. Which of the following histologic findings is expected?",
+o:{A:"A suprabasal blister with acantholysis",B:"A subepidermal blister with eosinophils",C:"A subcorneal pustule containing neutrophils",D:"A septal panniculitis without vasculitis",E:"A dense, band-like lymphocytic infiltrate"},
+a:"C",
+e:"Impetigo แสดงลักษณะเป็น <b>subcorneal pustule ที่มีนิวโทรฟิลอยู่ภายใน</b> เนื่องจากการแยกชั้นเกิดตื้นมากบริเวณใต้ stratum corneum จาก exfoliative toxin ที่สลาย desmoglein 1 ต่างจาก pemphigus vulgaris ที่แยกชั้นลึกกว่า (suprabasal, A) และ bullous pemphigoid ที่แยกชั้นลึกกว่านั้นอีก (subepidermal, B)"},
+
+{q:"A patient is diagnosed with tinea corporis, presenting as an annular, erythematous, scaling plaque on the trunk. Histologic examination of a skin biopsy would show the fungal organisms confined to which layer of the skin?",
+o:{A:"Stratum basale",B:"Stratum spinosum",C:"Stratum granulosum",D:"Stratum corneum",E:"Papillary dermis"},
+a:"D",
+e:"เชื้อรากลุ่ม dermatophyte ในโรค <b>Tinea Corporis</b> อาศัยเคราตินเป็นอาหารและจำกัดอยู่เฉพาะชั้น <b>stratum corneum</b> เท่านั้น ไม่รุกล้ำเข้าไปในชั้นที่มีเซลล์เป็น ๆ ของหนังกำพร้าหรือหนังแท้ ซึ่งต่างจากเชื้อราที่รุกรานลึก เช่น deep fungal infection"},
+
+{q:"To best visualize the fungal hyphae in the biopsy from the patient with tinea corporis, which special stain should be utilized?",
+o:{A:"Gram stain",B:"Acid-fast stain",C:"Periodic acid–Schiff (PAS) stain",D:"Congo red stain",E:"Silver stain (GMS)"},
+a:"C",
+e:"การย้อมพิเศษที่นิยมใช้เพื่อดู fungal hyphae ในชิ้นเนื้อผิวหนังคือ <b>PAS stain (Periodic acid–Schiff)</b> ซึ่งย้อมผนังเซลล์ของเชื้อราที่มี polysaccharide ให้เห็นเป็นสีชมพูม่วงชัดเจน ส่วน Gram stain (A) และ acid-fast stain (B) ใช้ตรวจแบคทีเรีย, Congo red (D) ใช้ตรวจ amyloid, GMS (E) ก็ใช้ย้อมเชื้อราได้เช่นกันแต่ PAS เป็นตัวเลือกมาตรฐานที่ใช้บ่อยกว่าในบริบทนี้"},
+
+{q:"What is the key histopathologic difference between a freckle (ephelis) and a lentigo?",
+o:{A:"Freckles show melanocytic hyperplasia, while lentigines do not.",B:"Lentigines show melanocytic hyperplasia, while freckles do not.",C:"Freckles have atypical melanocytes, while lentigines have normal ones.",D:"Lentigines are confined to the dermis, while freckles are epidermal.",E:"Freckles contain nests of melanocytes, while lentigines show single cells only."},
+a:"B",
+e:"ความแตกต่างสำคัญคือ <b>freckle (ephelis)</b> เกิดจากการเพิ่มขึ้นของเม็ดสีเมลานินในเคราติโนไซต์โดยที่จำนวนเมลาโนไซต์ยังปกติ ในขณะที่ <b>lentigo</b> มี <b>melanocytic hyperplasia</b> คือจำนวนเมลาโนไซต์ที่ basal layer เพิ่มขึ้นจริง ทำให้ lentigo ไม่จางลงเมื่อหลีกเลี่ยงแดดต่างจาก freckle"},
+
+{q:"A biopsy of a benign compound melanocytic nevus is examined. Which feature, characterized by the nevus cells becoming smaller and less pigmented with increasing depth into the dermis, is a hallmark of its benign nature?",
+o:{A:"Atypia",B:"Mitotic activity",C:"Ulceration",D:"Maturation",E:"Senescence"},
+a:"D",
+e:"ลักษณะที่เซลล์เนวัสมีขนาดเล็กลงและมีเม็ดสีน้อยลงเมื่ออยู่ลึกลงในหนังแท้ เรียกว่า <b>maturation</b> ซึ่งเป็นสัญญาณสำคัญของความไม่ร้ายแรง (benign nature) ของเนวัส หากพบเซลล์ขนาดใหญ่ผิดปกติหรือมี atypia/mitosis ในชั้นลึกแทนที่จะมี maturation จะเป็นสัญญาณเตือนของ melanoma"},
+
+{q:"Benign melanocytic nevi often harbor activating mutations in the BRAF gene, the same mutation found in many melanomas. What cellular mechanism prevents most benign nevi from progressing to melanoma?",
+o:{A:"Oncogene-induced senescence",B:"Spontaneous apoptosis",C:"Contact inhibition",D:"Immune surveillance by T-cells",E:"Lack of vascular supply"},
+a:"A",
+e:"แม้เนวัสจะมี BRAF mutation เหมือนเมลาโนมาบางส่วน แต่กลไกที่หยุดเซลล์ไม่ให้แบ่งตัวต่อคือ <b>oncogene-induced senescence</b> ซึ่งเป็นภาวะที่เซลล์เข้าสู่สภาวะหยุดแบ่งตัวถาวรเพื่อตอบสนองต่อสัญญาณ oncogene ที่ผิดปกติ ทำให้เนวัสส่วนใหญ่คงสภาพนิ่งอยู่ได้โดยไม่กลายเป็นมะเร็ง"},
+
+{q:"A patient has a 7-mm, asymmetrical mole with irregular borders and variegated color. A biopsy of this dysplastic nevus would be expected to show which of the following features?",
+o:{A:"Nests of uniform cells with prominent maturation",B:"Large nests of basaloid cells with peripheral palisading",C:"Architectural and cytologic atypia",D:"A subcorneal pustule with neutrophils",E:"Koilocytotic change in the upper epidermis"},
+a:"C",
+e:"ไฝที่มีลักษณะทางคลินิกน่าสงสัย (asymmetry, irregular border, variegated color) เข้าได้กับ <b>Dysplastic Nevus</b> ทางพยาธิวิทยาจะพบ <b>architectural atypia (การเรียงตัวของ nest ที่ผิดปกติ เชื่อมติดกัน)</b> ร่วมกับ <b>cytologic atypia (นิวเคลียสผิดปกติในระดับหนึ่ง)</b> ซึ่งอยู่ระหว่างเนวัสปกติกับเมลาโนมา"},
+
+{q:"A biopsy of a suspicious pigmented lesion, which exhibited Asymmetry, Border irregularity, and Color variegation (ABC), is performed. The pathologist notes large malignant cells with irregular nuclei and prominent eosinophilic (red) nucleoli. This description is most characteristic of:",
+o:{A:"Squamous Cell Carcinoma",B:"Basal Cell Carcinoma",C:"Melanoma",D:"Dysplastic Nevus",E:"Seborrheic Keratosis"},
+a:"C",
+e:"เซลล์มะเร็งขนาดใหญ่ นิวเคลียสรูปร่างผิดปกติ และมี nucleoli สีแดงเด่นชัด (prominent eosinophilic nucleoli) ร่วมกับลักษณะทางคลินิก ABC เป็นลักษณะจำเพาะของ <b>Melanoma</b> ซึ่งต่างจาก dysplastic nevus (D) ที่มี atypia แต่ไม่ถึงระดับมะเร็งเต็มรูปแบบ"},
+
+{q:"In melanoma, the growth of malignant cells can be described as having two phases. Which phase is characterized by downward invasion into the dermis and is associated with the development of metastatic potential?",
+o:{A:"Radial growth phase",B:"Vertical growth phase",C:"Lentiginous growth phase",D:"Junctional growth phase",E:"Senescent phase"},
+a:"B",
+e:"เมลาโนมามี 2 ระยะการเติบโต คือ radial growth phase (ลุกลามตามแนวราบ ยังไม่รุกรานลึก ความเสี่ยงแพร่กระจายต่ำ) และ <b>vertical growth phase</b> ซึ่งเซลล์มะเร็งเริ่มบุกรุกลงไปในหนังแท้ในแนวดิ่ง ระยะนี้สัมพันธ์กับความสามารถในการแพร่กระจาย (metastatic potential) ที่เพิ่มขึ้นอย่างชัดเจน"},
+
+{q:"For a patient diagnosed with invasive melanoma, which of the following measurements is the single most important prognostic factor?",
+o:{A:"The diameter of the lesion",B:"The presence of ulceration",C:"The depth of invasion (Breslow thickness)",D:"The number of mitotic figures per square millimeter",E:"The presence of a lymphocytic response"},
+a:"C",
+e:"ปัจจัยพยากรณ์โรคที่สำคัญที่สุดเพียงตัวเดียวของเมลาโนมาคือ <b>Breslow thickness</b> คือความลึกของการรุกรานเป็นมิลลิเมตรที่วัดจากผิวหนังกำพร้าลงไป ยิ่งลึกมากยิ่งพยากรณ์โรคแย่ลง แม้ ulceration (B) และ mitotic rate (D) จะเป็นปัจจัยเสริมที่สำคัญเช่นกัน แต่ไม่ใช่ปัจจัยหลักเพียงตัวเดียวเท่า Breslow thickness"},
+
+{q:"Which of the following correctly describes the progression from a benign nevus to a melanoma in terms of histopathologic features?",
+o:{A:"From cytologic atypia to prominent maturation",B:"From lack of maturation to prominent maturation",C:"From prominent maturation to lack of maturation and increased atypia",D:"From peripheral palisading to full-thickness atypia",E:"From horn cysts to prominent red nucleoli"},
+a:"C",
+e:"เนวัสปกติจะมี maturation ชัดเจน (เซลล์เล็กลง เม็ดสีลดลงเมื่อลึกลง) เมื่อพัฒนาไปสู่เมลาโนมา ลักษณะนี้จะหายไป กลายเป็น <b>lack of maturation ร่วมกับ cytologic/architectural atypia ที่เพิ่มขึ้น</b> ในทุกระดับความลึก จึงตอบตัวเลือก C ซึ่งสะท้อนการเปลี่ยนแปลงที่ถูกต้องตามลำดับ"},
+
+{q:"An elderly man presents with multiple brown, coin-like plaques on his trunk that have a \"stuck-on\" appearance and a waxy surface. Histologic examination of these lesions would characteristically reveal:",
+o:{A:"Nests of basaloid cells with peripheral palisading",B:"Atypical keratinocytes confined to the basal layer",C:"Spongiosis and intraepidermal vesicles",D:"Horn cysts and pseudohorn cysts",E:"Subepidermal bullae with eosinophils"},
+a:"D",
+e:"ตุ่มสีน้ำตาลคล้ายเหรียญติดอยู่บนผิวหนัง (stuck-on appearance) ผิวมัน เป็น <b>Seborrheic Keratosis</b> ลักษณะทางพยาธิวิทยาที่จำเพาะคือมี <b>horn cysts และ pseudohorn cysts</b> (เคราตินที่ขังอยู่เป็นถุงในตัวเนื้องอก) ร่วมกับ acanthosis ที่มีเซลล์เบซาลอยด์เรียงตัวไม่ลึกลงในชั้นหนังแท้ ต่างจาก BCC ที่มี peripheral palisading (A)"},
+
+{q:"A 65-year-old man experiences the sudden eruption of dozens of seborrheic keratoses on his back. This clinical finding, known as the sign of Leser-Trélat, is most concerning for what associated condition?",
+o:{A:"A systemic viral infection",B:"An underlying internal malignancy, particularly gastric carcinoma",C:"A severe drug reaction",D:"An autoimmune disorder such as lupus",E:"A genetic predisposition to benign tumors"},
+a:"B",
+e:"<b>Sign of Leser-Trélat</b> คือการเกิด seborrheic keratosis จำนวนมากขึ้นอย่างฉับพลัน ถือเป็น paraneoplastic sign ที่สัมพันธ์กับ <b>มะเร็งอวัยวะภายใน โดยเฉพาะมะเร็งกระเพาะอาหาร (gastric adenocarcinoma)</b> และมะเร็งทางเดินอาหารอื่น ๆ จึงจำเป็นต้องตรวจคัดกรองมะเร็งแฝงในผู้ป่วยกลุ่มนี้"},
+
+{q:"A 40-year-old obese woman with type 2 diabetes presents with thickened, hyperpigmented, velvety-textured skin in her axillae and on the back of her neck. This condition, known as acanthosis nigricans, is most commonly associated with:",
+o:{A:"Chronic sun exposure",B:"Obesity and insulin resistance/diabetes",C:"Psoriasis and other autoimmune diseases",D:"Human papillomavirus (HPV) infection",E:"An allergic contact dermatitis"},
+a:"B",
+e:"<b>Acanthosis Nigricans</b> ผิวหนังหนาสีคล้ำสัมผัสนุ่มคล้ายกำมะหยี่บริเวณรักแร้และคอ พบบ่อยที่สุดในผู้ป่วย <b>อ้วนและมีภาวะดื้อต่ออินซูลิน/เบาหวานชนิดที่ 2</b> เกิดจากระดับอินซูลินสูงกระตุ้น keratinocyte และ fibroblast ผ่าน IGF receptor แม้บางรายอาจสัมพันธ์กับมะเร็งภายใน (malignant acanthosis nigricans) แต่สาเหตุที่พบบ่อยที่สุดคือภาวะดื้ออินซูลิน"},
+
+{q:"A patient presents with multiple smooth, flesh-colored nodules on the scalp, coalescing to form a \"turban tumor.\" A biopsy reveals islands of basaloid cells that fit together like pieces of a jigsaw puzzle. What is the diagnosis?",
+o:{A:"Sebaceous adenoma",B:"Trichoepithelioma",C:"Cylindroma",D:"Seborrheic Keratosis",E:"Neurofibroma"},
+a:"C",
+e:"ก้อนเนื้อสีเดียวกับผิวหนังหลายก้อนที่หนังศีรษะรวมกันเป็น <b>\"turban tumor\"</b> พร้อมภาพทางพยาธิวิทยาที่เซลล์เบซาลอยด์เรียงตัวต่อกันคล้ายชิ้นส่วนจิ๊กซอว์ (jigsaw puzzle pattern) เป็นลักษณะจำเพาะของ <b>Cylindroma</b> ซึ่งอาจพบร่วมกับ trichoepithelioma ในกลุ่มอาการทางพันธุกรรม แต่ภาพจิ๊กซอว์และคำว่า turban tumor นี้เป็นคำที่ใช้เรียก cylindroma โดยเฉพาะ"},
+
+{q:"A patient is found to have multiple sebaceous adenomas on the face. This finding is a key feature of Muir-Torre syndrome, which significantly increases the patient's risk for which type of internal malignancy?",
+o:{A:"Gastric carcinoma",B:"Lung cancer",C:"Breast cancer",D:"Colon cancer",E:"Renal cell carcinoma"},
+a:"D",
+e:"<b>Muir-Torre syndrome</b> เป็นกลุ่มอาการที่มี sebaceous neoplasm (sebaceous adenoma/carcinoma) ร่วมกับมะเร็งอวัยวะภายใน โดยเฉพาะ <b>มะเร็งลำไส้ใหญ่ (colon cancer)</b> เนื่องจากเป็นภาวะที่สัมพันธ์กับความผิดปกติของยีนซ่อมแซม DNA mismatch repair แบบเดียวกับ Lynch syndrome"},
+
+{q:"An elderly farmer with extensive sun damage has several rough, sandpaper-like, erythematous patches on his forehead. A biopsy is taken. What is the defining histopathologic feature of this premalignant lesion?",
+o:{A:"Full-thickness epidermal atypia",B:"Cytologic atypia confined to the basal layer of the epidermis",C:"Nests of basaloid cells with peripheral palisading",D:"Prominent horn cysts and pseudohorn cysts",E:"Spongiosis and exocytosis of lymphocytes"},
+a:"B",
+e:"รอยโรคหยาบคล้ายกระดาษทรายในผู้ที่โดนแดดมากคือ <b>Actinic Keratosis</b> ซึ่งเป็นรอยโรคก่อนมะเร็ง (premalignant) ลักษณะทางพยาธิวิทยาคือมี <b>cytologic atypia จำกัดอยู่เฉพาะชั้น basal layer</b> เท่านั้น ยังไม่ลามเต็มความหนาของหนังกำพร้า ซึ่งเป็นจุดแยกสำคัญจาก SCC in situ ที่มี atypia เต็มความหนา (full-thickness, A)"},
+
+{q:"What is the most critical histologic distinction between Squamous cell carcinoma (SCC) in situ and Actinic Keratosis (AK)?",
+o:{A:"AK is caused by UV radiation, while SCC in situ is not.",B:"SCC in situ shows full-thickness epidermal atypia, while AK shows only basal atypia.",C:"AK is associated with dermal elastosis, while SCC in situ is not.",D:"SCC in situ has metastatic potential, while AK does not.",E:"AK involves the Hedgehog pathway, while SCC in situ involves TP53."},
+a:"B",
+e:"จุดแยกทางพยาธิวิทยาที่สำคัญที่สุดคือ <b>SCC in situ มี atypia เต็มความหนาของหนังกำพร้า (full-thickness)</b> ในขณะที่ <b>Actinic Keratosis มี atypia จำกัดอยู่แค่ชั้น basal layer</b> เท่านั้น สะท้อนว่า AK ยังเป็นระยะก่อนมะเร็งในขณะที่ SCC in situ เป็นมะเร็งเฉพาะที่แล้ว (แม้ยังไม่ทะลุ basement membrane)"},
+
+{q:"A patient has a slowly growing, pearly papule with prominent, dilated subepidermal blood vessels (telangiectasias) on the nose. Which of the following histopathologic findings is characteristic of this tumor?",
+o:{A:"Full-thickness epidermal atypia with invasion into the dermis",B:"Atypical melanocytes with prominent red nucleoli",C:"Nests of basaloid cells with peripheral palisading",D:"Atypical cells confined to the basal layer with dermal elastosis",E:"Verrucous epidermal hyperplasia with koilocytosis"},
+a:"C",
+e:"ตุ่มมันวาวคล้ายไข่มุก (pearly papule) พร้อมเส้นเลือดฝอยขยายตัวชัดเจนที่ผิว (telangiectasia) บริเวณจมูก เป็นลักษณะคลาสสิกของ <b>Basal Cell Carcinoma (BCC)</b> ภาพทางพยาธิวิทยาที่จำเพาะคือ <b>เซลล์เบซาลอยด์เรียงตัวเป็นรัง (nest) โดยเซลล์รอบนอกเรียงตัวขนานกันแบบรั้ว (peripheral palisading)</b>"},
+
+{q:"The development of Basal Cell Carcinoma is most strongly associated with activating mutations in which signaling pathway?",
+o:{A:"RAS-BRAF pathway",B:"Wnt/β-catenin pathway",C:"Notch pathway",D:"Hedgehog signaling pathway",E:"PI3K/AKT pathway"},
+a:"D",
+e:"BCC สัมพันธ์อย่างชัดเจนกับการกลายพันธุ์ที่กระตุ้น <b>Hedgehog signaling pathway</b> โดยเฉพาะการกลายพันธุ์ของยีน PTCH1 (ตัวยับยั้งวิถีนี้ตามปกติ) หรือ SMO ทำให้วิถี Hedgehog ทำงานตลอดเวลาและกระตุ้นการแบ่งตัวของเซลล์เบซาลอยด์ผิดปกติ ต่างจาก melanoma ที่มักเกี่ยวข้องกับ RAS-BRAF pathway (A)"},
+
+{q:"Which statement accurately compares the typical biologic behavior of Basal Cell Carcinoma (BCC) and invasive Squamous Cell Carcinoma (SCC) of the skin?",
+o:{A:"Both BCC and SCC have a very high rate of metastasis.",B:"BCC commonly metastasizes, while SCC rarely does.",C:"BCC is locally invasive but rarely metastasizes, whereas SCC has a higher metastatic potential.",D:"Both BCC and SCC are slow-growing tumors that never metastasize.",E:"SCC is locally invasive only, while BCC tends to spread via lymphatics early."},
+a:"C",
+e:"<b>BCC</b> เป็นมะเร็งที่ลุกลามเฉพาะที่ (locally invasive) แต่แพร่กระจายไปที่อื่นได้น้อยมาก ในขณะที่ <b>invasive SCC</b> แม้จะพบน้อยกว่าแต่มีศักยภาพในการแพร่กระจาย (metastatic potential) สูงกว่า BCC อย่างชัดเจน โดยเฉพาะในรอยโรคที่ลุกลามลึกหรือเกิดในบริเวณเยื่อเมือก"},
+];
+
+/* ================= STATE ================= */
+let current = 0; // 0-indexed
+let answers = new Array(Q.length).fill(null); // selected letter or null
+let checked = new Array(Q.length).fill(false); // has been submitted
+
+/* ================= COVER RENDER ================= */
+function renderTopicGrid(){
+  const grid = document.getElementById('topicGrid');
+  grid.innerHTML = '';
+  topics.forEach((t,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'topic-card';
+    btn.onclick = ()=> startExam(t.range[0]-1);
+    btn.innerHTML = `<span class="tnum display">หัวข้อ ${i+1}</span>
+      <div class="tname">${t.name}</div>
+      <div class="trange">ข้อ ${t.range[0]}–${t.range[1]}</div>`;
+    grid.appendChild(btn);
+  });
+}
+renderTopicGrid();
+
+/* ================= NAV BETWEEN PAGES ================= */
+function startExam(idx){
+  current = idx;
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('exam').style.display = 'block';
+  renderQGrid();
+  renderQuestion();
+  window.scrollTo(0,0);
+}
+function goCover(){
+  document.getElementById('exam').style.display = 'none';
+  document.getElementById('cover').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+/* ================= EXAM RENDER ================= */
+function topicForIndex(i){
+  const n = i+1;
+  return topics.find(t=> n>=t.range[0] && n<=t.range[1]);
+}
+
+function renderQGrid(){
+  const grid = document.getElementById('qgrid');
+  grid.innerHTML = '';
+  Q.forEach((q,i)=>{
+    const b = document.createElement('button');
+    b.className = 'qbtn';
+    b.textContent = i+1;
+    if(i===current) b.classList.add('current');
+    if(checked[i]){
+      b.classList.add(answers[i]===Q[i].a ? 'answered-correct' : 'answered-wrong');
     }
+    b.onclick = ()=>{ current = i; renderQuestion(); renderQGrid(); };
+    grid.appendChild(b);
+  });
+  updateProgress();
+}
 
-    function backToMenu() {
-        document.getElementById('quiz-section').style.display = 'none';
-        document.getElementById('menu-section').style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+function updateProgress(){
+  const done = checked.filter(Boolean).length;
+  const correct = checked.filter((c,i)=> c && answers[i]===Q[i].a).length;
+  const wrong = done - correct;
+  document.getElementById('progressFill').style.width = (done/Q.length*100)+'%';
+  document.getElementById('progressTxt').textContent = `ทำแล้ว ${done} / ${Q.length} ข้อ`;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+}
+
+function renderQuestion(){
+  const q = Q[current];
+  const t = topicForIndex(current);
+  document.getElementById('qTopic').textContent = t ? t.name : '';
+  document.getElementById('qNum').textContent = `ข้อที่ ${current+1} จาก ${Q.length}`;
+  document.getElementById('qText').textContent = q.q;
+
+  const optList = document.getElementById('optList');
+  optList.innerHTML = '';
+  const keys = ['A','B','C','D','E'];
+  keys.forEach(k=>{
+    const div = document.createElement('button');
+    div.className = 'opt';
+    div.dataset.key = k;
+    div.innerHTML = `<span class="optkey">${k}</span><span>${q.o[k]}</span>`;
+    div.onclick = ()=> selectOption(k);
+    optList.appendChild(div);
+  });
+
+  // restore state
+  const submitBtn = document.getElementById('submitBtn');
+  const explainBox = document.getElementById('explainBox');
+  explainBox.classList.remove('show');
+
+  if(checked[current]){
+    lockOptions();
+    showExplanation();
+    submitBtn.disabled = true;
+  } else {
+    submitBtn.disabled = !answers[current];
+    if(answers[current]){
+      const sel = optList.querySelector(`[data-key="${answers[current]}"]`);
+      if(sel) sel.classList.add('selected');
     }
+  }
+}
 
-    function renderQuiz() {
-        const quizContainer = document.getElementById('quiz-container');
-        quizContainer.innerHTML = ''; // ล้างข้อสอบเก่า
+function selectOption(k){
+  if(checked[current]) return;
+  answers[current] = k;
+  document.querySelectorAll('.opt').forEach(o=> o.classList.remove('selected'));
+  document.querySelector(`.opt[data-key="${k}"]`).classList.add('selected');
+  document.getElementById('submitBtn').disabled = false;
+}
 
-        currentQuizData.forEach((q, index) => {
-            let questionHTML = `
-                <div class="question-box" id="q-box-${index}">
-                    <div class="question-text">${q.question}</div>
-                    <ul class="options">
-            `;
-            
-            q.options.forEach((opt, optIndex) => {
-                questionHTML += `
-                    <li>
-                        <label id="label-${index}-${optIndex}">
-                            <input type="radio" name="q${index}" value="${optIndex}" onchange="checkAnswer(${index}, ${optIndex})">
-                            ${opt}
-                        </label>
-                    </li>
-                `;
-            });
+function clearAnswer(){
+  if(checked[current]) return;
+  answers[current] = null;
+  document.querySelectorAll('.opt').forEach(o=> o.classList.remove('selected'));
+  document.getElementById('submitBtn').disabled = true;
+}
 
-            questionHTML += `
-                    </ul>
-                    <div class="explanation" id="expl-${index}"></div>
-                </div>
-            `;
-            quizContainer.innerHTML += questionHTML;
-        });
-    }
+function submitAnswer(){
+  if(!answers[current] || checked[current]) return;
+  checked[current] = true;
+  lockOptions();
+  showExplanation();
+  document.getElementById('submitBtn').disabled = true;
+  renderQGrid();
+}
 
-    function updateScoreTracker() {
-        const total = currentQuizData.length;
-        document.getElementById('score-tracker').innerText = `คะแนนปัจจุบัน: ${score} / ${total} | ทำไปแล้ว: ${answeredCount} / ${total} ข้อ`;
-    }
+function lockOptions(){
+  const q = Q[current];
+  document.querySelectorAll('.opt').forEach(o=>{
+    o.classList.add('locked');
+    const k = o.dataset.key;
+    if(k===q.a) o.classList.add('correct-opt');
+    else if(k===answers[current]) o.classList.add('wrong-opt');
+  });
+}
 
-    function checkAnswer(qIndex, selectedValue) {
-        const q = currentQuizData[qIndex];
-        const explDiv = document.getElementById(`expl-${qIndex}`);
-        const qBox = document.getElementById(`q-box-${qIndex}`);
-        const radios = document.querySelectorAll(`input[name="q${qIndex}"]`);
-        const labels = document.querySelectorAll(`label[id^="label-${qIndex}"]`);
+function showExplanation(){
+  const q = Q[current];
+  const isCorrect = answers[current]===q.a;
+  const box = document.getElementById('explainBox');
+  const verdict = document.getElementById('explainVerdict');
+  verdict.className = 'explain-verdict ' + (isCorrect?'ok':'no');
+  verdict.textContent = isCorrect ? `✓ ถูกต้อง — คำตอบคือ ${q.a}` : `✕ ไม่ถูกต้อง — คำตอบที่ถูกคือ ${q.a}`;
+  document.getElementById('explainBody').innerHTML = q.e;
+  box.classList.add('show');
+}
 
-        // ล็อคไม่ให้เปลี่ยนคำตอบ
-        radios.forEach(radio => radio.disabled = true);
-        labels.forEach(label => label.classList.add('disabled'));
-
-        // แสดงคำอธิบาย
-        explDiv.style.display = "block";
-        explDiv.innerHTML = q.explanation.replace(/\n/g, '<br>');
-
-        // ไฮไลต์เฉลย
-        const correctLabel = document.getElementById(`label-${qIndex}-${q.correctAnswer}`);
-        correctLabel.classList.add('label-correct');
-
-        if (selectedValue === q.correctAnswer) {
-            score++;
-            qBox.style.borderColor = "#28a745";
-            explDiv.classList.add('correct-box');
-        } else {
-            const selectedLabel = document.getElementById(`label-${qIndex}-${selectedValue}`);
-            selectedLabel.classList.add('label-incorrect');
-            qBox.style.borderColor = "#dc3545";
-            explDiv.classList.add('incorrect-box');
-        }
-
-        // อัปเดตคะแนน
-        answeredCount++;
-        updateScoreTracker();
-
-        // ตรวจสอบว่าทำครบหรือยัง
-        if (answeredCount === currentQuizData.length) {
-            const summary = document.getElementById('result-summary');
-            summary.style.display = "block";
-            summary.innerHTML = `🎉 ยอดเยี่ยมมาก! คุณทำแบบทดสอบบทนี้เสร็จสิ้น<br>ได้คะแนนทั้งหมด ${score} / ${currentQuizData.length} คะแนน<br><br><button class="btn-back" onclick="backToMenu()">⬅ กลับไปหน้าเลือกบท</button>`;
-        }
-    }
+function prevQ(){
+  if(current>0){ current--; renderQuestion(); renderQGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
+}
+function nextQ(){
+  if(current<Q.length-1){ current++; renderQuestion(); renderQGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
+}
 </script>
-
 </body>
 </html>
