@@ -144,6 +144,50 @@ button{font-family:inherit;cursor:pointer;}
   height:1px;
   background:var(--border);
 }
+.part-block{
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:26px 26px 22px;
+  margin-bottom:24px;
+  background:linear-gradient(180deg, rgba(139,124,214,0.06), transparent 60%);
+}
+.part-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.part-tag{
+  display:inline-block;
+  font-size:11px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--gold);
+  background:rgba(216,180,106,0.12);
+  border:1px solid rgba(216,180,106,0.35);
+  padding:4px 10px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.part-title{
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 4px;
+  color:var(--paper-ink);
+}
+.part-sub{
+  font-size:13.5px;
+  color:var(--ink-dim);
+  margin:0;
+}
+.start-btn.small{
+  padding:12px 20px;
+  font-size:14px;
+  white-space:nowrap;
+}
 .topic-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
@@ -439,28 +483,24 @@ button{font-family:inherit;cursor:pointer;}
 <div id="cover">
   <div class="brand-row">
     <span class="brand-dot"></span>
-    <span class="brand-label">แบบฝึกหัดทบทวน · Histopathology Series</span>
+    <span class="brand-label">แบบฝึกหัดทบทวน · Dermatology Series</span>
   </div>
-  <h1 class="cover-title display">Dermato<em>pathology</em><br>Review</h1>
-  <p class="cover-sub">ทบทวนพยาธิวิทยาของผิวหนัง 50 ข้อ ครอบคลุม 10 หัวข้อหลัก ตั้งแต่ความผิดปกติของการเจริญของหนังกำพร้า
-  ไปจนถึงเนื้องอกร้ายของหนังกำพร้า พร้อมเฉลยและคำอธิบายภาษาไทยทีละข้อ</p>
+  <h1 class="cover-title display">Dermato<em>logy</em><br>Review</h1>
+  <p class="cover-sub">ทบทวนความรู้ผิวหนังแบ่งเป็น 2 พาร์ท — พาร์ท 1 เน้นพยาธิวิทยา (dermatopathology) และพาร์ท 2 "อาจารย์ละ"
+  เน้นสรีรวิทยา พัฒนาการ และการวินิจฉัยทางคลินิก พร้อมเฉลยและคำอธิบายภาษาไทยทีละข้อ</p>
 
   <div class="stat-row">
-    <div class="stat-chip"><div class="stat-num">50</div><div class="stat-lab">ข้อสอบทั้งหมด</div></div>
-    <div class="stat-chip"><div class="stat-num">10</div><div class="stat-lab">หัวข้อ</div></div>
+    <div class="stat-chip"><div class="stat-num">64</div><div class="stat-lab">ข้อสอบทั้งหมด</div></div>
+    <div class="stat-chip"><div class="stat-num">2</div><div class="stat-lab">พาร์ท</div></div>
     <div class="stat-chip"><div class="stat-num">A–E</div><div class="stat-lab">เลือกตอบ 5 ตัวเลือก</div></div>
   </div>
 
-  <button class="start-btn" onclick="startExam(0)">
-    เริ่มทำข้อสอบทั้งหมด →
-  </button>
-
-  <div class="section-label">เลือกทำเป็นหัวข้อ</div>
-  <div class="topic-grid" id="topicGrid"></div>
+  <div class="section-label">เลือกพาร์ทข้อสอบ</div>
+  <div id="partsWrap"></div>
 
   <div class="cover-footer">
-    กดที่หัวข้อใดก็ได้เพื่อเริ่มทำจากข้อแรกของหัวข้อนั้น หรือกด "เริ่มทำข้อสอบทั้งหมด" เพื่อเริ่มจากข้อ 1 —
-    เมื่อเข้าสู่หน้าข้อสอบแล้ว สามารถกดเลือกทำข้อไหนก่อนก็ได้จากแผงหมายเลขข้อด้านซ้าย
+    เลือกพาร์ทที่ต้องการทำ แล้วกด "เริ่มทำพาร์ทนี้" เพื่อเริ่มจากข้อแรก หรือกดที่หัวข้อย่อยใดก็ได้เพื่อเริ่มทำจากข้อแรกของหัวข้อนั้น —
+    เมื่อเข้าสู่หน้าข้อสอบแล้ว สามารถกดเลือกทำข้อไหนก่อนก็ได้จากแผงหมายเลขข้อด้านซ้าย (แผงข้อจะแสดงเฉพาะข้อในพาร์ทที่กำลังทำอยู่)
   </div>
 </div>
 
@@ -512,7 +552,7 @@ button{font-family:inherit;cursor:pointer;}
 
 <script>
 /* ================= DATA ================= */
-const topics = [
+const topics1 = [
   {name:"Disorders of Epidermal Maturation", range:[1,2]},
   {name:"Acute Inflammatory Dermatoses", range:[3,7]},
   {name:"Chronic Inflammatory Dermatoses", range:[8,13]},
@@ -526,7 +566,7 @@ const topics = [
 ];
 
 // Each question: q, options[A-E], correct letter, explain (Thai HTML)
-const Q = [
+const Q1 = [
 {q:"A newborn presents with diffuse, plate-like scales covering his entire body, giving the skin a dry, taut appearance. A skin biopsy shows marked thickening of the stratum corneum with loss of the normal basket-weave pattern. Which of the following pathogenic mechanisms is central to this condition?",
 o:{A:"Autoimmune destruction of basal keratinocytes",B:"Excessive keratinocyte hyperproliferation",C:"Defective desquamation of stratum corneum cells",D:"Intercellular edema within the epidermis (spongiosis)",E:"T-cell mediated injury to epidermal cells"},
 a:"C",
@@ -778,29 +818,141 @@ a:"C",
 e:"<b>BCC</b> เป็นมะเร็งที่ลุกลามเฉพาะที่ (locally invasive) แต่แพร่กระจายไปที่อื่นได้น้อยมาก ในขณะที่ <b>invasive SCC</b> แม้จะพบน้อยกว่าแต่มีศักยภาพในการแพร่กระจาย (metastatic potential) สูงกว่า BCC อย่างชัดเจน โดยเฉพาะในรอยโรคที่ลุกลามลึกหรือเกิดในบริเวณเยื่อเมือก"},
 ];
 
+/* ================= PART 2: อาจารย์ละ ================= */
+const topics2 = [
+  {name:"Skin Structure & Development", range:[1,3]},
+  {name:"Thermoregulation", range:[4,6]},
+  {name:"Sweat Gland Physiology", range:[7,8]},
+  {name:"Diagnostic Techniques", range:[9,12]},
+  {name:"Clinical Correlation & Counselling", range:[13,14]},
+];
+
+const Q2 = [
+{q:"A patient sustains a superficial abrasion that removes the epidermis but leaves the dermis intact. Which epidermal cell population is primarily responsible for regeneration of the epidermis?",
+o:{A:"Fibroblasts",B:"Merkel cells",C:"Melanocytes",D:"Langerhans cells",E:"Keratinocytes"},
+a:"E",
+e:"การสมานแผลของหนังกำพร้าหลังถลอกตื้น ๆ (ไม่ลึกถึงหนังแท้) เกิดจากการแบ่งตัวและเคลื่อนที่ของ <b>keratinocytes</b> ในชั้น stratum basale บริเวณขอบแผลและรูขุมขนที่เหลืออยู่ เพื่อปกคลุมพื้นผิวใหม่ ส่วน fibroblast (A) สร้างคอลลาเจนในหนังแท้ไม่ใช่หนังกำพร้า, Merkel cell (B) รับความรู้สึกสัมผัส, melanocyte (C) สร้างเม็ดสี, Langerhans cell (D) เป็น antigen-presenting cell ไม่มีบทบาทหลักในการงอกใหม่ของหนังกำพร้า"},
+
+{q:"A biopsy from deep dermis shows thick collagen bundles arranged in multiple directions, elastic fibers, blood vessels, nerves, sweat glands, and Pacinian corpuscles. Which connective tissue type predominates?",
+o:{A:"Loose areolar connective tissue",B:"Dense regular connective tissue",C:"Dense irregular connective tissue",D:"Reticular connective tissue",E:"Adipose connective tissue"},
+a:"C",
+e:"หนังแท้ชั้นลึก (reticular dermis) ประกอบด้วยมัดคอลลาเจนหนาเรียงตัวสานกันหลายทิศทาง (interwoven) ร่วมกับเส้นใยอีลาสติน หลอดเลือด เส้นประสาท ต่อมเหงื่อ และ Pacinian corpuscle ลักษณะนี้จัดเป็น <b>dense irregular connective tissue</b> ต่างจาก dense regular (B) ที่เส้นใยเรียงขนานทิศทางเดียว (เช่น เอ็น), loose areolar (A) พบในหนังแท้ชั้นตื้น (papillary dermis), reticular CT (D) พบในอวัยวะน้ำเหลือง, adipose CT (E) พบใน hypodermis"},
+
+{q:"A newborn with a chromosomal abnormality has an unusual palmar dermatoglyphic pattern. The abnormal surface pattern is most directly related to altered development of which structure?",
+o:{A:"Dermal collagen bundles",B:"Epidermal ridges",C:"Sweat gland coils",D:"Hair follicles",E:"Nail folds"},
+a:"B",
+e:"ลายนิ้วมือ/ลายฝ่ามือ (dermatoglyphic pattern) เกิดจากการสร้างสัน <b>epidermal ridges</b> ที่งอกลงไปประสานกับปุ่ม dermal papillae ในช่วงพัฒนาการของทารกในครรภ์ ความผิดปกติของโครโมโซมสามารถรบกวนการสร้าง epidermal ridges ทำให้ลายนิ้วมือ/ฝ่ามือผิดปกติ (เช่น single transverse palmar crease ใน Down syndrome) ตัวเลือกอื่นไม่ใช่โครงสร้างที่กำหนดลายผิวโดยตรง"},
+
+{q:"A premature infant has markedly reduced vernix caseosa covering the skin. Deficient secretion from which developing structure would most directly contribute to this finding?",
+o:{A:"Eccrine sweat gland",B:"Apocrine sweat gland",C:"Sebaceous gland",D:"Mammary gland",E:"Dermal papilla"},
+a:"C",
+e:"Vernix caseosa เป็นสารเคลือบผิวทารกในครรภ์ที่ประกอบด้วยไขมันจาก sebum ที่หลั่งจาก <b>sebaceous gland</b> ผสมกับเซลล์เคราติโนไซต์ที่หลุดลอก ทารกคลอดก่อนกำหนดที่ต่อมไขมันยังเจริญไม่เต็มที่จึงมี vernix น้อยกว่าปกติ ส่วนต่อมเหงื่อ eccrine/apocrine (A, B), ต่อมน้ำนม (D), และ dermal papilla (E) ไม่เกี่ยวข้องกับการสร้าง vernix"},
+
+{q:"A young female athlete has body temperature of 38.5°C due to pneumonia. Her body temperature was also 38.5°C after intense exercise. Which of the following is the main difference during fever and exercise?",
+o:{A:"Rate of heat storage",B:"Effect of circadian rhythm",C:"Body temperature set point",D:"Heat acclimatization mechanism",E:"All of the above"},
+a:"C",
+e:"ทั้งไข้และการออกกำลังกายทำให้อุณหภูมิร่างกายสูงขึ้นเท่ากันได้ แต่กลไกต่างกัน: ไข้เกิดจาก pyrogen ไปเปลี่ยนแปลง hypothalamic <b>set point</b> ให้สูงขึ้น ร่างกายจึงรู้สึกหนาวสั่นและพยายามสร้างความร้อนเพิ่มเพื่อไปให้ถึง set point ใหม่ ในขณะที่การออกกำลังกาย set point ยังคงปกติ แต่มีการสร้างความร้อนจากกล้ามเนื้อมากเกินกลไกระบายความร้อนตามปกติชั่วคราว ความแตกต่างหลักจึงอยู่ที่ <b>body temperature set point</b> ไม่ใช่ rate การเก็บความร้อนหรือ circadian rhythm เพียงอย่างเดียว"},
+
+{q:"Which of the following is the main heat loss mechanism when one is in steam sauna room with roasted herb?",
+o:{A:"Radiation",B:"Convection",C:"Sweating",D:"Conduction",E:"Insensible perspiration"},
+a:"C",
+e:"ในห้องอบไอน้ำสมุนไพร อุณหภูมิและความชื้นของอากาศรอบตัวสูงใกล้เคียงหรือสูงกว่าอุณหภูมิผิวหนัง ทำให้กลไกระบายความร้อนแบบ radiation, convection, และ conduction ทำงานได้น้อยมากหรือแทบไม่ได้เลย (ต้องอาศัย gradient อุณหภูมิที่ผิวสูงกว่าสิ่งแวดล้อม) กลไกหลักที่ยังทำงานได้คือการระเหยของเหงื่อ (<b>sweating</b>) แม้ประสิทธิภาพจะลดลงในบรรยากาศชื้นก็ตาม จึงยังเป็นกลไกหลักที่ร่างกายพึ่งพา ต่างจาก insensible perspiration (E) ซึ่งเป็นการสูญเสียน้ำแบบไม่รู้ตัวในสภาวะปกติ ไม่ใช่กลไกหลักเมื่อต้องระบายความร้อนปริมาณมาก"},
+
+{q:"Sweat is initially produced by the secretory portion of an eccrine gland. As it passes through the sweat duct, Na⁺ and Cl⁻ are reabsorbed. What is the expected composition of the final sweat?",
+o:{A:"Hypertonic compared with plasma",B:"Isotonic compared with plasma",C:"Hypotonic compared with plasma",D:"Completely free of electrolytes",E:"Identical to the original secreted fluid"},
+a:"C",
+e:"ของเหลวที่หลั่งจากส่วน secretory coil ของต่อมเหงื่อ eccrine ในตอนแรกมีความเข้มข้นใกล้เคียงพลาสมา (isotonic) แต่เมื่อไหลผ่านท่อเหงื่อ (duct) จะมีการดูดกลับ Na⁺ และ Cl⁻ เข้าสู่ร่างกาย โดยน้ำไม่ได้ถูกดูดกลับตามสัดส่วนเดียวกัน ทำให้เหงื่อที่ออกมาสุดท้ายมีความเข้มข้นของเกลือแร่ต่ำกว่าพลาสมา คือ <b>hypotonic</b>"},
+
+{q:"A teenager becomes embarrassed while giving a presentation and notices sweating mainly in the axilla. Which gland is most closely associated with this type of sweating?",
+o:{A:"Apocrine sweat gland",B:"Eccrine sweat gland",C:"Sebaceous gland",D:"Ceruminous gland",E:"Mammary gland"},
+a:"B",
+e:"เหงื่อที่เกิดจากอารมณ์ (emotional sweating) ที่สังเกตเห็นเป็นความเปียกชื้นบริเวณฝ่ามือ ฝ่าเท้า และรักแร้ เกิดจากการกระตุ้นต่อมเหงื่อชนิด <b>eccrine</b> ผ่านเส้นประสาทซิมพาเทติกชนิด cholinergic ส่วนต่อม apocrine (A) ในรักแร้แม้ถูกกระตุ้นด้วยอารมณ์ผ่านระบบ adrenergic เช่นกัน แต่หลั่งสารคัดหลั่งข้นเหนียวมีกลิ่น ไม่ใช่ของเหลวใสที่รู้สึกเป็น \"เหงื่อออก\" ตามที่โจทย์อธิบาย"},
+
+{q:"A Wood lamp examination is used as a bedside screening tool. Which pairing of fluorescence finding and condition is correct?",
+o:{A:"Coral-red fluorescence → pityriasis versicolor",B:"Pale yellow-green fluorescence → erythrasma",C:"Coral-red fluorescence → erythrasma (Corynebacterium minutissimum)",D:"Bright blue fluorescence → measles",E:"Green fluorescence → cutaneous candidiasis"},
+a:"C",
+e:"การตรวจด้วย Wood lamp ที่ให้ผลเรืองแสงสีแดงส้ม (coral-red fluorescence) จำเพาะกับ <b>erythrasma</b> ซึ่งเกิดจากเชื้อ Corynebacterium minutissimum ที่สร้างสารพอร์ไฟริน (coproporphyrin III) ส่วน pityriasis versicolor มักให้ผลเรืองแสงสีเหลือง-เขียวทองหรือส้มทองแดง ไม่ใช่สีแดงส้ม (ตัวเลือก A จึงผิด) ตัวเลือก B สลับคู่กันผิด ส่วน measles และ candidiasis ไม่ได้ใช้ Wood lamp วินิจฉัยตามคู่ที่ระบุ (D, E ผิด)"},
+
+{q:"A Tzanck smear taken from the base of a fresh grouped-vesicle eruption shows multinucleated giant cells. What is the correct interpretation of this finding?",
+o:{A:"It confirms herpes simplex virus specifically",B:"It confirms human papillomavirus infection",C:"It indicates a herpesvirus (HSV or VZV) but cannot distinguish between them; PCR is more sensitive and specific",D:"It is diagnostic of molluscum contagiosum",E:"It effectively excludes any viral infection"},
+a:"C",
+e:"การพบ multinucleated giant cells ใน Tzanck smear บ่งชี้การติดเชื้อกลุ่ม <b>herpesvirus (ทั้ง HSV และ VZV ให้ภาพเหมือนกัน)</b> แต่ไม่สามารถแยกชนิดของไวรัสได้จากลักษณะนี้เพียงอย่างเดียว การตรวจที่แม่นยำและจำเพาะกว่าคือ PCR ตัวเลือกที่ระบุว่ายืนยัน HSV (A) หรือ HPV (B) อย่างจำเพาะจึงผิด เช่นเดียวกับ molluscum (D) ซึ่งมีลักษณะจำเพาะคนละแบบ (molluscum bodies ไม่ใช่ giant cells) และ (E) ผิดชัดเจนเพราะผลบวกยืนยันการติดเชื้อไวรัสกลุ่ม herpes ไม่ใช่ปฏิเสธ"},
+
+{q:"A 34-year-old man has a strongly suggestive clinical diagnosis of tinea pedis. However, his initial KOH wet smear is negative. The specimen contains only a small amount of scale collected from the center of the lesion. The patient has also used topical terbinafine for 2 weeks. Which explanation best accounts for the negative result?",
+o:{A:"KOH cannot detect dermatophytes.",B:"The specimen was collected from a low-yield site and after antifungal treatment.",C:"Dermatophytes are only detectable in blood.",D:"A negative KOH result confirms eczema.",E:"KOH always produces false-positive results in tinea pedis."},
+a:"B",
+e:"ผลลบปลอม (false negative) ของ KOH wet mount ในผู้ป่วยที่มีลักษณะทางคลินิกเข้าได้ชัดเจนกับ tinea มักเกิดจากการเก็บตัวอย่างไม่เหมาะสม เช่น เก็บจากกลางรอยโรค (ซึ่งมีเชื้อราน้อยกว่าขอบรอยโรคที่กำลังลุกลาม) ปริมาณสะเก็ดน้อยเกินไป และการใช้ยาต้านเชื้อรามาก่อนซึ่งลดปริมาณเชื้อในตัวอย่าง จึงตอบ <b>ข้อ B</b> ส่วนตัวเลือกอื่นเป็นข้อความที่ผิดหลักการทางห้องปฏิบัติการ (KOH ตรวจ dermatophyte ได้ดี ไม่ได้ตรวจจากเลือด และผลลบไม่ได้ยืนยันโรคอื่นหรือเกิดผลบวกปลอมเสมอไป)"},
+
+{q:"A 28-year-old woman presents with painful grouped vesicles on the lip that began 24 hours ago. The physician plans to perform a Tzanck smear. Which specimen collection method is most appropriate?",
+o:{A:"Scrape the surrounding normal skin.",B:"Scrape the crust from an old, completely dried lesion.",C:"Unroof a fresh vesicle and gently scrape its base.",D:"Collect a throat swab only.",E:"Aspirate venous blood for cytological examination."},
+a:"C",
+e:"การเก็บตัวอย่างสำหรับ Tzanck smear ที่ถูกต้องคือ <b>เปิดฝาตุ่มน้ำที่เพิ่งเกิดใหม่ (fresh vesicle) แล้วขูดที่พื้นตุ่ม (base)</b> เนื่องจากเป็นบริเวณที่มีเซลล์ที่ติดเชื้อไวรัสหนาแน่นที่สุด การขูดผิวหนังปกติรอบ ๆ (A) หรือสะเก็ดแผลเก่าที่แห้งสนิทแล้ว (B) จะให้เซลล์ที่มีลักษณะจำเพาะน้อยหรือไม่มีเลย ส่วนการเก็บจากคอ (D) หรือเจาะเลือด (E) ไม่ใช่วิธีมาตรฐานสำหรับ Tzanck smear"},
+
+{q:"A 5-year-old boy is brought to a rural community hospital with a 3-day history of sores around the nose and mouth that began as small blisters and are now covered by thick, golden-yellow crusts. He is afebrile and well. On the trunk there are a few thin-walled, flaccid blisters that rupture easily. The mother is anxious because a neighbor child developed dark urine and puffy eyes a few weeks after a similar skin infection. She asks whether a course of antibiotics will protect her son's kidneys and heart. Which statement should guide your counselling?",
+o:{A:"Antibiotic treatment of impetigo reliably prevents post-streptococcal glomerulonephritis.",B:"Acute rheumatic fever commonly follows streptococcal skin infection.",C:"Post-streptococcal glomerulonephritis follows infection with nephritogenic GAS strains, and treatment does not reliably prevent it.",D:"The glomerulonephritis would be mediated by staphylococcal exfoliative toxin.",E:"Rheumatic fever is a greater risk than glomerulonephritis after impetigo."},
+a:"C",
+e:"ภาวะ <b>post-streptococcal glomerulonephritis (PSGN)</b> เกิดจากการติดเชื้อ Streptococcus กลุ่ม nephritogenic strain โดยเฉพาะ และการให้ยาปฏิชีวนะรักษาการติดเชื้อผิวหนัง (impetigo) <b>ไม่ได้ช่วยป้องกันการเกิด PSGN ได้อย่างแน่นอน</b> (ต่างจาก rheumatic fever ที่การรักษาคออักเสบจากสเตรปด้วยยาปฏิชีวนะช่วยป้องกันได้จริง) นอกจากนี้ acute rheumatic fever มักตามหลังการติดเชื้อที่คอหอย ไม่ใช่ผิวหนัง จึงตัวเลือก B และ E ผิด ส่วน glomerulonephritis เกิดจากภูมิคุ้มกันต่อเชื้อสเตรป ไม่ใช่ staphylococcal exfoliative toxin (D ผิด, toxin นั้นเป็นกลไกของ impetigo/SSSS ไม่ใช่ของไต)"},
+
+{q:"The clinician is asked to design a scabies outbreak-control plan for the pondok. A colleague proposes treating only the students who currently have symptoms, to save cost. Why is this approach likely to fail?",
+o:{A:"The mite is resistant to all available treatments.",B:"Asymptomatic contacts in the incubation period already harbor mites and reinfest others, so all close contacts must be treated simultaneously.",C:"The presence of symptoms proves a person is no longer infectious.",D:"Environmental measures alone will eradicate the infestation.",E:"Scabies is not transmissible from person to person."},
+a:"B",
+e:"หิด (scabies) มีระยะฟักตัวได้นาน 2–6 สัปดาห์ก่อนเริ่มมีอาการคัน ผู้สัมผัสใกล้ชิดที่ยังไม่มีอาการ (asymptomatic ในช่วง incubation) สามารถมีตัวไรอยู่บนผิวหนังและแพร่เชื้อต่อได้แล้ว การรักษาเฉพาะผู้ที่มีอาการจึงไม่เพียงพอ ต้อง<b>รักษาผู้สัมผัสใกล้ชิดทุกคนพร้อมกัน (simultaneous treatment)</b> เพื่อป้องกันการติดเชื้อกลับไปกลับมา (ping-pong transmission) ตัวเลือกอื่นเป็นข้อความที่ไม่ถูกต้องตามหลักระบาดวิทยาของหิด"},
+];
+
+const parts = [
+  {label:"พาร์ท 1", title:"Dermatopathology", subtitle:"แบบฝึกหัดทบทวน · Histopathology Series", topics:topics1, questions:Q1},
+  {label:"พาร์ท 2", title:"อาจารย์ละ", subtitle:"Skin Physiology, Development & Clinical Diagnostics", topics:topics2, questions:Q2},
+];
+
 /* ================= STATE ================= */
-let current = 0; // 0-indexed
-let answers = new Array(Q.length).fill(null); // selected letter or null
-let checked = new Array(Q.length).fill(false); // has been submitted
+let currentPart = 0;
+let current = 0; // 0-indexed, within currentPart
+let answersByPart = parts.map(p=> new Array(p.questions.length).fill(null));
+let checkedByPart = parts.map(p=> new Array(p.questions.length).fill(false));
+function Qs(){ return parts[currentPart].questions; }
+function answers(){ return answersByPart[currentPart]; }
+function checked(){ return checkedByPart[currentPart]; }
 
 /* ================= COVER RENDER ================= */
 function renderTopicGrid(){
-  const grid = document.getElementById('topicGrid');
-  grid.innerHTML = '';
-  topics.forEach((t,i)=>{
-    const btn = document.createElement('button');
-    btn.className = 'topic-card';
-    btn.onclick = ()=> startExam(t.range[0]-1);
-    btn.innerHTML = `<span class="tnum display">หัวข้อ ${i+1}</span>
-      <div class="tname">${t.name}</div>
-      <div class="trange">ข้อ ${t.range[0]}–${t.range[1]}</div>`;
-    grid.appendChild(btn);
+  const wrap = document.getElementById('partsWrap');
+  wrap.innerHTML = '';
+  parts.forEach((p,pi)=>{
+    const block = document.createElement('div');
+    block.className = 'part-block';
+
+    const head = document.createElement('div');
+    head.className = 'part-head';
+    head.innerHTML = `
+      <div class="part-head-left">
+        <span class="part-tag">${p.label}</span>
+        <h2 class="part-title display">${p.title}</h2>
+        <p class="part-sub">${p.subtitle}</p>
+      </div>
+      <button class="start-btn small">เริ่มทำพาร์ทนี้ →</button>`;
+    head.querySelector('.start-btn').onclick = ()=> startExam(pi, 0);
+    block.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'topic-grid';
+    p.topics.forEach((t,i)=>{
+      const btn = document.createElement('button');
+      btn.className = 'topic-card';
+      btn.onclick = ()=> startExam(pi, t.range[0]-1);
+      btn.innerHTML = `<span class="tnum display">หัวข้อ ${i+1}</span>
+        <div class="tname">${t.name}</div>
+        <div class="trange">ข้อ ${t.range[0]}–${t.range[1]}</div>`;
+      grid.appendChild(btn);
+    });
+    block.appendChild(grid);
+    wrap.appendChild(block);
   });
 }
 renderTopicGrid();
 
 /* ================= NAV BETWEEN PAGES ================= */
-function startExam(idx){
+function startExam(partIdx, idx){
+  currentPart = partIdx;
   current = idx;
   document.getElementById('cover').style.display = 'none';
   document.getElementById('exam').style.display = 'block';
@@ -817,19 +969,20 @@ function goCover(){
 /* ================= EXAM RENDER ================= */
 function topicForIndex(i){
   const n = i+1;
-  return topics.find(t=> n>=t.range[0] && n<=t.range[1]);
+  return parts[currentPart].topics.find(t=> n>=t.range[0] && n<=t.range[1]);
 }
 
 function renderQGrid(){
   const grid = document.getElementById('qgrid');
   grid.innerHTML = '';
-  Q.forEach((q,i)=>{
+  const qs = Qs(), ans = answers(), chk = checked();
+  qs.forEach((q,i)=>{
     const b = document.createElement('button');
     b.className = 'qbtn';
     b.textContent = i+1;
     if(i===current) b.classList.add('current');
-    if(checked[i]){
-      b.classList.add(answers[i]===Q[i].a ? 'answered-correct' : 'answered-wrong');
+    if(chk[i]){
+      b.classList.add(ans[i]===qs[i].a ? 'answered-correct' : 'answered-wrong');
     }
     b.onclick = ()=>{ current = i; renderQuestion(); renderQGrid(); };
     grid.appendChild(b);
@@ -838,20 +991,22 @@ function renderQGrid(){
 }
 
 function updateProgress(){
-  const done = checked.filter(Boolean).length;
-  const correct = checked.filter((c,i)=> c && answers[i]===Q[i].a).length;
+  const qs = Qs(), ans = answers(), chk = checked();
+  const done = chk.filter(Boolean).length;
+  const correct = chk.filter((c,i)=> c && ans[i]===qs[i].a).length;
   const wrong = done - correct;
-  document.getElementById('progressFill').style.width = (done/Q.length*100)+'%';
-  document.getElementById('progressTxt').textContent = `ทำแล้ว ${done} / ${Q.length} ข้อ`;
+  document.getElementById('progressFill').style.width = (done/qs.length*100)+'%';
+  document.getElementById('progressTxt').textContent = `ทำแล้ว ${done} / ${qs.length} ข้อ`;
   document.getElementById('correctCount').textContent = correct;
   document.getElementById('wrongCount').textContent = wrong;
 }
 
 function renderQuestion(){
-  const q = Q[current];
+  const qs = Qs(), ans = answers(), chk = checked();
+  const q = qs[current];
   const t = topicForIndex(current);
   document.getElementById('qTopic').textContent = t ? t.name : '';
-  document.getElementById('qNum').textContent = `ข้อที่ ${current+1} จาก ${Q.length}`;
+  document.getElementById('qNum').textContent = `ข้อที่ ${current+1} จาก ${qs.length}`;
   document.getElementById('qText').textContent = q.q;
 
   const optList = document.getElementById('optList');
@@ -871,37 +1026,40 @@ function renderQuestion(){
   const explainBox = document.getElementById('explainBox');
   explainBox.classList.remove('show');
 
-  if(checked[current]){
+  if(chk[current]){
     lockOptions();
     showExplanation();
     submitBtn.disabled = true;
   } else {
-    submitBtn.disabled = !answers[current];
-    if(answers[current]){
-      const sel = optList.querySelector(`[data-key="${answers[current]}"]`);
+    submitBtn.disabled = !ans[current];
+    if(ans[current]){
+      const sel = optList.querySelector(`[data-key="${ans[current]}"]`);
       if(sel) sel.classList.add('selected');
     }
   }
 }
 
 function selectOption(k){
-  if(checked[current]) return;
-  answers[current] = k;
+  const ans = answers(), chk = checked();
+  if(chk[current]) return;
+  ans[current] = k;
   document.querySelectorAll('.opt').forEach(o=> o.classList.remove('selected'));
   document.querySelector(`.opt[data-key="${k}"]`).classList.add('selected');
   document.getElementById('submitBtn').disabled = false;
 }
 
 function clearAnswer(){
-  if(checked[current]) return;
-  answers[current] = null;
+  const ans = answers(), chk = checked();
+  if(chk[current]) return;
+  ans[current] = null;
   document.querySelectorAll('.opt').forEach(o=> o.classList.remove('selected'));
   document.getElementById('submitBtn').disabled = true;
 }
 
 function submitAnswer(){
-  if(!answers[current] || checked[current]) return;
-  checked[current] = true;
+  const ans = answers(), chk = checked();
+  if(!ans[current] || chk[current]) return;
+  chk[current] = true;
   lockOptions();
   showExplanation();
   document.getElementById('submitBtn').disabled = true;
@@ -909,18 +1067,20 @@ function submitAnswer(){
 }
 
 function lockOptions(){
-  const q = Q[current];
+  const q = Qs()[current];
+  const ans = answers();
   document.querySelectorAll('.opt').forEach(o=>{
     o.classList.add('locked');
     const k = o.dataset.key;
     if(k===q.a) o.classList.add('correct-opt');
-    else if(k===answers[current]) o.classList.add('wrong-opt');
+    else if(k===ans[current]) o.classList.add('wrong-opt');
   });
 }
 
 function showExplanation(){
-  const q = Q[current];
-  const isCorrect = answers[current]===q.a;
+  const q = Qs()[current];
+  const ans = answers();
+  const isCorrect = ans[current]===q.a;
   const box = document.getElementById('explainBox');
   const verdict = document.getElementById('explainVerdict');
   verdict.className = 'explain-verdict ' + (isCorrect?'ok':'no');
@@ -933,7 +1093,7 @@ function prevQ(){
   if(current>0){ current--; renderQuestion(); renderQGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
 }
 function nextQ(){
-  if(current<Q.length-1){ current++; renderQuestion(); renderQGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
+  if(current<Qs().length-1){ current++; renderQuestion(); renderQGrid(); window.scrollTo({top:0,behavior:'smooth'}); }
 }
 </script>
 </body>
